@@ -75,7 +75,10 @@ const EVENT_KINDS = new Set([
 const STANCES = new Set(['supports', 'contradicts', 'qualifies', 'out_of_scope']);
 const SUBJECT_KINDS = new Set(['molecule', 'cell', 'circuit', 'organism', 'system', 'process']);
 // 출처마다 반드시 있어야 하는 칸. 모르면 null 을 쓴다 — 키가 없으면 거부 (SCH-0102).
-const SOURCE_KNOWN_SLOTS = ['group', 'method_class', 'value'];
+const SOURCE_KNOWN_SLOTS = ['group', 'method_class', 'value', 'organism'];
+// 기준 모델은 마우스다. 사람으로 넘어갈 때 무엇이 알려져 있는지 속성마다 적는다.
+const DEFAULT_MODEL = '마우스 (Mus musculus)';
+const SPECIES_GAP = new Set(['measured_in_human', 'known_similar', 'known_different', 'unknown', 'not_applicable']);
 
 // ── 보고 ──────────────────────────────────────────────────────────
 class Report {
@@ -308,8 +311,26 @@ export function validate(state, rep) {
       }
     });
 
+    // 종 간극 (규칙 30) — 기준 모델에서 본 것을 사람으로 옮길 때 무엇이 알려져 있는가
+    const gap = pr.species_gap;
+    if (gap === undefined) rep.err(at, 30, 'species_gap 키가 없다 — 기준 모델에서 사람으로 넘어갈 때 무엇이 알려져 있는지 적는다');
+    else if (gap === null) rep.err(at, 30, 'species_gap 은 null 이 될 수 없다 — 모르면 {to_human:"unknown"} 으로 적는다');
+    else if (!SPECIES_GAP.has(gap.to_human)) rep.err(at, 30, `알 수 없는 species_gap.to_human: ${gap.to_human}`);
+    else {
+      if (!('why' in gap)) rep.err(at, 30, 'species_gap.why 키가 없다 — 모르면 null');
+      if (!('refs' in gap)) rep.err(at, 30, 'species_gap.refs 키가 없다 — 없으면 []');
+      for (const rr of gap.refs || []) if (!refs.has(rr)) rep.err(at, 30, `species_gap.refs 가 없는 문헌을 가리킨다: ${rr}`);
+      if (gap.to_human !== 'unknown' && gap.to_human !== 'not_applicable' && !String(gap.why ?? '').trim())
+        rep.err(at, 30, `species_gap.to_human 이 ${gap.to_human} 인데 why 가 비었다 — 근거 없이 단정하지 않는다`);
+      if (gap.to_human === 'unknown') rep.warn(at, 30, '사람과의 간극이 아직 모름이다');
+    }
+
     const e = propEvidence(pr, refs);
     const notes = String(pr.notes ?? '');
+    const orgs = new Set((pr.sources || []).filter((x) => x.stance !== 'out_of_scope')
+      .map((x) => x.organism).filter((o) => o != null && o !== ''));
+    if (orgs.size === 1 && !/사람|인간|human/i.test([...orgs][0]) && gap && gap.to_human === 'measured_in_human')
+      rep.err(at, 30, `출처의 종이 ${[...orgs][0]} 하나뿐인데 species_gap 이 measured_in_human 이다`);
     // 출처끼리 어긋나는데 아무 말도 없는 것이 가장 위험하다. 침묵을 거부한다.
     if (e.conflicts.length && !notes.trim())
       rep.err(at, 25, `수치가 어긋난다 (${e.conflicts.map((c) => c.join(' vs ').replace(' vs ', '/')).join(', ')}) — notes 에 어떻게 볼 것인지 적는다`);
@@ -485,8 +506,9 @@ export function propEvidence(pr, refs) {
   else if (independent_min <= 1) verdict = 'single-group';
   else verdict = 'converging';
 
+  const organisms = [...new Set(eff.map((s) => s.organism).filter((o) => o != null && o !== ''))];
   return { n: all.length, n_effective: eff.length, stances, independent_min, independent_max,
-           methods: [...methods], conflicts, incomparable, refLevel, verdict };
+           methods: [...methods], organisms, conflicts, incomparable, refLevel, verdict };
 }
 
 // ── 생성 문서 (SCH-0046 — 시각·난수 금지, 같은 원본이면 같은 바이트) ──
@@ -619,10 +641,12 @@ function genProps(state) {
     '`독립 집단`은 구간이다. 집단을 모르는 출처는 이미 아는 집단 중 하나일 수도, 전부 다를 수도 있다.',
     '**출처 수가 아니라 독립 집단 수가 재현의 단위다.**', ''];
   if (!props.size) { L.push('_아직 없다._'); return L.join('\n'); }
-  L.push('| 번호 | 주체 | 속성 | 출처 | 독립 집단 | 방법 종류 | 판정 |', '|---|---|---|---|---|---|---|');
+  L.push(`기준 모델은 **${DEFAULT_MODEL}** 이다. 사람으로 넘어갈 때 무엇이 알려져 있는지는`,
+    '속성마다 `species_gap` 이 적는다. 적지 않으면 검사기가 거부한다.', '',
+    '| 번호 | 주체 | 속성 | 출처 | 독립 집단 | 방법 종류 | 종 | 사람과의 간극 | 판정 |', '|---|---|---|---|---|---|---|---|---|');
   for (const id of [...props.keys()].sort()) {
     const pr = props.get(id), e = propEvidence(pr, refs);
-    L.push(`| [${id}](${anchor(id)})${pr.retired ? ' ~~철회~~' : ''} | ${esc(pr.subject?.name)} | ${esc(pr.property)} | ${e.n_effective}${e.n > e.n_effective ? ` (+${e.n - e.n_effective} 범위 밖)` : ''} | ${e.independent_min}–${e.independent_max} | ${e.methods.length} | ${e.verdict} |`);
+    L.push(`| [${id}](${anchor(id)})${pr.retired ? ' ~~철회~~' : ''} | ${esc(pr.subject?.name)} | ${esc(pr.property)} | ${e.n_effective}${e.n > e.n_effective ? ` (+${e.n - e.n_effective} 범위 밖)` : ''} | ${e.independent_min}–${e.independent_max} | ${e.methods.length} | ${esc(e.organisms.join(', ')) || '모름'} | ${pr.species_gap?.to_human ?? '—'} | ${e.verdict} |`);
   }
   for (const id of [...props.keys()].sort()) {
     const pr = props.get(id), e = propEvidence(pr, refs);
@@ -630,14 +654,16 @@ function genProps(state) {
     if (pr.subject?.term) L.push(`- 용어: \`${pr.subject.term}\``);
     L.push(`- 판정(계산): **${e.verdict}** · 출처 ${e.n_effective} · 독립 집단 ${e.independent_min}–${e.independent_max} · 방법 종류 ${e.methods.length} · ${e.refLevel}`);
     if (e.methods.length) L.push(`- 방법: ${e.methods.join(', ')}`);
+    if (e.organisms.length) L.push(`- 종: ${e.organisms.join(', ')}`);
+    if (pr.species_gap) L.push(`- 사람과의 간극: **${pr.species_gap.to_human}**${pr.species_gap.why ? ` — ${esc(pr.species_gap.why)}` : ''}${(pr.species_gap.refs || []).length ? ` (${pr.species_gap.refs.join(', ')})` : ''}`);
     if (e.conflicts.length) L.push(`- **수치 어긋남**: ${e.conflicts.map((c) => `${c[0]} vs ${c[1]} — ${c[2]}`).join(' / ')}`);
     if (e.incomparable.length) L.push(`- 비교 불가: ${e.incomparable.map((c) => `${c[0]} vs ${c[1]} — ${c[2]}`).join(' / ')}`);
     if (pr.notes) L.push('', `> ${esc(pr.notes)}`);
-    L.push('', '| 문헌 | 태도 | 집단 | 방법 | 값 | 보여줌 | 보여주지 않음 |', '|---|---|---|---|---|---|---|');
+    L.push('', '| 문헌 | 태도 | 집단 | 방법 | 종 | 값 | 보여줌 | 보여주지 않음 |', '|---|---|---|---|---|---|---|---|');
     for (const x of pr.sources || []) {
       const r = refs.get(x.ref);
       const v = x.value ? `${x.value.point ?? `${x.value.low}–${x.value.high}`} ${x.value.unit}` : '—';
-      L.push(`| ${x.ref} ${r ? `(${r.level})` : ''} | ${x.stance} | ${x.group ?? '모름'} | ${x.method_class ?? '모름'} | ${esc(v)} | ${esc(x.shows)} | ${esc(x.does_not_show)} |`);
+      L.push(`| ${x.ref} ${r ? `(${r.level})` : ''} | ${x.stance} | ${x.group ?? '모름'} | ${x.method_class ?? '모름'} | ${esc(x.organism ?? '모름')} | ${esc(v)} | ${esc(x.shows)} | ${esc(x.does_not_show)} |`);
     }
     const citing = [...claims.entries()].filter(([, c]) => (c.props || []).includes(id)).map(([i]) => i);
     if (citing.length) L.push('', `- 이 속성을 거는 명제: ${citing.join(', ')}`);
@@ -747,9 +773,10 @@ function cmdRead(id, depth) {
       console.log(`  판정 ${pe.verdict} · 출처 ${pe.n_effective} · 독립 집단 ${pe.independent_min}–${pe.independent_max} · 방법 종류 ${pe.methods.length}`);
       if (pe.conflicts.length) console.log(`  수치 어긋남: ${pe.conflicts.map((x) => x.join(' / ')).join(' | ')}`);
       if (pe.incomparable.length) console.log(`  비교 불가: ${pe.incomparable.map((x) => x.join(' / ')).join(' | ')}`);
+      console.log(`  종: ${pe.organisms.join(', ') || '모름'} · 사람과의 간극: ${pr.species_gap?.to_human ?? '—'}${pr.species_gap?.why ? ` (${pr.species_gap.why})` : ''}`);
       if (pr.notes) console.log(`  메모: ${pr.notes}`);
       for (const x of pr.sources || []) {
-        console.log(`\n    ${x.ref} [${refs.get(x.ref)?.level}] ${x.stance} · 집단 ${x.group ?? '모름'} · 방법 ${x.method_class ?? '모름'}`);
+        console.log(`\n    ${x.ref} [${refs.get(x.ref)?.level}] ${x.stance} · 집단 ${x.group ?? '모름'} · 방법 ${x.method_class ?? '모름'} · 종 ${x.organism ?? '모름'}`);
         if (x.value) console.log(`      값: ${x.value.point ?? `${x.value.low}–${x.value.high}`} ${x.value.unit}`);
         console.log(`      보여줌:        ${x.shows}`);
         console.log(`      보여주지 않음: ${x.does_not_show}`);

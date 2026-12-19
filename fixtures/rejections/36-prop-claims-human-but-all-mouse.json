@@ -1,0 +1,22 @@
+{
+  "name": "출처가 전부 마우스인데 사람에서 측정했다고 적는다",
+  "expect_rule": 30,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9010",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "마우스만 보고 사람에서 쟀다고 적는다",
+          "notes": "고정물",
+          "species_gap": { "to_human": "measured_in_human", "why": "고정물", "refs": [] },
+          "sources": [
+            { "ref": "R110", "stance": "supports", "group": "a", "method_class": "knock-in", "organism": "마우스", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

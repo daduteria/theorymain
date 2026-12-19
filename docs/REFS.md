@@ -120,3 +120,6 @@
 | R112 | curated | 0 | Dose-dependent functions of Fgf8 in regulating telencephalic patterning centers |
 | R113 | curated | 0 | Rapid turnover of effector-memory CD4+ T cells in healthy humans |
 | R114 | curated | 0 | Calcium oscillations increase the efficiency and specificity of gene expression |
+| R115 | curated | 0 | Genomic responses in mouse models poorly mimic human inflammatory diseases |
+| R116 | curated | 0 | Genomic responses in mouse models greatly mimic human inflammatory diseases |
+| R117 | curated | 0 | Of mice and not men: differences between mouse and human immunology |

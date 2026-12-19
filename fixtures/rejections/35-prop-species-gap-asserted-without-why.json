@@ -1,0 +1,22 @@
+{
+  "name": "사람과 비슷하다고 단정하면서 근거를 적지 않는다",
+  "expect_rule": 30,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9009",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "근거 없이 사람과 비슷하다고 적는다",
+          "notes": "고정물",
+          "species_gap": { "to_human": "known_similar", "why": null, "refs": [] },
+          "sources": [
+            { "ref": "R110", "stance": "supports", "group": "a", "method_class": "knock-in", "organism": "마우스", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

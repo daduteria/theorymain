@@ -1,0 +1,22 @@
+{
+  "name": "출처의 종 칸을 아예 빼 버린다",
+  "expect_rule": 23,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9011",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "종 칸이 없으면 기준 모델과 대상을 구분할 수 없다",
+          "notes": "고정물",
+          "species_gap": { "to_human": "unknown", "why": null, "refs": [] },
+          "sources": [
+            { "ref": "R110", "stance": "supports", "group": "a", "method_class": "knock-in", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

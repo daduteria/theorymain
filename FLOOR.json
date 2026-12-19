@@ -1,5 +1,5 @@
 {
-  "rejections": 33,
-  "rules_enforced": 23,
+  "rejections": 37,
+  "rules_enforced": 24,
   "note": "바닥값. 내리는 것은 그 자체로 눈에 보이는 커밋이어야 한다 (SCH-0029)."
 }

@@ -213,11 +213,13 @@
   subject: { kind: "molecule", name: "FGF8", term: null },   // term 키는 필수, 모르면 null
   property: "전측 종뇌의 국소 공급원에서 확산해 신피질 전후축 영역 정체성을 결정한다",
   notes: "...",
+  species_gap: { to_human: "unknown", why: null, refs: [] },   // 필수. 아래 참조
   sources: [
     { ref: "R47",
       stance: "supports" | "contradicts" | "qualifies" | "out_of_scope",
       group: "grove-lab-uchicago" | null,      // 연구 집단. 필수 키, 모르면 null
       method_class: "in-vivo-electroporation" | null,
+      organism: "마우스" | null,                // 필수 키, 모르면 null
       value: { point|low|high, unit } | null,
       shows: "...", does_not_show: "..." } ] }
 ```
@@ -266,3 +268,34 @@
 명제는 `props: ["PROP-0001"]` 로 속성을 가리킨다. `evidence` 와 `props` 는 다른 층이다 —
 `evidence` 는 **이 명제가 그 문헌을 어떻게 읽었는가**, `props` 는 **그 특성을 둘러싼 출처 전체**다.
 `contested` 또는 `value-conflict` 인 속성을 걸면서 명제가 그 대립을 언급하지 않으면 경고한다 (규칙 27).
+
+
+## 기준 모델과 종 간극
+
+**기준 모델은 마우스 (Mus musculus) 다.** 사람부터 만들지 않는다. 이 원장이 쌓는 문헌이
+이미 마우스 중심이고, 사람에서 직접 잴 수 없는 개입 실험이 대부분이기 때문이다.
+
+그러나 **"사람과 비슷할 것"은 전제로 깔지 않는다.** 속성마다 `species_gap` 을 적는다.
+
+| `to_human` | 뜻 |
+|---|---|
+| `measured_in_human` | 사람에서 직접 쟀다 |
+| `known_similar` | 사람과 비슷하다고 알려져 있다 — **`why` 필수** |
+| `known_different` | 사람과 다르다고 알려져 있다 — **`why` 필수** |
+| `unknown` | 모른다. 경고가 뜨지만 거부되지 않는다 |
+| `not_applicable` | 종이 무관한 속성 (수학적 항등식 등) |
+
+- `species_gap` 키가 없으면 **거부** (규칙 30)
+- `known_similar`/`known_different` 라고 적고 `why` 가 비면 **거부**. 근거 없이 단정하지 않는다
+- 출처의 종이 비사람 하나뿐인데 `measured_in_human` 이라고 적으면 **거부**
+- 출처마다 `organism` 키도 필수다. 모르면 `null` (규칙 23)
+
+### 왜 이렇게까지 하는가
+
+`PROP-0007` 이 그 답이다. 마우스 모델의 급성 염증 반응이 사람과 대응하는가를 두고
+**같은 데이터셋으로 정반대 결론**이 나와 있다 — `R115`(Seok 2013)는 R² 0.0–0.1 로
+"무작위에 가깝다", `R116`(Takao & Miyakawa 2015)는 같은 데이터를 재분석해
+스피어만 ρ 0.43–0.68 로 "매우 유의하게 상관한다". 차이는 분석 대상이었다.
+`R117`(Mestas & Hughes 2004)은 기전 수준의 구체적 불일치 목록을 따로 든다.
+
+이 정도로 갈리는 문제를 전제로 삼을 수는 없다. 그래서 칸으로 만들었다.

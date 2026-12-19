@@ -1,0 +1,21 @@
+{
+  "name": "기준 모델에서 본 것을 사람으로 옮기면서 간극을 아예 적지 않는다",
+  "expect_rule": 30,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9008",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "species_gap 키가 없다",
+          "notes": "고정물",
+          "sources": [
+            { "ref": "R110", "stance": "supports", "group": "a", "method_class": "knock-in", "organism": "마우스", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}
