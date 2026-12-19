@@ -1,0 +1,21 @@
+{
+  "name": "읽었다고 적고 읽은 내용은 적지 않는다 — 빈 승급",
+  "expect_rule": 17,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "ref.promote",
+        "payload": {
+          "id": "R02",
+          "level": "curated",
+          "set": {
+            "identifier": { "db": "DOI", "id": "10.0000/placeholder-for-fixture", "citation": "고정물용 자리표시 — 실제 문헌 아님" },
+            "read_scope": "fulltext",
+            "claim_checked": null
+          }
+        }
+      }
+    ]
+  }
+}

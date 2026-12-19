@@ -1,0 +1,25 @@
+{
+  "name": "서지만 읽었다면서 내용을 적는다",
+  "expect_rule": 17,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "ref.promote",
+        "payload": {
+          "id": "R01",
+          "level": "curated",
+          "set": {
+            "identifier": {
+              "db": "DOI",
+              "id": "10.1016/j.neuron.2010.01.034",
+              "citation": "Gupta et al., 2010"
+            },
+            "read_scope": "bibliography",
+            "claim_checked": "초록을 안 읽고 쓴 내용"
+          }
+        }
+      }
+    ]
+  }
+}

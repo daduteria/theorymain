@@ -1,0 +1,23 @@
+{
+  "name": "읽은 범위 없이 근거 수준을 curated 로 올린다 — 서지만 봤는지 전문을 봤는지 알 수 없게",
+  "expect_rule": 17,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "ref.promote",
+        "payload": {
+          "id": "R03",
+          "level": "curated",
+          "set": {
+            "identifier": {
+              "db": "DOI",
+              "id": "10.0000/placeholder-for-fixture",
+              "citation": "고정물용 자리표시 — 실제 문헌 아님"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

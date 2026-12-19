@@ -65,7 +65,7 @@
 | `claim.retire` | 철회 — 지우지 않는다 | `id` **`why`** |
 | `term.add` / `term.revise` | 용어 | `id` `term` `definition` `kind` `not` |
 | `ref.add` | 문헌 등록 (`asserted` 로 시작) | `id` `title` + 모름 칸 3개 |
-| `ref.promote` | 원문 확인 → 근거 수준 승급 | `id` `level` + 수준별 필수 칸 |
+| `ref.promote` | 확인 결과 반영 → 근거 수준 변경 | `id` `level` + 수준별 필수 칸 |
 
 ## 명제 (`claim.add` 의 payload)
 
@@ -109,16 +109,16 @@
 | 판정 | 뜻 |
 |---|---|
 | `no-evidence` | 근거 문헌이 하나도 없음 |
-| `unverified` | 근거가 전부 원문 미확인(`asserted` 등) |
-| `part-curated` | 일부만 원문 확인됨 |
-| `all-curated` | 전부 원문 확인됨 |
+| `refs:unverified` | 식별자가 해결된 문헌이 하나도 없음 (`asserted` 등) |
+| `refs:part-curated` | 일부 문헌만 식별자가 해결됨 (`read_scope` 를 따로 볼 것) |
+| `refs:all-curated` | 모든 문헌의 식별자가 해결됨 (`read_scope` 를 따로 볼 것) |
 | `retired` | 철회됨 |
 
 ## 근거 수준 (`SCH-0101`)
 
 | 수준 | 필수 칸 |
 |---|---|
-| `curated` | `identifier` = `{db: DOI\|PMID, id, citation}`. **확인 못 하면 curated 금지** |
+| `curated` | `identifier` = `{db: DOI\|PMID, id, citation}` + `read_scope`. **식별자를 해결 못 하면 curated 금지** |
 | `abstracted` | `basis` — 무엇에서 추론했는지 |
 | `computed` | `tool` |
 | `predicted` | `confidence` 0–1 |
@@ -186,7 +186,8 @@
 
 ## 하지 않는 것
 
-- 원문을 열어 확인하기 전에 `curated` 로 올리지 않는다. 목록에 있다는 사실은 근거가 아니다.
+- 식별자를 해결하기 전에 `curated` 로 올리지 않는다. 목록에 있다는 사실은 근거가 아니다.
+- `curated` 는 "원문 확인"이 아니다. 어디까지 읽었는지는 `read_scope` 가 따로 적는다. 초록만 읽고 `fulltext` 를 적지 않는다.
 - 반증 조건을 쓸 수 없는 명제를 `HYP` 로 등록하지 않는다.
 - 기존 영구 ID(`P`/`D`/`IH`/`H`/`MEM`/`CPL`/`OP`/`LC`/`BR`/`B`/`M`/`DCS`/`E`/`S`/`Q`/`R`/`VP`/`VC`)를 삭제·재번호화하지 않는다.
 - 명제를 지우지 않는다. `claim.retire` 로 사유와 함께 사슬에 남긴다.

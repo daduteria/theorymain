@@ -1,0 +1,21 @@
+{
+  "name": "DOI·PMID 가 아닌 식별자(ISBN)로 curated 를 주장한다",
+  "expect_rule": 17,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "ref.promote",
+        "payload": {
+          "id": "R68",
+          "level": "curated",
+          "set": {
+            "identifier": { "db": "ISBN", "id": "978-0-471-24195-9", "citation": "Cover & Thomas (2006)" },
+            "read_scope": "fulltext",
+            "claim_checked": "엔트로피 항등식"
+          }
+        }
+      }
+    ]
+  }
+}

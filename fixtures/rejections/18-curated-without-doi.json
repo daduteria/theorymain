@@ -7,7 +7,7 @@
       {
         "kind": "ref.promote",
         "payload": {
-          "id": "R01",
+          "id": "R02",
           "level": "curated",
           "set": {
             "checked_on": "2026-12-19"

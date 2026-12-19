@@ -53,7 +53,7 @@ const TAGS = new Set(['DEF', 'OBS', 'THEORY', 'HYP', 'ANALOGY', 'OPEN', 'LIMIT']
 const LEVELS = new Set(['curated', 'abstracted', 'computed', 'predicted', 'asserted']);
 // SCH-0101 — 수준마다 필수 칸.
 const LEVEL_REQUIRES = {
-  curated: ['identifier'], // {db: DOI|PMID, id, citation}
+  curated: ['identifier', 'read_scope'], // {db: DOI|PMID, id, citation} + 무엇을 읽었는가
   abstracted: ['basis'],
   computed: ['tool'],
   predicted: ['confidence'],
@@ -61,6 +61,9 @@ const LEVEL_REQUIRES = {
 };
 // SCH-0102 — 모름은 빈칸이 아니라 null 로 명시한다. 키 자체가 없으면 거부.
 const REF_KNOWN_SLOTS = ['claim_checked', 'method', 'limits'];
+// 확인의 깊이. 유료 장벽 때문에 abstract 에서 멈추는 일이 흔하다 —
+// 그것을 fulltext 인 척 적지 않게 하는 것이 이 칸의 목적이다.
+const READ_SCOPES = new Set(['bibliography', 'abstract', 'fulltext']);
 const EVENT_KINDS = new Set([
   'claim.add', 'claim.revise', 'claim.retire',
   'term.add', 'term.revise',
@@ -226,6 +229,14 @@ export function validate(state, rep) {
       if (!idf.id || !idf.citation) rep.err(at, 17, 'curated 에는 식별자와 citation 이 모두 필요하다');
     }
     if (r.level === 'predicted' && !(r.confidence >= 0 && r.confidence <= 1)) rep.err(at, 17, 'confidence 는 0–1');
+    if (r.read_scope !== undefined && r.read_scope !== null && !READ_SCOPES.has(r.read_scope))
+      rep.err(at, 17, `알 수 없는 read_scope: ${r.read_scope} (bibliography|abstract|fulltext)`);
+    // 초록만 읽고 저자의 한계를 적었다면 그 출처가 의심스럽다.
+    if (r.read_scope === 'bibliography' && (r.claim_checked || r.limits))
+      rep.err(at, 17, 'read_scope 가 bibliography 인데 내용(claim_checked/limits)이 적혀 있다');
+    // 읽었다고 적었으면 읽은 내용이 있어야 한다. 빈 승급 차단.
+    if ((r.read_scope === 'abstract' || r.read_scope === 'fulltext') && !String(r.claim_checked ?? '').trim())
+      rep.err(at, 17, `read_scope 가 ${r.read_scope} 인데 claim_checked 가 비었다 — 읽었다면 그 문헌이 무엇을 주장하는지 적는다`);
     for (const k of REF_KNOWN_SLOTS) {
       if (!(k in r)) rep.err(at, 19, `모름 칸 ${k} 가 아예 없다 — 모르면 null 로 명시한다`);
     }
@@ -327,9 +338,9 @@ export function claimEvidence(c, refs) {
   let verdict;
   if (c.retired) verdict = 'retired';
   else if (!lv.length) verdict = 'no-evidence';
-  else if (lv.every((l) => l === 'curated')) verdict = 'all-curated';
-  else if (lv.some((l) => l === 'curated')) verdict = 'part-curated';
-  else verdict = 'unverified';
+  else if (lv.every((l) => l === 'curated')) verdict = 'refs:all-curated';
+  else if (lv.some((l) => l === 'curated')) verdict = 'refs:part-curated';
+  else verdict = 'refs:unverified';
   return { n: lv.length, counts, verdict };
 }
 
@@ -354,7 +365,7 @@ function genClaims(state) {
     if (c.retired) L.push(`**철회됨** — ${c.retired_why}`, '');
     L.push(`${c.text}`, '');
     L.push(`- 태그: ${(c.tag || []).join(' · ')}`);
-    L.push(`- 근거 판정(계산): **${e.verdict}** — ${Object.entries(e.counts).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음'}`);
+    L.push(`- 문헌 수준(계산): **${e.verdict}** — ${Object.entries(e.counts).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음'}. 이것은 문헌의 식별자 수준이지 이 명제가 지지된다는 뜻이 아니다. 무엇이 받쳐지고 무엇이 안 받쳐지는지는 아래 \`보여주지 않음\` 을 읽을 것.`);
     if (c.source) L.push(`- 산문 출처: ${c.source} · \`${c.anchor || ''}\``);
     if ((c.terms || []).length) L.push(`- 용어: ${c.terms.join(' · ')}`);
     if ((c.premises || []).length) L.push(`- 전제: ${c.premises.map((p) => `[${p}](${anchor(p)})`).join(' · ')}`);
@@ -441,11 +452,17 @@ function genStatus(state) {
   for (const k of Object.keys(byVerdict).sort()) L.push(`| ${k} | ${byVerdict[k]} |`);
   L.push('', '## 문헌 근거 수준', '', '| 수준 | 수 |', '|---|---|');
   for (const k of Object.keys(byLevel).sort()) L.push(`| ${k} | ${byLevel[k]} |`);
+  const byScope = {};
+  for (const r of refs.values()) if (r.read_scope) byScope[r.read_scope] = (byScope[r.read_scope] || 0) + 1;
+  if (Object.keys(byScope).length) {
+    L.push('', '## 읽은 범위 (확인의 깊이)', '', '| 범위 | 수 |', '|---|---|');
+    for (const k of Object.keys(byScope).sort()) L.push(`| ${k} | ${byScope[k]} |`);
+  }
   L.push('', '## 비어 있는 곳', '');
   const noEv = live.filter((c) => !(c.evidence || []).length).map((c) => c.id ?? '').filter(Boolean);
   const noEvIds = [...claims.entries()].filter(([, c]) => !c.retired && !(c.evidence || []).length).map(([i]) => i);
   L.push(`- 근거 문헌이 없는 명제: ${noEvIds.length}${noEvIds.length ? ' — ' + noEvIds.join(', ') : ''}`);
-  L.push(`- 원문 확인된 문헌: ${byLevel.curated || 0} / ${refs.size}`);
+  L.push(`- 식별자 해결된 문헌(curated): ${byLevel.curated || 0} / ${refs.size}`);
   void noEv;
   return L.join('\n');
 }
@@ -457,7 +474,10 @@ const GENERATED = [
   ['docs/STATUS.md', genStatus],
 ];
 
-// 손글 문서의 자리 표시 숫자 (MOD-02) — <!--n:key-->33<!--/n-->
+// 손글 문서 — 자리 표시 숫자만 생성기가 채운다 (MOD-02)
+const HANDWRITTEN = ['README.md', 'PLAN.md'];
+
+// 자리 표시 숫자 (MOD-02) — <!--n:key-->33<!--/n-->
 function markerValues(state) {
   const live = [...state.claims.values()].filter((c) => !c.retired);
   const curated = [...state.refs.values()].filter((r) => r.level === 'curated').length;
@@ -483,11 +503,13 @@ export function build(state, { write }) {
     if (write) { if (cur !== next) fs.writeFileSync(full, next); }
     else if (cur !== next) rep.err(rel, 18, '생성물이 원본과 다르다 — build 를 돌려야 한다 (또는 손으로 고쳤다)');
   }
-  if (fs.existsSync(P.readme)) {
-    const cur = fs.readFileSync(P.readme, 'utf8');
+  for (const rel of HANDWRITTEN) {
+    const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) continue;
+    const cur = fs.readFileSync(full, 'utf8');
     const next = fillMarkers(cur, markerValues(state));
-    if (write) { if (cur !== next) fs.writeFileSync(P.readme, next); }
-    else if (cur !== next) rep.err('README.md', 18, '손글 문서의 자리 표시 숫자가 낡았다');
+    if (write) { if (cur !== next) fs.writeFileSync(full, next); }
+    else if (cur !== next) rep.err(rel, 18, '손글 문서의 자리 표시 숫자가 낡았다');
   }
   return rep;
 }
@@ -543,6 +565,7 @@ function cmdRead(id, depth) {
   }
   const e = claimEvidence(c, refs);
   console.log(`${id} [${(c.tag || []).join(' ')}] ${e.verdict}${c.retired ? ' (철회)' : ''}`);
+  console.log('  (문헌 수준이지 명제의 지지도가 아니다)');
   console.log(`  ${c.text}`);
   if (depth === 0) return 0;
   if ((c.terms || []).length) {
@@ -597,7 +620,10 @@ function cmdCheck({ fix = false } = {}) {
   const live = [...state.claims.values()].filter((c) => !c.retired).length;
   const curated = [...state.refs.values()].filter((r) => r.level === 'curated').length;
   console.log(`\n사건 ${events.length} · 명제 ${live} · 용어 ${state.terms.size} · 문헌 ${state.refs.size}`);
-  console.log(`원문 확인(curated) 문헌: ${curated}/${state.refs.size}`);
+  const scopes = {};
+  for (const r of state.refs.values()) if (r.level === 'curated') scopes[r.read_scope ?? 'null'] = (scopes[r.read_scope ?? 'null'] || 0) + 1;
+  const scopeStr = Object.entries(scopes).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음';
+  console.log(`식별자 해결(curated) 문헌: ${curated}/${state.refs.size} — 읽은 범위: ${scopeStr}`);
   console.log(`error ${rep.errors.length} · warn ${rep.warns.length}`);
   return rep.errors.length ? 1 : 0;
 }
