@@ -1,0 +1,15 @@
+{
+  "name": "'차이 없음' 을 동등성 여유 없이 주장한다",
+  "expect_rule": 34,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      { "kind": "prereg.add",
+        "payload": { "id": "PRE-9001", "target": "CLM-0030", "kind": "computational",
+          "question": "고정물 — 차이가 없는가",
+          "engine": "tools/reach.mjs@1",
+          "criteria": { "metric": "path_length", "op": "equivalent", "threshold": 5, "margin": null, "unit": "단계" },
+          "blind": { "achieved": false, "why": "고정물" } } }
+    ]
+  }
+}

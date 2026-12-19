@@ -1,0 +1,14 @@
+{
+  "name": "가려지지 않았다고 적으면서 왜 그런지는 적지 않는다",
+  "expect_rule": 34,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      { "kind": "prereg.add",
+        "payload": { "id": "PRE-9002", "target": "PROP-0003", "kind": "empirical",
+          "question": "고정물",
+          "criteria": null, "decision_rule": "고정물",
+          "blind": { "achieved": false, "why": "" } } }
+    ]
+  }
+}

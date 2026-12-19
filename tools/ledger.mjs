@@ -72,7 +72,15 @@ const EVENT_KINDS = new Set([
   'ref.add', 'ref.promote',
   'prop.add', 'prop.revise', 'prop.retire',
   'ext.add',
+  'prereg.add', 'run.add', 'prereg.judge',
 ]);
+// 예측 판정 (MOD-09). 기준은 데이터를 보기 전에 사슬에 박힌다 — 순서가 증거다.
+const PREREG_KINDS = new Set(['computational', 'empirical']);
+const CRIT_OPS = new Set(['<=', '>=', '==', 'between', 'equivalent']);
+// SCH-0193 — 일치·모순·가를 수 없음. SCH-0145 — 기준이 없으면 통과가 아니라 '기준 없음'.
+const VERDICTS = new Set(['agree', 'contradict', 'undecidable', 'no_criterion']);
+// SCH-0113 — 실행기 출력에 판결 칸이 있으면 거부한다. 판결은 판정자만 내린다.
+const RUN_FORBIDDEN = ['verdict', 'pass', 'passed', 'supported', 'refuted', 'ok', 'success', 'conclusion'];
 // 한 주체(분자·세포·계)의 한 속성에 대한 출처들의 태도.
 // out_of_scope 는 "이 문헌을 봤지만 이 속성을 다루지 않는다" — 걸어놓고 안 받치는 것을 드러낸다.
 const STANCES = new Set(['supports', 'contradicts', 'qualifies', 'out_of_scope']);
@@ -130,6 +138,7 @@ export function readLog(rep) {
 // ── 사건 재생 → 상태 (저장하지 않고 매번 계산: SCH-0034) ──────────
 export function replay(events, rep) {
   const claims = new Map(), terms = new Map(), refs = new Map(), props = new Map(), exts = new Map();
+  const pregs = new Map(), runs = [];
   for (const e of events) {
     const at = `seq ${e.seq}`;
     const p = e.payload || {};
@@ -169,6 +178,19 @@ export function replay(events, rep) {
         if (refs.has(p.id)) { rep?.err(at, 1, `문헌 번호 재사용: ${p.id}`); break; }
         refs.set(p.id, { ...p, level: p.level || 'asserted' });
         break;
+      case 'prereg.add':
+        if (pregs.has(p.id)) { rep?.err(at, 1, `사전등록 번호 재사용: ${p.id}`); break; }
+        pregs.set(p.id, { ...p, seq: e.seq, judgements: [] });
+        break;
+      case 'run.add':
+        runs.push({ ...p, seq: e.seq, at: e.at });
+        break;
+      case 'prereg.judge': {
+        const pg = pregs.get(p.id);
+        if (!pg) { rep?.err(at, 20, `없는 사전등록을 판정한다: ${p.id}`); break; }
+        pg.judgements.push({ ...p, seq: e.seq, at: e.at });
+        break;
+      }
       case 'ext.add':
         if (exts.has(p.id)) { rep?.err(at, 1, `외부 스냅샷 번호 재사용: ${p.id}`); break; }
         exts.set(p.id, { ...p });
@@ -201,7 +223,7 @@ export function replay(events, rep) {
       }
     }
   }
-  return { claims, terms, refs, props, exts };
+  return { claims, terms, refs, props, exts, pregs, runs };
 }
 
 // ── 번호 사전 (SCH-0096) ──────────────────────────────────────────
@@ -247,7 +269,7 @@ function cycleIn(graph) {
 }
 
 export function validate(state, rep) {
-  const { claims, terms, refs, props, exts } = state;
+  const { claims, terms, refs, props, exts, pregs, runs } = state;
   const nss = loadNamespaces(rep);
   const prose = theorySourceIds();
   const SOURCE_RE = /^(P\d{2}|D\d{2}|IH\d{2}|H\d{2}|MEM\d{2}|CPL\d{2}|OP\d{2}|LC\d{2}|BR\d{2}|B\d{2}|M\d{2}|DCS\d{2}|E\d{2}|S\d{2}|Q\d{2}|VP\d{2}|VC\d{2})$/;
@@ -399,6 +421,79 @@ export function validate(state, rep) {
       rep.warn(at, 28, `출처는 ${e.n_effective}개지만 독립 집단은 ${e.independent_min}–${e.independent_max}개다 — 같은 연구실일 수 있다`);
     if (e.n_effective > 1 && e.methods.length <= 1)
       rep.warn(at, 28, '출처가 여럿인데 방법 종류가 하나다 — 같은 방법의 공통 오차는 재현으로 걸러지지 않는다');
+  }
+
+  // ── 예측 판정 (규칙 34–37, MOD-09)
+  const runBySeq = new Map(runs.map((r) => [r.seq, r]));
+  for (const r of runs) {
+    const at = `run/seq ${r.seq}`;
+    if (!pregs.has(r.prereg)) { rep.err(at, 35, `없는 사전등록을 가리킨다: ${r.prereg}`); continue; }
+    const pg = pregs.get(r.prereg);
+    if (r.seq <= pg.seq) rep.err(at, 35, `실행이 사전등록보다 앞선다 — 기준은 데이터를 보기 전에 박혀야 한다`);
+    // SCH-0113 — 실행기 출력에 판결 칸 금지
+    for (const k of RUN_FORBIDDEN)
+      if (k in r || (r.output && typeof r.output === 'object' && k in r.output))
+        rep.err(at, 35, `실행기 출력에 판결 칸 '${k}' 가 있다 — 판결은 판정자만 내린다 (SCH-0113)`);
+    for (const k of ['engine', 'input_sha256'])
+      if (!String(r[k] ?? '').trim()) rep.err(at, 35, `${k} 가 비었다`);
+    if (!r.output || typeof r.output !== 'object') rep.err(at, 35, 'output 이 객체가 아니다');
+    // 실행 입력이 동결한 스냅샷과 같은가
+    if (r.input_sha256 && ![...exts.values()].some((x) => x.sha256 === r.input_sha256))
+      rep.err(at, 35, `input_sha256 이 어느 동결 스냅샷과도 맞지 않는다: ${String(r.input_sha256).slice(0, 12)}…`);
+  }
+
+  for (const [id, pg] of pregs) {
+    const at = `prereg/${id}`;
+    if (!idKind(id, nss)) rep.err(at, 16, '번호 사전에 없는 번호 모양');
+    if (!PREREG_KINDS.has(pg.kind)) rep.err(at, 34, `알 수 없는 kind: ${pg.kind}`);
+    if (!String(pg.question ?? '').trim()) rep.err(at, 34, 'question 이 비었다');
+    // SCH-0032 — 예측자는 검증용 관찰을 보면 안 된다. 실제로 가려졌는지를 사실대로 적는다.
+    const bl = pg.blind;
+    if (bl == null || typeof bl !== 'object') rep.err(at, 34, 'blind 키가 없다 — 예측자가 관찰을 못 보았는지 사실대로 적는다 (SCH-0032)');
+    else {
+      if (typeof bl.achieved !== 'boolean') rep.err(at, 34, 'blind.achieved 가 참/거짓이 아니다');
+      if (bl.achieved === false && !String(bl.why ?? '').trim())
+        rep.err(at, 34, 'blind.achieved 가 거짓인데 why 가 비었다 — 왜 가려지지 않았는지 적는다');
+    }
+    if (!(claims.has(pg.target) || props.has(pg.target))) rep.err(at, 34, `target 이 없는 명제·속성이다: ${pg.target}`);
+    if (!('criteria' in pg)) rep.err(at, 34, 'criteria 키가 없다 — 기준이 없으면 null 로 명시한다');
+    const cr = pg.criteria;
+    if (cr != null) {
+      if (!String(cr.metric ?? '').trim()) rep.err(at, 34, 'criteria.metric 이 비었다');
+      if (!CRIT_OPS.has(cr.op)) rep.err(at, 34, `알 수 없는 criteria.op: ${cr.op}`);
+      if (!String(cr.unit ?? '').trim()) rep.err(at, 34, 'criteria.unit 이 비었다');
+      if (cr.op === 'equivalent' && typeof cr.margin !== 'number')
+        rep.err(at, 34, "op 가 equivalent 인데 margin 이 없다 — '차이 없음' 은 기각 실패가 아니라 동등성 여유로만 주장한다 (SCH-0193)");
+      if (cr.op === 'between' && !(typeof cr.low === 'number' && typeof cr.high === 'number'))
+        rep.err(at, 34, 'op 가 between 인데 low/high 가 숫자가 아니다');
+      if (cr.op !== 'between' && typeof cr.threshold !== 'number')
+        rep.err(at, 34, 'criteria.threshold 가 숫자가 아니다');
+    } else if (!String(pg.decision_rule ?? '').trim()) {
+      rep.err(at, 34, 'criteria 가 null 인데 decision_rule 도 비었다 — 어떻게 가릴지는 적어야 한다');
+    }
+    if (pg.kind === 'computational' && !String(pg.engine ?? '').trim())
+      rep.err(at, 34, 'kind 가 computational 인데 engine 이 없다 — 무엇으로 계산할지 미리 적는다');
+
+    for (const j of pg.judgements) {
+      const jat = `prereg/${id} 판정 seq ${j.seq}`;
+      if (!VERDICTS.has(j.verdict)) { rep.err(jat, 36, `알 수 없는 verdict: ${j.verdict}`); continue; }
+      if (!String(j.why ?? '').trim()) rep.err(jat, 36, 'why 가 비었다');
+      // 가려지지 않은 예측의 판정은 검증이 아니라 탐색이다. 그렇게 적어야 한다.
+      if (pg.blind?.achieved === false && j.exploratory !== true)
+        rep.err(jat, 36, 'blind.achieved 가 거짓인 사전등록의 판정에는 exploratory: true 가 있어야 한다 — 이것은 검증이 아니다');
+      if (pg.blind?.achieved === true && j.exploratory === true)
+        rep.err(jat, 36, 'blind.achieved 가 참인데 판정을 exploratory 로 적었다');
+      const run = runBySeq.get(j.run);
+      if (typeof j.run !== 'number' || !run) { rep.err(jat, 36, `run (실행 seq) 이 없거나 가리키는 실행이 없다: ${j.run}`); continue; }
+      if (run.prereg !== id) rep.err(jat, 36, `다른 사전등록의 실행을 판정한다: ${run.prereg}`);
+      if (j.seq <= run.seq) rep.err(jat, 36, '판정이 실행보다 앞선다');
+      // 핵심 — 기준과 관측에서 다시 센 판정과 다르면 거부한다
+      const observed = cr == null ? null : run.output?.[cr.metric];
+      const recomputed = judgeOf(cr, observed);
+      if (recomputed !== j.verdict)
+        rep.err(jat, 37, `적은 판정 '${j.verdict}' 이 기준에서 다시 센 '${recomputed}' 과 다르다 (관측 ${cr?.metric}=${observed})`);
+    }
+    if (!pg.judgements.length) rep.warn(at, 34, '아직 판정되지 않았다 (열린 사전등록)');
   }
 
   // ── 용어
@@ -565,6 +660,26 @@ export function propEvidence(pr, refs) {
            methods: [...methods], organisms, conflicts, incomparable, refLevel, verdict };
 }
 
+// 기준과 관측에서 판정을 다시 센다. 판정자가 적은 verdict 와 다르면 검사기가 거부한다 (MOD-09).
+export function judgeOf(criteria, observed) {
+  if (criteria == null) return 'no_criterion';              // SCH-0145
+  if (typeof observed !== 'number' || !Number.isFinite(observed)) return 'undecidable';
+  const { op, threshold, low, high, margin } = criteria;
+  switch (op) {
+    case '<=': return observed <= threshold ? 'agree' : 'contradict';
+    case '>=': return observed >= threshold ? 'agree' : 'contradict';
+    case '==': return observed === threshold ? 'agree' : 'contradict';
+    case 'between':
+      if (typeof low !== 'number' || typeof high !== 'number') return 'undecidable';
+      return observed >= low && observed <= high ? 'agree' : 'contradict';
+    // SCH-0193 — '차이 없음' 은 기각 실패가 아니라 동등성 여유로만 주장할 수 있다
+    case 'equivalent':
+      if (typeof margin !== 'number') return 'undecidable';
+      return Math.abs(observed - threshold) <= margin ? 'agree' : 'contradict';
+    default: return 'undecidable';
+  }
+}
+
 // ── 생성 문서 (SCH-0046 — 시각·난수 금지, 같은 원본이면 같은 바이트) ──
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const anchor = (id) => `#${id.toLowerCase()}`;
@@ -727,8 +842,48 @@ function genProps(state) {
   return L.join('\n');
 }
 
+function genPreregs(state) {
+  const { pregs, runs, claims, props } = state;
+  const L = ['# 예측 판정 (생성물)', '',
+    '이 문서는 `ledger/log.jsonl` 에서 생성된다. 손으로 고치지 않는다.', '',
+    '기준은 데이터를 보기 전에 사슬에 박힌다 — **순서가 증거다.** 실행기 출력에는 판결 칸이 없고',
+    '(SCH-0113) 판정은 기준과 관측에서 다시 셈해 대조된다. 어긋나면 거부된다.', '',
+    '`exploratory` 로 표시된 판정은 **검증이 아니다.** 예측자가 관찰을 미리 본 경우다.', ''];
+  if (!pregs.size) { L.push('_아직 없다._'); return L.join('\n'); }
+  L.push('| 번호 | 대상 | 종류 | 가려짐 | 기준 | 판정 |', '|---|---|---|---|---|---|');
+  for (const id of [...pregs.keys()].sort()) {
+    const pg = pregs.get(id);
+    const last = pg.judgements[pg.judgements.length - 1];
+    const cr = pg.criteria;
+    const crs = cr ? `${cr.metric} ${cr.op} ${cr.op === 'between' ? `${cr.low}–${cr.high}` : cr.threshold}${cr.margin != null ? ` ±${cr.margin}` : ''} ${cr.unit}` : '없음 (산문)';
+    L.push(`| [${id}](${anchor(id)}) | ${pg.target} | ${pg.kind} | ${pg.blind?.achieved ? '예' : '아니오'} | ${esc(crs)} | ${last ? `${last.verdict}${last.exploratory ? ' (탐색)' : ''}` : '**열림**'} |`);
+  }
+  for (const id of [...pregs.keys()].sort()) {
+    const pg = pregs.get(id);
+    L.push('', `## ${id}`, '', `**대상** ${pg.target} — ${esc((claims.get(pg.target) || props.get(pg.target))?.text ?? (props.get(pg.target)?.property ?? ''))}`, '',
+      `- 물음: ${esc(pg.question)}`,
+      `- 등록 seq: ${pg.seq} · 종류: ${pg.kind}`,
+      `- 가려짐: **${pg.blind?.achieved ? '예' : '아니오'}**${pg.blind?.why ? ` — ${esc(pg.blind.why)}` : ''}`);
+    if (pg.criteria) L.push(`- 기준: \`${pg.criteria.metric}\` ${pg.criteria.op} ${pg.criteria.op === 'between' ? `${pg.criteria.low}–${pg.criteria.high}` : pg.criteria.threshold}${pg.criteria.margin != null ? ` ±${pg.criteria.margin}` : ''} (${pg.criteria.unit})`);
+    else L.push(`- 기준: 없음 — 가리는 법: ${esc(pg.decision_rule)}`);
+    if (pg.engine) L.push(`- 실행기: \`${pg.engine}\``);
+    if (pg.notes) L.push('', `> ${esc(pg.notes)}`);
+    const mine = runs.filter((r) => r.prereg === id);
+    for (const r of mine) {
+      L.push('', `### 실행 seq ${r.seq}`, '', `- 실행기: \`${r.engine}\` · 입력 해시 \`${String(r.input_sha256).slice(0, 12)}…\``, '',
+        '| 지표 | 값 |', '|---|---|');
+      for (const [k, v] of Object.entries(r.output || {})) L.push(`| ${k} | ${esc(v)} |`);
+    }
+    for (const j of pg.judgements)
+      L.push('', `### 판정 seq ${j.seq} — **${j.verdict}**${j.exploratory ? ' (탐색 — 검증 아님)' : ''}`, '', esc(j.why));
+    if (!pg.judgements.length) L.push('', '**아직 판정되지 않았다.**');
+  }
+  return L.join('\n');
+}
+
 const GENERATED = [
   ['docs/CLAIMS.md', genClaims],
+  ['docs/PREREGS.md', genPreregs],
   ['docs/PROPS.md', genProps],
   ['docs/TERMS.md', genTerms],
   ['docs/REFS.md', genRefs],

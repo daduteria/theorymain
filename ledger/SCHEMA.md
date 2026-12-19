@@ -325,3 +325,55 @@
 
 **비슷한 번호에 갖다 붙이지 않는다.** FGF2 는 FGF8 이 아니고, 칼모듈린은 CaMKII 가
 아니며, CD8 기억세포는 CD4 가 아니다. 결합할 분자가 없으면 결합하지 않는다.
+
+
+## 예측 판정 — `PRE-####` (MOD-09)
+
+예측이 맞았는지 가리려면 **무엇이면 맞은 것인지를 결과를 보기 전에 정해야** 한다.
+데이터를 본 뒤에 기준을 정하면 "맞음" 은 순환이다.
+
+```
+{ kind: "prereg.add",
+  payload: { id: "PRE-0001", target: "CLM-0030" | "PROP-0005",
+             kind: "computational" | "empirical",
+             question: "...",
+             engine: "tools/reach.mjs@1 — ...",        // computational 이면 필수
+             criteria: { metric, op, threshold|low/high, margin, unit } | null,
+             decision_rule: "...",                      // criteria 가 null 이면 필수
+             blind: { achieved: false, why: "..." } } }
+
+{ kind: "run.add",                                      // 실행기 출력 — 판결 칸 금지
+  payload: { prereg: "PRE-0001", engine, input_sha256, output: {...} } }
+
+{ kind: "prereg.judge",
+  payload: { id, run: <실행 seq>, verdict, exploratory, why } }
+```
+
+### 네 갈래 판정 (SCH-0193 · SCH-0145)
+
+| 판정 | 뜻 |
+|---|---|
+| `agree` | 기준을 만족했다 |
+| `contradict` | 기준을 어겼다 |
+| `undecidable` | 가를 수 없다 (관측이 수가 아니거나 동등성 여유가 없다) |
+| `no_criterion` | 기준이 없다 — **통과가 아니다** |
+
+`op` 는 `<=` `>=` `==` `between` `equivalent` 다. **`equivalent` 에는 `margin` 이 필수다** —
+"차이 없음" 은 기각 실패가 아니라 동등성 여유로만 주장할 수 있다 (SCH-0193).
+
+### 검사기가 무는 것
+
+- 실행이 사전등록보다 앞서면 **거부** — 사슬 순서가 곧 증거다
+- 실행기 출력에 `verdict`·`pass`·`supported` 같은 판결 칸이 있으면 **거부** (SCH-0113)
+- `input_sha256` 이 동결한 스냅샷 해시와 맞지 않으면 **거부**
+- **판정자가 적은 `verdict` 가 기준과 관측에서 다시 센 값과 다르면 거부** (규칙 37).
+  이것이 핵심이다. 숫자가 어기는데 "일치" 라고 쓸 수 없다
+- `blind.achieved` 가 거짓인데 `why` 가 비면 **거부**
+- 가려지지 않은 예측의 판정에 `exploratory: true` 가 없으면 **거부**
+
+### 한 세션 안에서는 가려질 수 없다
+
+SCH-0032 는 예측하는 쪽이 검증용 관찰을 보지 못할 것을 요구한다. 예측자와 실행자가
+같은 세션이면 그것은 만족될 수 없다 — 자료를 쥔 다른 쪽이 있어야 한다. 사슬 순서는
+등록이 실행보다 앞섬을 증명하지만 **가려짐을 증명하지는 않는다.** 그 구별을
+`blind.achieved` 로 적고, 가려지지 않은 판정은 `exploratory` 로 표시해 검증과 가른다.

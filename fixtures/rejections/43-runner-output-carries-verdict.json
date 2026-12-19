@@ -1,0 +1,13 @@
+{
+  "name": "실행기 출력에 판결 칸이 들어 있다 — 판결은 판정자만 내린다",
+  "expect_rule": 35,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      { "kind": "run.add",
+        "payload": { "prereg": "PRE-0001", "engine": "tools/reach.mjs@1",
+          "input_sha256": "faa99dfe383298d812263653107fecd0c78b93c532d117b3e2b9563423451db5",
+          "output": { "path_exists": 1, "verdict": "agree" } } }
+    ]
+  }
+}

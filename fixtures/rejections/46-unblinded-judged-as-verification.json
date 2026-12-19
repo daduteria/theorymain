@@ -1,0 +1,12 @@
+{
+  "name": "가려지지 않은 예측의 판정을 검증인 것처럼 적는다",
+  "expect_rule": 36,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      { "kind": "prereg.judge",
+        "payload": { "id": "PRE-0001", "run": 232, "verdict": "contradict",
+          "why": "고정물 — exploratory 를 빼고 적었다" } }
+    ]
+  }
+}

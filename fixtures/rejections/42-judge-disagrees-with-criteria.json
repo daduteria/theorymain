@@ -1,0 +1,12 @@
+{
+  "name": "기준이 모순이라고 말하는데 판정자가 일치라고 적는다",
+  "expect_rule": 37,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      { "kind": "prereg.judge",
+        "payload": { "id": "PRE-0001", "run": 232, "verdict": "agree", "exploratory": true,
+          "why": "고정물 — 기준은 path_exists==1 인데 관측은 0 이다" } }
+    ]
+  }
+}

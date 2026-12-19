@@ -12,3 +12,4 @@
 {"ns":"CARD","status":"external","pattern":"(SCH-\\d{4}|CMP-\\d{4}|MOD-\\d{2})","examples":["SCH-0101","MOD-06"],"defined_by":"Duckiteat/SCHEMA_DATA","href":null,"note":"설계 카드. 이 원장의 설계 근거"}
 {"ns":"PROP","status":"own","pattern":"PROP-\\d{4}","examples":["PROP-0001"],"defined_by":"ledger/log.jsonl (prop.add)","href":"docs/PROPS.md","note":"한 주체(분자·세포·계)의 한 특성에 걸린 출처 묶음. 명제가 props 로 가리킨다. 개수가 아니라 독립 집단 수가 재현의 단위다"}
 {"ns":"EXT","status":"own","pattern":"EXT-\\d{2}","examples":["EXT-01"],"defined_by":"ledger/log.jsonl (ext.add)","href":"ledger/external/","note":"외부 DB 스냅샷. 원본 커밋과 바이트 해시를 박아 동결한다. 해시가 어긋나면 검사기가 거부한다"}
+{"ns":"PRE","status":"own","pattern":"PRE-\\d{4}","examples":["PRE-0001"],"defined_by":"ledger/log.jsonl (prereg.add)","href":"docs/PREREGS.md","note":"예측 사전등록. 기준은 데이터를 보기 전에 사슬에 박힌다 (MOD-09). 가려지지 않은 예측의 판정은 검증이 아니라 탐색이다"}
