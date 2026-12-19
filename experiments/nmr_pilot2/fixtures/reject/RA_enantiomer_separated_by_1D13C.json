@@ -1,0 +1,16 @@
+{
+ "method": {
+  "technique": "NMR",
+  "nucleus": "13C",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "alt_kind": "거울상",
+ "result": "가름",
+ "candidate_role": "alternative",
+ "_expect": "R-A"
+}

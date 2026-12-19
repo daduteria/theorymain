@@ -1,0 +1,15 @@
+{
+ "method": {
+  "technique": "NMR",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "alt_kind": "위치 이성질체",
+ "result": "가를 수 없음",
+ "candidate_role": "alternative",
+ "_expect": "R-B"
+}

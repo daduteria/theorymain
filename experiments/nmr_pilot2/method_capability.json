@@ -1,0 +1,25 @@
+{
+  "_설명": "방법 × 대안 종류 → 가름 / 조건부 / 원리상 불가. 칸 값은 교과서 지식이며 문헌과 대조하지 않았다(등급 D). 이 실험의 계산에 쓰는 칸은 1D-13C-shift × 거울상 하나다. 나머지는 대조군 제안에만 쓴다.",
+  "methods": {
+    "1D-13C-shift": {"nucleus": "13C", "dimensionality": 1, "observes": "탄소별 화학적 이동"},
+    "DEPT-13C": {"nucleus": "13C", "dimensionality": 1, "observes": "탄소에 붙은 수소 수(CH3/CH2/CH/C)"},
+    "HSQC": {"nucleus": "1H-13C", "dimensionality": 2, "observes": "한 결합 C–H 연결"},
+    "HMBC": {"nucleus": "1H-13C", "dimensionality": 2, "observes": "2–3 결합 C–H 연결"},
+    "pH-titration-NMR": {"nucleus": "13C or 1H", "dimensionality": 1, "observes": "pH에 따른 이동 변화"},
+    "chiral-analysis": {"nucleus": "-", "dimensionality": "-", "observes": "키랄 환경에서의 차이 (키랄 이동 시약, 키랄 HPLC)"}
+  },
+  "capability": [
+    {"method": "1D-13C-shift", "alt": "거울상", "value": "원리상 불가", "basis": "비키랄 환경에서 거울상은 모든 NMR 매개변수가 같다", "grade": "D"},
+    {"method": "1D-13C-shift", "alt": "위치 이성질체", "value": "조건부", "basis": "예측 오차와 피크 수(대칭)에 달려 있다", "grade": "D"},
+    {"method": "1D-13C-shift", "alt": "호변이성체", "value": "조건부", "basis": "교환 속도가 느리면 각 형태, 빠르면 평균이 보인다", "grade": "D"},
+    {"method": "1D-13C-shift", "alt": "양성자화 상태", "value": "조건부", "basis": "pH·용매가 기록돼 있어야 해석할 수 있다", "grade": "D"},
+    {"method": "DEPT-13C", "alt": "위치 이성질체", "value": "조건부", "basis": "치환 위치가 CHn 수를 바꿀 때만", "grade": "D"},
+    {"method": "DEPT-13C", "alt": "거울상", "value": "원리상 불가", "basis": "위와 같음", "grade": "D"},
+    {"method": "HSQC", "alt": "위치 이성질체", "value": "조건부", "basis": "C–H 짝은 보이나 원거리 연결은 안 보인다", "grade": "D"},
+    {"method": "HSQC", "alt": "거울상", "value": "원리상 불가", "basis": "위와 같음", "grade": "D"},
+    {"method": "HMBC", "alt": "위치 이성질체", "value": "가름", "basis": "치환 위치 주변의 2–3 결합 연결이 달라진다 (대개)", "grade": "D"},
+    {"method": "HMBC", "alt": "거울상", "value": "원리상 불가", "basis": "위와 같음", "grade": "D"},
+    {"method": "pH-titration-NMR", "alt": "양성자화 상태", "value": "가름", "basis": "pKa 부근에서 이동이 변한다", "grade": "D"},
+    {"method": "chiral-analysis", "alt": "거울상", "value": "가름", "basis": "키랄 환경에서 거울상이 달라진다", "grade": "D"}
+  ]
+}
