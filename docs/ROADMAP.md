@@ -58,6 +58,7 @@
 - 작성 문서: SOURCE_MAP, CORE_ENGINE, BUSINESS_MODEL, DECISIONS, 원문 부합도 검토
 - 부록 1을 코어 `8ac7dea`에서 재현했다(R).
 - NMR 사전 실험(2026-12-20): 판정 층은 동작했으나 최소 예측기의 적용 범위가 좁아 대안 쌍의 96%가 보류. 사전등록 기준 미통과(S2 미확인). [experiments/nmr_pilot/RESULTS.md](../experiments/nmr_pilot/RESULTS.md)
+- NMR 2차 사전 실험(2026-12-19): 판정 규칙만 바꿈(방법 능력 표, 서로 다른 피크 목록, 피크 수·우연 겹침, 기록 검증 R-A/B/C). 사전등록 기준 통과(S1 63/69, 거울상 38/38 방법상 불가, 위험 오판 0/49, 기록 1,385개 검증 통과). 1차 "가를 수 없음" 위치 이성질체 19쌍 중 14쌍이 가름으로 바뀜. 사후 진단: 새 규칙이 참 구조 6.6%를 버림(부분입체 위치, 오차 상관). 보류 95%는 그대로 → 3차는 예측기 교체 또는 규칙 보정. [experiments/nmr_pilot2/RESULTS.md](../experiments/nmr_pilot2/RESULTS.md)
 
 ### P1 · 커널 ①–③ + 인터뷰 시작 (2–3주)
 | 기술 | 사업 (6인 팀, 역할 분담은 WP7) |

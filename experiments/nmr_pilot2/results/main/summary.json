@@ -1,0 +1,129 @@
+{
+ "T": 1.8352722610098995,
+ "main": {
+  "compounds": 20,
+  "X_eligible": 3,
+  "X_consistent": 3,
+  "S1_rate": 1.0,
+  "S2_enantiomer_pairs": 0,
+  "S2_method_impossible": 0,
+  "data_pairs": 3,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "danger_cases": [],
+  "S6_rule_hits": [],
+  "by_kind": {
+   "위치 이성질체": {
+    "보류": 36,
+    "가름": 3
+   },
+   "호변이성체": {
+    "보류": 21
+   },
+   "양성자화 상태": {
+    "보류": 3
+   }
+  },
+  "expect_agree": 3,
+  "expect_total": 3,
+  "records": 83,
+  "record_errors": []
+ },
+ "ext": {
+  "compounds": 300,
+  "X_eligible": 66,
+  "X_consistent": 60,
+  "S1_rate": 0.9090909090909091,
+  "S2_enantiomer_pairs": 38,
+  "S2_method_impossible": 38,
+  "data_pairs": 46,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "danger_cases": [],
+  "S6_rule_hits": [],
+  "by_kind": {
+   "위치 이성질체": {
+    "보류": 565,
+    "가름": 37,
+    "가를 수 없음": 5,
+    "판정 불가": 1
+   },
+   "호변이성체": {
+    "보류": 311,
+    "가를 수 없음": 1
+   },
+   "양성자화 상태": {
+    "보류": 42,
+    "가를 수 없음": 2
+   },
+   "거울상": {
+    "가를 수 없음(방법상 불가)": 38
+   }
+  },
+  "expect_agree": 43,
+  "expect_total": 45,
+  "records": 1302,
+  "record_errors": []
+ },
+ "all": {
+  "compounds": 320,
+  "X_eligible": 69,
+  "X_consistent": 63,
+  "S1_rate": 0.9130434782608695,
+  "S2_enantiomer_pairs": 38,
+  "S2_method_impossible": 38,
+  "data_pairs": 49,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "danger_cases": [],
+  "S6_rule_hits": [],
+  "by_kind": {
+   "위치 이성질체": {
+    "보류": 601,
+    "가름": 40,
+    "가를 수 없음": 5,
+    "판정 불가": 1
+   },
+   "호변이성체": {
+    "보류": 332,
+    "가를 수 없음": 1
+   },
+   "양성자화 상태": {
+    "보류": 45,
+    "가를 수 없음": 2
+   },
+   "거울상": {
+    "가를 수 없음(방법상 불가)": 38
+   }
+  },
+  "expect_agree": 46,
+  "expect_total": 48,
+  "records": 1385,
+  "record_errors": []
+ },
+ "build": {
+  "records": 57281,
+  "excluded_program_tagged": 644,
+  "train": 31330,
+  "cal_eligible": 228,
+  "cal_ineligible": 772,
+  "cal_peakcount_violation": 3,
+  "T": 1.8352722610098995,
+  "M_cal_median": 0.7905058425628279,
+  "errmap": {
+   "r2/*": 2.683,
+   "r2/aromatic": 3.128,
+   "r2/sp": 2.653,
+   "r2/sp2": 2.728,
+   "r2/sp3": 2.172,
+   "r3/*": 1.502,
+   "r3/aromatic": 2.134,
+   "r3/sp2": 1.122,
+   "r3/sp3": 0.863,
+   "r4/*": 0.721,
+   "r4/aromatic": 0.887,
+   "r4/sp2": 1.069,
+   "r4/sp3": 0.508
+  }
+ }
+}

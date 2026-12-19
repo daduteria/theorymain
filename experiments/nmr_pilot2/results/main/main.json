@@ -1,0 +1,1392 @@
+[
+ {
+  "id": "20212670",
+  "smiles": "CC1OC2=C(C(=O)C(=O)c3c(O)cccc32)C1(C)C",
+  "n_C": 15,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC1(C)COC2=C1C(=O)C(=O)c1c(O)cccc12",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1C2=C(OC1(C)C)c1cccc(O)c1C(=O)C2=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC1OC2=C(C(=O)C(=O)c3c(O)cccc32)C1C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC1OC2=C(C(=O)C(=O)C3=C2C=CCC3=O)C1(C)C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC1OC2=C(C(=O)C(=O)C3=C2CC=CC3=O)C1(C)C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC1OC2=C(C(=O)C(=O)C3C(=O)C=CC=C23)C1(C)C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 7,
+  "record_errors": []
+ },
+ {
+  "id": "20032771",
+  "smiles": "CC(O)COc1ccccc1",
+  "n_C": 9,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(CO)Oc1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC(O)Oc1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "OCCCOc1ccccc1",
+    "capability": "조건부",
+    "eligible": true,
+    "cons": {
+     "n_obs": 7,
+     "n_pred": 7,
+     "M": 2.4212552920273134,
+     "P": 1.0,
+     "merges": 0,
+     "consistent": false,
+     "reason": "이동값 차이가 문턱보다 큼"
+    },
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 4,
+  "record_errors": []
+ },
+ {
+  "id": "20224376",
+  "smiles": "CC(C)(O)C1=CCC2(C)OC2C1=O",
+  "n_C": 10,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1C=C(C(C)(C)O)C(=O)C2OC12",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1=C(C(C)(C)O)C(=O)C2OC2C1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(C)(O)C1=CCC2OC2(C)C1=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(C)(O)C1=C(O)C2OC2(C)C=C1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(C)(O)C1=CCC2(C)OC2=C1O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(C)(O)C1C=CC2(C)OC2C1=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 7,
+  "record_errors": []
+ },
+ {
+  "id": "20051844",
+  "smiles": "ClC1(Br)C2CCCCC21",
+  "n_C": 7,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "ClC1CCCC2C(Br)C12",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "ClC12CCCCC1C2Br",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "ClC1C2CCCC(Br)C12",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 4,
+  "record_errors": []
+ },
+ {
+  "id": "20230498",
+  "smiles": "O=C(Nc1ncccc1Br)c1ccccc1",
+  "n_C": 12,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(Nc1cc(Br)ccn1)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(Nc1ccc(Br)cn1)c1ccccc1",
+    "capability": "조건부",
+    "eligible": true,
+    "cons": {
+     "n_obs": 10,
+     "n_pred": 10,
+     "M": 1.3353132990773022,
+     "P": 1.0,
+     "merges": 0,
+     "consistent": true,
+     "reason": ""
+    },
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "O=C(N=c1[nH]cccc1Br)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(=Nc1ncccc1Br)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 5,
+  "record_errors": []
+ },
+ {
+  "id": "30102048",
+  "smiles": "O=C/C(Cl)=C/c1ccccc1",
+  "n_C": 9,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C/C=C(\\Cl)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(Cl)/C=C/c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 3,
+  "record_errors": []
+ },
+ {
+  "id": "20212925",
+  "smiles": "O=CC1=CC=CC1",
+  "n_C": 6,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "호변이성체",
+    "smiles": "O=CC1C=CC=C1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC=C1C=CC=C1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 3,
+  "record_errors": []
+ },
+ {
+  "id": "20207340",
+  "smiles": "Brc1ccc(OCCN2CCCC2)cc1",
+  "n_C": 12,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Brc1ccccc1OCCN1CCCC1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Brc1cccc(OCCN2CCCC2)c1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "양성자화 상태",
+    "smiles": "Brc1ccc(OCC[NH+]2CCCC2)cc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 4,
+  "record_errors": []
+ },
+ {
+  "id": "20035565",
+  "smiles": "CCc1nccnc1OC",
+  "n_C": 7,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "호변이성체",
+    "smiles": "CC=C1NC=CN=C1OC",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 2,
+  "record_errors": []
+ },
+ {
+  "id": "10017628",
+  "smiles": "CC/C=C/CCCC",
+  "n_C": 8,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": true,
+  "cons": {
+   "n_obs": 8,
+   "n_pred": 8,
+   "M": 1.811536780937524,
+   "P": 1.0,
+   "merges": 0,
+   "consistent": true,
+   "reason": ""
+  },
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCCCC=C(C)C",
+    "capability": "조건부",
+    "eligible": true,
+    "cons": {
+     "n_obs": 8,
+     "n_pred": 7,
+     "M": null,
+     "P": null,
+     "merges": null,
+     "consistent": false,
+     "reason": "실측 피크가 후보의 서로 다른 탄소보다 많음"
+    },
+    "verdict": "가름",
+    "why": [
+     "실측 피크가 후보의 서로 다른 탄소보다 많음"
+    ],
+    "expect": true
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "C/C=C(\\C)CCCC",
+    "capability": "조건부",
+    "eligible": true,
+    "cons": {
+     "n_obs": 8,
+     "n_pred": 8,
+     "M": 3.6429526073102365,
+     "P": 1.0,
+     "merges": 0,
+     "consistent": false,
+     "reason": "이동값 차이가 문턱보다 큼"
+    },
+    "verdict": "가름",
+    "why": [
+     "이동값 차이가 문턱보다 큼"
+    ],
+    "expect": true
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC/C=C/C(C)CC",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 4,
+  "record_errors": []
+ },
+ {
+  "id": "20227458",
+  "smiles": "O=C(c1ccccc1)C(O)CCCl",
+  "n_C": 10,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(CC(O)CCl)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(CCC(O)Cl)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC(O)(Cl)C(=O)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "O=C(CCCl)C(O)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(=CCCl)C(O)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(CCCl)=C(O)c1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 7,
+  "record_errors": []
+ },
+ {
+  "id": "20031215",
+  "smiles": "CCOCCCC(C)=O",
+  "n_C": 7,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": true,
+  "cons": {
+   "n_obs": 7,
+   "n_pred": 7,
+   "M": 0.552524917516969,
+   "P": 1.0,
+   "merges": 0,
+   "consistent": true,
+   "reason": ""
+  },
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCOCCC(C)C=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCOCC(C)CC=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "COC(C)CCC(C)=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C(O)CCCOCC",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CCOCCC=C(C)O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 6,
+  "record_errors": []
+ },
+ {
+  "id": "20032377",
+  "smiles": "O=C(CCl)c1ccc(Br)cc1",
+  "n_C": 8,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": true,
+  "cons": {
+   "n_obs": 6,
+   "n_pred": 6,
+   "M": 0.4632361421419962,
+   "P": 1.0,
+   "merges": 0,
+   "consistent": true,
+   "reason": ""
+  },
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(CCl)c1ccccc1Br",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(CCl)c1cccc(Br)c1",
+    "capability": "조건부",
+    "eligible": true,
+    "cons": {
+     "n_obs": 6,
+     "n_pred": 8,
+     "M": 1.018187916402332,
+     "P": 0.00020742762102104014,
+     "merges": 2,
+     "consistent": false,
+     "reason": "우연 겹침 2개가 필요하나 확률이 낮음"
+    },
+    "verdict": "가름",
+    "why": [
+     "우연 겹침 2개가 필요하나 확률이 낮음"
+    ],
+    "expect": true
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(=CCl)c1ccc(Br)cc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 4,
+  "record_errors": []
+ },
+ {
+  "id": "20207568",
+  "smiles": "Clc1ncc(Br)c(Cl)n1",
+  "n_C": 4,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Clc1cc(Br)nc(Cl)n1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Clc1ncnc(Cl)c1Br",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 3,
+  "record_errors": []
+ },
+ {
+  "id": "20045650",
+  "smiles": "CC(CS(C)(=O)=O)S(C)(=O)=O",
+  "n_C": 5,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCS(=O)(=O)CCS(C)(=O)=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 2,
+  "record_errors": []
+ },
+ {
+  "id": "20224339",
+  "smiles": "C#CC(O)CC/C=C/C=C",
+  "n_C": 9,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "C#CCCC(O)/C=C/C=C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "C#CCC(O)C/C=C/C=C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "C=C/C=C/CCCC#CO",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 4,
+  "record_errors": []
+ },
+ {
+  "id": "10016151",
+  "smiles": "C1CC2CCC1CN2",
+  "n_C": 7,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "양성자화 상태",
+    "smiles": "C1CC2CCC1C[NH2+]2",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 2,
+  "record_errors": []
+ },
+ {
+  "id": "30100611",
+  "smiles": "CC(=O)Oc1c(C)occc1=O",
+  "n_C": 8,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(=O)Oc1coc(C)cc1=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C(O)Oc1c(C)occc1=O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 3,
+  "record_errors": []
+ },
+ {
+  "id": "10023596",
+  "smiles": "CC1=C(O)C(=O)CC1C",
+  "n_C": 7,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "unknown",
+   "temperature_K": "unknown",
+   "solvent": "unknown",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1(C)C=C(O)C(=O)C1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1C=C(O)C(=O)C1C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC1C=C(O)C(=O)C1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C1C(=O)C(O)CC1C",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C1C(C)C=C(O)C1O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C1C(C)CC(=O)C1O",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 7,
+  "record_errors": []
+ },
+ {
+  "id": "10016932",
+  "smiles": "CNCc1ccccc1",
+  "n_C": 8,
+  "method": {
+   "technique": "NMR",
+   "acquisition": "unknown",
+   "acquisition_verified": false,
+   "nucleus": "13C",
+   "dimensionality": 1,
+   "field_MHz": "23",
+   "temperature_K": "313",
+   "solvent": "Chloroform-D1 (CDCl3)",
+   "sample_state": "unknown",
+   "decoupling": "unknown",
+   "multiplicity_reported": true,
+   "provenance": "measured-unverified",
+   "program": null
+  },
+  "eligible": false,
+  "cons": null,
+  "pairs": [
+   {
+    "kind": "양성자화 상태",
+    "smiles": "C[NH2+]Cc1ccccc1",
+    "capability": "조건부",
+    "eligible": false,
+    "cons": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 예측이 적용 범위 밖"
+    ],
+    "expect": null
+   }
+  ],
+  "n_records": 2,
+  "record_errors": []
+ }
+]

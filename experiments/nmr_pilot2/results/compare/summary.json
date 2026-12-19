@@ -1,0 +1,161 @@
+{
+ "T": 1.8261408762599083,
+ "main": {
+  "compounds": 20,
+  "X_eligible": 1,
+  "X_consistent": 1,
+  "S1_rate": 1.0,
+  "S2_enantiomer_pairs": 0,
+  "S2_method_impossible": 0,
+  "data_pairs": 2,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "danger_cases": [],
+  "S6_rule_hits": [],
+  "by_kind": {
+   "위치 이성질체": {
+    "보류": 34,
+    "가름": 2
+   },
+   "호변이성체": {
+    "보류": 27
+   },
+   "양성자화 상태": {
+    "보류": 2
+   }
+  },
+  "expect_agree": 2,
+  "expect_total": 2,
+  "records": 85,
+  "record_errors": []
+ },
+ "ext": {
+  "compounds": 300,
+  "X_eligible": 65,
+  "X_consistent": 59,
+  "S1_rate": 0.9076923076923077,
+  "S2_enantiomer_pairs": 37,
+  "S2_method_impossible": 37,
+  "data_pairs": 47,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "danger_cases": [],
+  "S6_rule_hits": [],
+  "by_kind": {
+   "위치 이성질체": {
+    "판정 불가": 2,
+    "보류": 565,
+    "가름": 37,
+    "가를 수 없음": 5
+   },
+   "호변이성체": {
+    "보류": 313,
+    "가를 수 없음": 1
+   },
+   "양성자화 상태": {
+    "보류": 43,
+    "가를 수 없음": 2
+   },
+   "거울상": {
+    "가를 수 없음(방법상 불가)": 37
+   }
+  },
+  "expect_agree": 43,
+  "expect_total": 45,
+  "records": 1305,
+  "record_errors": []
+ },
+ "all": {
+  "compounds": 320,
+  "X_eligible": 66,
+  "X_consistent": 60,
+  "S1_rate": 0.9090909090909091,
+  "S2_enantiomer_pairs": 37,
+  "S2_method_impossible": 37,
+  "data_pairs": 49,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "danger_cases": [],
+  "S6_rule_hits": [],
+  "by_kind": {
+   "위치 이성질체": {
+    "보류": 599,
+    "가름": 39,
+    "판정 불가": 2,
+    "가를 수 없음": 5
+   },
+   "호변이성체": {
+    "보류": 340,
+    "가를 수 없음": 1
+   },
+   "양성자화 상태": {
+    "보류": 45,
+    "가를 수 없음": 2
+   },
+   "거울상": {
+    "가를 수 없음(방법상 불가)": 37
+   }
+  },
+  "expect_agree": 45,
+  "expect_total": 47,
+  "records": 1390,
+  "record_errors": []
+ },
+ "build": {
+  "records": 57281,
+  "excluded_program_tagged": 0,
+  "train": 31967,
+  "cal_eligible": 230,
+  "cal_ineligible": 770,
+  "cal_peakcount_violation": 4,
+  "T": 1.8261408762599083,
+  "M_cal_median": 0.814328786006123,
+  "errmap": {
+   "r2/*": 2.686,
+   "r2/aromatic": 3.141,
+   "r2/sp": 2.648,
+   "r2/sp2": 2.737,
+   "r2/sp3": 2.165,
+   "r3/*": 1.496,
+   "r3/aromatic": 2.117,
+   "r3/sp2": 1.145,
+   "r3/sp3": 0.866,
+   "r4/*": 0.719,
+   "r4/aromatic": 0.894,
+   "r4/sp2": 1.046,
+   "r4/sp3": 0.502
+  }
+ },
+ "S5": {
+  "matched_pairs": 1070,
+  "transitions": {
+   "위치 이성질체": {
+    "보류 → 보류": 599,
+    "가름 → 가름": 25,
+    "판정 불가 → 판정 불가": 2,
+    "가를 수 없음 → 가름": 14,
+    "가를 수 없음 → 가를 수 없음": 5
+   },
+   "호변이성체": {
+    "보류 → 보류": 340,
+    "가를 수 없음 → 가를 수 없음": 1
+   },
+   "양성자화 상태": {
+    "보류 → 보류": 45,
+    "가를 수 없음 → 가를 수 없음": 2
+   },
+   "거울상": {
+    "보류 → 가를 수 없음(방법상 불가)": 37
+   }
+  },
+  "positional_was_not_separable": 19,
+  "positional_now_separated": 14,
+  "focus": {
+   "20032377 O=C(CCl)c1ccccc1Br": "보류 → 보류",
+   "20032377 O=C(CCl)c1cccc(Br)c1": "가를 수 없음 → 가름",
+   "20027748 Cc1ccc(Br)cc1Br": "가름 → 가름",
+   "20027748 BrCc1ccccc1Br": "보류 → 보류",
+   "20027748 BrCc1cccc(Br)c1": "가를 수 없음 → 가름"
+  }
+ }
+}
