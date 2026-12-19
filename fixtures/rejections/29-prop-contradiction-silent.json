@@ -1,0 +1,22 @@
+{
+  "name": "출처 하나가 반대하는데 notes 가 비어 있다",
+  "expect_rule": 26,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9004",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "반대하는 출처를 적어놓고 아무 판단도 하지 않는다",
+          "notes": "",
+          "sources": [
+            { "ref": "R67", "stance": "supports", "group": "a", "method_class": "review", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" },
+            { "ref": "R92", "stance": "contradicts", "group": "b", "method_class": "review", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

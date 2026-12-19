@@ -68,7 +68,14 @@ const EVENT_KINDS = new Set([
   'claim.add', 'claim.revise', 'claim.retire',
   'term.add', 'term.revise',
   'ref.add', 'ref.promote',
+  'prop.add', 'prop.revise', 'prop.retire',
 ]);
+// 한 주체(분자·세포·계)의 한 속성에 대한 출처들의 태도.
+// out_of_scope 는 "이 문헌을 봤지만 이 속성을 다루지 않는다" — 걸어놓고 안 받치는 것을 드러낸다.
+const STANCES = new Set(['supports', 'contradicts', 'qualifies', 'out_of_scope']);
+const SUBJECT_KINDS = new Set(['molecule', 'cell', 'circuit', 'organism', 'system', 'process']);
+// 출처마다 반드시 있어야 하는 칸. 모르면 null 을 쓴다 — 키가 없으면 거부 (SCH-0102).
+const SOURCE_KNOWN_SLOTS = ['group', 'method_class', 'value'];
 
 // ── 보고 ──────────────────────────────────────────────────────────
 class Report {
@@ -116,7 +123,7 @@ export function readLog(rep) {
 
 // ── 사건 재생 → 상태 (저장하지 않고 매번 계산: SCH-0034) ──────────
 export function replay(events, rep) {
-  const claims = new Map(), terms = new Map(), refs = new Map();
+  const claims = new Map(), terms = new Map(), refs = new Map(), props = new Map();
   for (const e of events) {
     const at = `seq ${e.seq}`;
     const p = e.payload || {};
@@ -156,6 +163,26 @@ export function replay(events, rep) {
         if (refs.has(p.id)) { rep?.err(at, 1, `문헌 번호 재사용: ${p.id}`); break; }
         refs.set(p.id, { ...p, level: p.level || 'asserted' });
         break;
+      case 'prop.add':
+        if (props.has(p.id)) { rep?.err(at, 1, `속성 번호 재사용: ${p.id}`); break; }
+        props.set(p.id, { ...p, retired: false, revisions: [] });
+        break;
+      case 'prop.revise': {
+        const pr = props.get(p.id);
+        if (!pr) { rep?.err(at, 20, `없는 속성을 고친다: ${p.id}`); break; }
+        if (!p.why) { rep?.err(at, 20, 'revise 에 why 가 없다'); break; }
+        if (typeof p.revises !== 'number') { rep?.err(at, 20, 'revise 에 revises(대상 seq) 가 없다'); break; }
+        Object.assign(pr, p.set || {});
+        pr.revisions.push({ seq: e.seq, why: p.why });
+        break;
+      }
+      case 'prop.retire': {
+        const pr = props.get(p.id);
+        if (!pr) { rep?.err(at, 20, `없는 속성을 철회한다: ${p.id}`); break; }
+        if (!p.why) { rep?.err(at, 20, 'retire 에 why 가 없다'); break; }
+        pr.retired = true; pr.retired_why = p.why; pr.retired_at = e.at;
+        break;
+      }
       case 'ref.promote': {
         const r = refs.get(p.id);
         if (!r) { rep?.err(at, 20, `없는 문헌을 승급한다: ${p.id}`); break; }
@@ -164,7 +191,7 @@ export function replay(events, rep) {
       }
     }
   }
-  return { claims, terms, refs };
+  return { claims, terms, refs, props };
 }
 
 // ── 번호 사전 (SCH-0096) ──────────────────────────────────────────
@@ -210,7 +237,7 @@ function cycleIn(graph) {
 }
 
 export function validate(state, rep) {
-  const { claims, terms, refs } = state;
+  const { claims, terms, refs, props } = state;
   const nss = loadNamespaces(rep);
   const prose = theorySourceIds();
   const SOURCE_RE = /^(P\d{2}|D\d{2}|IH\d{2}|H\d{2}|MEM\d{2}|CPL\d{2}|OP\d{2}|LC\d{2}|BR\d{2}|B\d{2}|M\d{2}|DCS\d{2}|E\d{2}|S\d{2}|Q\d{2}|VP\d{2}|VC\d{2})$/;
@@ -242,6 +269,60 @@ export function validate(state, rep) {
     }
   }
 
+  // ── 속성: 한 주체의 한 특성에 걸린 출처 묶음 (규칙 22–26)
+  for (const [id, pr] of props) {
+    const at = `props/${id}`;
+    if (!idKind(id, nss)) rep.err(at, 16, '번호 사전에 없는 번호 모양');
+    if (!String(pr.property ?? '').trim()) rep.err(at, 22, 'property 가 비었다 — 무엇에 대한 주장인지 적는다');
+    const subj = pr.subject || {};
+    if (!SUBJECT_KINDS.has(subj.kind)) rep.err(at, 22, `알 수 없는 subject.kind: ${subj.kind}`);
+    if (!String(subj.name ?? '').trim()) rep.err(at, 22, 'subject.name 이 비었다');
+    if (!('term' in subj)) rep.err(at, 22, 'subject.term 키가 없다 — 용어 번호가 없으면 null 로 명시한다');
+    if (subj.term != null && !terms.has(subj.term) && !idKind(subj.term, nss))
+      rep.err(at, 22, `subject.term 이 번호 사전에도 용어에도 없다: ${subj.term}`);
+
+    const src = pr.sources;
+    if (!Array.isArray(src) || !src.length) { rep.err(at, 22, 'sources 가 비었다'); continue; }
+
+    const seen = new Set();
+    src.forEach((x, i) => {
+      const w = `${at}[${i}]`;
+      if (!x || typeof x !== 'object') { rep.err(w, 23, '출처가 객체가 아니다'); return; }
+      if (!refs.has(x.ref)) rep.err(w, 23, `없는 문헌을 가리킨다: ${x.ref}`);
+      if (seen.has(x.ref)) rep.err(w, 23, `같은 문헌을 두 번 센다: ${x.ref} — 출처 수를 부풀린다`);
+      seen.add(x.ref);
+      if (!STANCES.has(x.stance)) rep.err(w, 23, `알 수 없는 stance: ${x.stance}`);
+      if (!String(x.shows ?? '').trim()) rep.err(w, 23, 'shows 가 없다');
+      if (!String(x.does_not_show ?? '').trim()) rep.err(w, 23, 'does_not_show 가 없다 (과잉주장 차단)');
+      for (const k of SOURCE_KNOWN_SLOTS)
+        if (!(k in x)) rep.err(w, 23, `모름 칸 ${k} 가 아예 없다 — 모르면 null 로 명시한다`);
+      const v = x.value;
+      if (v != null) {
+        if (typeof v !== 'object') rep.err(w, 24, 'value 는 객체이거나 null 이다');
+        else {
+          if (!String(v.unit ?? '').trim()) rep.err(w, 24, 'value 에 unit 이 없다');
+          const lo = v.low ?? v.point, hi = v.high ?? v.point;
+          if (typeof lo !== 'number' || typeof hi !== 'number') rep.err(w, 24, 'value 에 point 또는 low/high 숫자가 필요하다');
+          else if (lo > hi) rep.err(w, 24, `value 의 low 가 high 보다 크다: ${lo} > ${hi}`);
+        }
+      }
+    });
+
+    const e = propEvidence(pr, refs);
+    const notes = String(pr.notes ?? '');
+    // 출처끼리 어긋나는데 아무 말도 없는 것이 가장 위험하다. 침묵을 거부한다.
+    if (e.conflicts.length && !notes.trim())
+      rep.err(at, 25, `수치가 어긋난다 (${e.conflicts.map((c) => c.join(' vs ').replace(' vs ', '/')).join(', ')}) — notes 에 어떻게 볼 것인지 적는다`);
+    if (e.stances.contradicts && !notes.trim())
+      rep.err(at, 26, '출처 중 반대하는 것이 있는데 notes 가 비었다 — 어느 쪽을 어떤 이유로 보는지 적는다');
+    if (e.n_effective === 1)
+      rep.warn(at, 28, '출처가 하나다 — 다중출처가 아니다');
+    else if (e.independent_min <= 1)
+      rep.warn(at, 28, `출처는 ${e.n_effective}개지만 독립 집단은 ${e.independent_min}–${e.independent_max}개다 — 같은 연구실일 수 있다`);
+    if (e.n_effective > 1 && e.methods.length <= 1)
+      rep.warn(at, 28, '출처가 여럿인데 방법 종류가 하나다 — 같은 방법의 공통 오차는 재현으로 걸러지지 않는다');
+  }
+
   // ── 용어
   for (const [id, t] of terms) {
     const at = `terms/${id}`;
@@ -268,6 +349,14 @@ export function validate(state, rep) {
     if ('status' in c) rep.err(at, 7, 'status 는 저장하지 않는다 — 근거에서 계산한다 (SCH-0034)');
 
     for (const tid of c.terms || []) if (!terms.has(tid)) rep.err(at, 2, `없는 용어를 가리킨다: ${tid}`);
+    for (const pid of c.props || []) {
+      if (!props.has(pid)) { rep.err(at, 27, `없는 속성을 가리킨다: ${pid}`); continue; }
+      const pr = props.get(pid);
+      if (pr.retired && !c.retired) rep.warn(at, 27, `철회된 속성을 가리킨다: ${pid}`);
+      const pe = propEvidence(pr, refs);
+      if ((pe.verdict === 'contested' || pe.verdict === 'value-conflict') && !/대립|경합|엇갈|논쟁|상충|수정|반박|재검토/.test(`${text} ${c.notes || ''}`))
+        rep.warn(at, 27, `${pid} 는 ${pe.verdict} 인데 명제가 그 대립을 언급하지 않는다`);
+    }
     const prem = (c.premises || []).filter((p) => {
       if (!claims.has(p)) { rep.err(at, 2, `없는 명제를 전제로 가리킨다: ${p}`); return false; }
       dependedOn.add(p); return true;
@@ -319,8 +408,10 @@ export function validate(state, rep) {
       TERMD: maxOf(terms, /^D(\d{2})$/),
       TERMT: maxOf(terms, /^T(\d{2})$/),
       REF: maxOf(refs, /^R(\d+)$/),
+      PROP: maxOf(props, /^PROP-(\d+)$/),
     };
     for (const [k, v] of Object.entries(used)) {
+      if (k === 'PROP' && v === 0 && meta.next?.PROP === undefined) continue;
       const next = meta.next?.[k];
       if (typeof next !== 'number') rep.err('meta.json', 15, `카운터 next.${k} 가 없다`);
       else if (next <= v) rep.err('meta.json', 15, `카운터 next.${k}=${next} 가 쓰인 최대 번호 ${v} 보다 크지 않다`);
@@ -342,6 +433,56 @@ export function claimEvidence(c, refs) {
   else if (lv.some((l) => l === 'curated')) verdict = 'refs:part-curated';
   else verdict = 'refs:unverified';
   return { n: lv.length, counts, verdict };
+}
+
+// 한 속성의 출처들을 합산한다. 저장하지 않고 매번 계산 (SCH-0034).
+// 핵심은 개수가 아니라 독립성이다. 한 연구실에서 나온 논문 세 편은 출처 세 개가 아니다.
+export function propEvidence(pr, refs) {
+  const all = pr.sources || [];
+  const eff = all.filter((s) => s.stance !== 'out_of_scope');
+  const stances = {};
+  for (const s of all) stances[s.stance] = (stances[s.stance] || 0) + 1;
+
+  const known = new Set(eff.map((s) => s.group).filter((g) => g != null && g !== ''));
+  const unknown = eff.filter((s) => s.group == null || s.group === '').length;
+  // 모르는 집단은 이미 아는 집단 중 하나일 수도, 전부 다를 수도 있다. 구간으로 적는다.
+  const independent_min = known.size || (unknown ? 1 : 0);
+  const independent_max = known.size + unknown;
+
+  const methods = new Set(eff.map((s) => s.method_class).filter((m) => m != null && m !== ''));
+
+  // 수치 구간이 서로 어긋나는가 — 기계적으로 잡히는 모순
+  const iv = [];
+  for (const s of eff) {
+    const v = s.value;
+    if (!v) continue;
+    const lo = v.low ?? v.point, hi = v.high ?? v.point;
+    if (typeof lo === 'number' && typeof hi === 'number') iv.push({ ref: s.ref, lo, hi, unit: v.unit });
+  }
+  const conflicts = [];
+  for (let i = 0; i < iv.length; i++) for (let j = i + 1; j < iv.length; j++) {
+    const a = iv[i], b = iv[j];
+    if (a.unit !== b.unit) { conflicts.push([a.ref, b.ref, '단위가 다르다']); continue; }
+    if (a.hi < b.lo || b.hi < a.lo) conflicts.push([a.ref, b.ref, '구간이 겹치지 않는다']);
+  }
+
+  // 수준: 받치는 문헌이 전부 curated 인가
+  const levels = eff.map((s) => refs.get(s.ref)?.level).filter(Boolean);
+  const refLevel = !levels.length ? 'refs:none'
+    : levels.every((l) => l === 'curated') ? 'refs:all-curated'
+    : levels.some((l) => l === 'curated') ? 'refs:part-curated' : 'refs:unverified';
+
+  let verdict;
+  if (pr.retired) verdict = 'retired';
+  else if (!eff.length) verdict = 'no-source';
+  else if (conflicts.length) verdict = 'value-conflict';
+  else if (stances.contradicts) verdict = 'contested';
+  else if (eff.length === 1) verdict = 'single-source';
+  else if (independent_min <= 1) verdict = 'single-group';
+  else verdict = 'converging';
+
+  return { n: all.length, n_effective: eff.length, stances, independent_min, independent_max,
+           methods: [...methods], conflicts, refLevel, verdict };
 }
 
 // ── 생성 문서 (SCH-0046 — 시각·난수 금지, 같은 원본이면 같은 바이트) ──
@@ -467,8 +608,42 @@ function genStatus(state) {
   return L.join('\n');
 }
 
+function genProps(state) {
+  const { props, refs, claims } = state;
+  const L = ['# 속성 — 한 주체의 한 특성에 걸린 출처들 (생성물)', '',
+    '이 문서는 `ledger/log.jsonl` 에서 생성된다. 손으로 고치지 않는다.', '',
+    '`독립 집단`은 구간이다. 집단을 모르는 출처는 이미 아는 집단 중 하나일 수도, 전부 다를 수도 있다.',
+    '**출처 수가 아니라 독립 집단 수가 재현의 단위다.**', ''];
+  if (!props.size) { L.push('_아직 없다._'); return L.join('\n'); }
+  L.push('| 번호 | 주체 | 속성 | 출처 | 독립 집단 | 방법 종류 | 판정 |', '|---|---|---|---|---|---|---|');
+  for (const id of [...props.keys()].sort()) {
+    const pr = props.get(id), e = propEvidence(pr, refs);
+    L.push(`| [${id}](${anchor(id)})${pr.retired ? ' ~~철회~~' : ''} | ${esc(pr.subject?.name)} | ${esc(pr.property)} | ${e.n_effective}${e.n > e.n_effective ? ` (+${e.n - e.n_effective} 범위 밖)` : ''} | ${e.independent_min}–${e.independent_max} | ${e.methods.length} | ${e.verdict} |`);
+  }
+  for (const id of [...props.keys()].sort()) {
+    const pr = props.get(id), e = propEvidence(pr, refs);
+    L.push('', `## ${id}`, '', `**${esc(pr.subject?.name)}** (${pr.subject?.kind}) — ${pr.property}`, '');
+    if (pr.subject?.term) L.push(`- 용어: \`${pr.subject.term}\``);
+    L.push(`- 판정(계산): **${e.verdict}** · 출처 ${e.n_effective} · 독립 집단 ${e.independent_min}–${e.independent_max} · 방법 종류 ${e.methods.length} · ${e.refLevel}`);
+    if (e.methods.length) L.push(`- 방법: ${e.methods.join(', ')}`);
+    if (e.conflicts.length) L.push(`- **수치 어긋남**: ${e.conflicts.map((c) => `${c[0]} vs ${c[1]} — ${c[2]}`).join(' / ')}`);
+    if (pr.notes) L.push('', `> ${esc(pr.notes)}`);
+    L.push('', '| 문헌 | 태도 | 집단 | 방법 | 값 | 보여줌 | 보여주지 않음 |', '|---|---|---|---|---|---|---|');
+    for (const x of pr.sources || []) {
+      const r = refs.get(x.ref);
+      const v = x.value ? `${x.value.point ?? `${x.value.low}–${x.value.high}`} ${x.value.unit}` : '—';
+      L.push(`| ${x.ref} ${r ? `(${r.level})` : ''} | ${x.stance} | ${x.group ?? '모름'} | ${x.method_class ?? '모름'} | ${esc(v)} | ${esc(x.shows)} | ${esc(x.does_not_show)} |`);
+    }
+    const citing = [...claims.entries()].filter(([, c]) => (c.props || []).includes(id)).map(([i]) => i);
+    if (citing.length) L.push('', `- 이 속성을 거는 명제: ${citing.join(', ')}`);
+    if (pr.retired) L.push('', `- **철회**: ${esc(pr.retired_why)}`);
+  }
+  return L.join('\n');
+}
+
 const GENERATED = [
   ['docs/CLAIMS.md', genClaims],
+  ['docs/PROPS.md', genProps],
   ['docs/TERMS.md', genTerms],
   ['docs/REFS.md', genRefs],
   ['docs/STATUS.md', genStatus],
@@ -486,6 +661,7 @@ function markerValues(state) {
     terms: String(state.terms.size),
     refs: String(state.refs.size),
     curated: String(curated),
+    props: String([...state.props.values()].filter((p) => !p.retired).length),
   };
 }
 function fillMarkers(text, vals) {
@@ -545,6 +721,7 @@ function cmdApply(file) {
     const id = op.payload?.id;
     bump('CLM', id, /^CLM-(\d+)$/); bump('TERMD', id, /^D(\d{2})$/);
     bump('TERMT', id, /^T(\d{2})$/); bump('REF', id, /^R(\d+)$/);
+    bump('PROP', id, /^PROP-(\d+)$/);
   }
   fs.writeFileSync(P.meta, JSON.stringify(meta, null, 2) + '\n');
   console.log(`사건 ${ops.length}개 덧붙임 — seq ${seq}, root ${prev.slice(0, 12)}…`);
@@ -555,10 +732,26 @@ function cmdApply(file) {
 function cmdRead(id, depth) {
   const rep = new Report();
   const state = replay(readLog(rep), rep);
-  const { claims, terms, refs } = state;
+  const { claims, terms, refs, props } = state;
   const c = claims.get(id);
   if (!c) {
-    const t = terms.get(id), r = refs.get(id);
+    const t = terms.get(id), r = refs.get(id), pr = props.get(id);
+    if (pr) {
+      const pe = propEvidence(pr, refs);
+      console.log(`${id} · ${pr.subject?.name} (${pr.subject?.kind}) — ${pr.property}`);
+      console.log(`  판정 ${pe.verdict} · 출처 ${pe.n_effective} · 독립 집단 ${pe.independent_min}–${pe.independent_max} · 방법 종류 ${pe.methods.length}`);
+      if (pe.conflicts.length) console.log(`  수치 어긋남: ${pe.conflicts.map((x) => x.join(' / ')).join(' | ')}`);
+      if (pr.notes) console.log(`  메모: ${pr.notes}`);
+      for (const x of pr.sources || []) {
+        console.log(`\n    ${x.ref} [${refs.get(x.ref)?.level}] ${x.stance} · 집단 ${x.group ?? '모름'} · 방법 ${x.method_class ?? '모름'}`);
+        if (x.value) console.log(`      값: ${x.value.point ?? `${x.value.low}–${x.value.high}`} ${x.value.unit}`);
+        console.log(`      보여줌:        ${x.shows}`);
+        console.log(`      보여주지 않음: ${x.does_not_show}`);
+      }
+      const using = [...claims.entries()].filter(([, y]) => (y.props || []).includes(id)).map(([i]) => i);
+      if (using.length) console.log(`\n  이 속성을 거는 명제: ${using.join(', ')}`);
+      return 0;
+    }
     if (t) { console.log(`${id} · ${t.term} [${t.kind}]\n  ${t.definition}\n  아님: ${t.not}`); return 0; }
     if (r) { console.log(`${id} · ${r.level} · ${r.title}\n  확인내용: ${r.claim_checked ?? '(모름)'}\n  방법: ${r.method ?? '(모름)'}`); return 0; }
     console.error(`없는 번호: ${id}`); return 2;
@@ -585,6 +778,17 @@ function cmdRead(id, depth) {
       console.log(`      보여주지 않음: ${ev.does_not_show}`);
     }
   } else console.log('\n  근거: 없음');
+  if ((c.props || []).length) {
+    console.log('\n  속성 (한 주체의 한 특성에 걸린 다중출처)');
+    for (const pid of c.props) {
+      const pr = props.get(pid); if (!pr) continue;
+      const pe = propEvidence(pr, refs);
+      console.log(`    ${pid} ${pr.subject?.name} — ${pr.property}`);
+      console.log(`      판정 ${pe.verdict} · 출처 ${pe.n_effective} · 독립 집단 ${pe.independent_min}–${pe.independent_max} · 방법 종류 ${pe.methods.length}`);
+      if (depth >= 2) for (const x of pr.sources || [])
+        console.log(`        ${x.ref} ${x.stance} · 집단 ${x.group ?? '모름'} — ${x.shows}`);
+    }
+  }
   console.log(`\n  반증 조건: ${c.falsifier || '— (없음)'}`);
   if (depth >= 2) {
     const sc = c.scope || {};
@@ -619,7 +823,7 @@ function cmdCheck({ fix = false } = {}) {
   printRep(rep);
   const live = [...state.claims.values()].filter((c) => !c.retired).length;
   const curated = [...state.refs.values()].filter((r) => r.level === 'curated').length;
-  console.log(`\n사건 ${events.length} · 명제 ${live} · 용어 ${state.terms.size} · 문헌 ${state.refs.size}`);
+  console.log(`\n사건 ${events.length} · 명제 ${live} · 용어 ${state.terms.size} · 문헌 ${state.refs.size} · 속성 ${state.props.size}`);
   const scopes = {};
   for (const r of state.refs.values()) if (r.level === 'curated') scopes[r.read_scope ?? 'null'] = (scopes[r.read_scope ?? 'null'] || 0) + 1;
   const scopeStr = Object.entries(scopes).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음';

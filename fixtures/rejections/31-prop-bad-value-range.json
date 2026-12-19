@@ -1,0 +1,21 @@
+{
+  "name": "값 구간의 아래가 위보다 크다",
+  "expect_rule": 24,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9005",
+          "subject": { "kind": "cell", "name": "고정물용", "term": null },
+          "property": "거꾸로 된 구간",
+          "notes": "고정물",
+          "sources": [
+            { "ref": "R87", "stance": "supports", "group": "a", "method_class": "labeling", "value": { "low": 10, "high": 5, "unit": "배" }, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

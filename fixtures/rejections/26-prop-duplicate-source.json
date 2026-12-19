@@ -1,0 +1,22 @@
+{
+  "name": "같은 문헌을 두 번 세어 출처 수를 부풀린다",
+  "expect_rule": 23,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9001",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "같은 문헌을 두 번 세면 독립 출처 둘처럼 보인다",
+          "notes": "고정물",
+          "sources": [
+            { "ref": "R67", "stance": "supports", "group": "a", "method_class": "review", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" },
+            { "ref": "R67", "stance": "supports", "group": "b", "method_class": "kinetics", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

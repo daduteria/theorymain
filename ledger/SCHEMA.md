@@ -66,6 +66,9 @@
 | `term.add` / `term.revise` | 용어 | `id` `term` `definition` `kind` `not` |
 | `ref.add` | 문헌 등록 (`asserted` 로 시작) | `id` `title` + 모름 칸 3개 |
 | `ref.promote` | 확인 결과 반영 → 근거 수준 변경 | `id` `level` + 수준별 필수 칸 |
+| `prop.add` | 한 주체의 한 특성에 출처 묶기 | `id` `subject` `property` `sources` |
+| `prop.revise` | 속성 고치기 | `id` `revises` `why` `set` |
+| `prop.retire` | 속성 철회 | `id` `why` |
 
 ## 명제 (`claim.add` 의 payload)
 
@@ -197,3 +200,64 @@
 
 - **M1 분자 결합** — 명제의 용어·근거를 `make-bio-database` 의 정의항 `D\d{6}` · 관찰 `O\d{6}` 에 거는 것. 번호 사전에 자리만 등록해 두었다.
 - **M2 예측 판정** — `falsifier` 를 사전등록으로 승격하고 관찰과 대조 (`MOD-09`).
+
+
+## 속성 — 한 분자·한 특성에 걸린 다중출처
+
+명제 하나에 문헌 하나를 거는 것으로는 부족하다. 같은 분자의 같은 성질을 여러 문헌이
+말하는데, 그것이 명제마다 흩어지면 **서로 엇갈리는 출처가 한자리에서 만나지 않는다.**
+`PROP-####` 가 그 자리다.
+
+```
+{ id: "PROP-0001",
+  subject: { kind: "molecule", name: "FGF8", term: null },   // term 키는 필수, 모르면 null
+  property: "전측 종뇌의 국소 공급원에서 확산해 신피질 전후축 영역 정체성을 결정한다",
+  notes: "...",
+  sources: [
+    { ref: "R47",
+      stance: "supports" | "contradicts" | "qualifies" | "out_of_scope",
+      group: "grove-lab-uchicago" | null,      // 연구 집단. 필수 키, 모르면 null
+      method_class: "in-vivo-electroporation" | null,
+      value: { point|low|high, unit } | null,
+      shows: "...", does_not_show: "..." } ] }
+```
+
+### 왜 개수를 세지 않는가
+
+**출처 수는 재현의 단위가 아니다.** 한 연구실에서 나온 논문 세 편은 독립 출처 세 개가
+아니다. `group` 이 그것을 적는다. 집단을 모르는 출처는 이미 아는 집단 중 하나일 수도,
+전부 다를 수도 있으므로 **독립 집단 수는 하나의 숫자가 아니라 구간**으로 계산된다.
+
+| | 계산 |
+|---|---|
+| `independent_min` | 아는 집단 수 (모르는 것은 전부 아는 집단에 속할 수 있다) |
+| `independent_max` | 아는 집단 수 + 모르는 출처 수 |
+
+방법 종류도 센다. 같은 방법을 쓴 두 편은 그 방법의 공통 오차를 함께 가져가므로
+재현으로 걸러지지 않는다. 출처가 여럿인데 방법 종류가 하나면 경고한다.
+
+### 계산되는 판정 (저장하지 않음, SCH-0034)
+
+| 판정 | 뜻 |
+|---|---|
+| `no-source` | 유효 출처 없음 (전부 `out_of_scope`) |
+| `value-conflict` | 수치 구간이 겹치지 않는 출처 쌍이 있다 — 기계적으로 잡힌다 |
+| `contested` | 반대하는 출처가 있다 |
+| `single-source` | 출처가 하나다 |
+| `single-group` | 여러 편이지만 독립 집단이 하나일 수 있다 |
+| `converging` | 둘 이상의 독립 집단이 어긋나지 않는다 |
+
+`converging` 조차 "참"이라는 뜻이 아니다. 어긋나지 않았다는 뜻일 뿐이다.
+
+### 침묵을 거부한다
+
+출처끼리 어긋나는데 아무 말도 없는 것이 가장 위험하다. 그래서:
+
+- 수치 구간이 겹치지 않는데 `notes` 가 비면 **거부** (규칙 25)
+- 반대하는 출처가 있는데 `notes` 가 비면 **거부** (규칙 26)
+- 같은 문헌을 두 번 세면 **거부** — 출처 수 부풀리기 (규칙 23)
+- `group`·`method_class`·`value` 키가 아예 없으면 **거부**. 모르면 `null` 을 쓴다 (규칙 23)
+
+명제는 `props: ["PROP-0001"]` 로 속성을 가리킨다. `evidence` 와 `props` 는 다른 층이다 —
+`evidence` 는 **이 명제가 그 문헌을 어떻게 읽었는가**, `props` 는 **그 특성을 둘러싼 출처 전체**다.
+`contested` 또는 `value-conflict` 인 속성을 걸면서 명제가 그 대립을 언급하지 않으면 경고한다 (규칙 27).

@@ -1,0 +1,21 @@
+{
+  "name": "출처의 연구 집단 칸을 아예 빼 버린다 — 독립성을 셀 수 없게",
+  "expect_rule": 23,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9002",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": null },
+          "property": "집단 칸이 없으면 독립 집단 구간을 계산할 수 없다",
+          "notes": "고정물",
+          "sources": [
+            { "ref": "R67", "stance": "supports", "method_class": "review", "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}
