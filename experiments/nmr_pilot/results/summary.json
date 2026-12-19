@@ -1,0 +1,185 @@
+{
+ "T": 1.7729915639874076,
+ "main": {
+  "compounds": 20,
+  "X_eligible": 1,
+  "X_consistent": 1,
+  "S1_rate": 1.0,
+  "enantiomer_pairs": 0,
+  "enantiomer_decided": 0,
+  "enantiomer_separated": 0,
+  "eligible_pairs": 2,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "non_enantiomer_pairs": 65,
+  "by_kind": {
+   "위치 이성질체": {
+    "가름": 2,
+    "가를 수 없음": 0,
+    "보류": 34,
+    "판정 불가": 0
+   },
+   "호변이성체": {
+    "가름": 0,
+    "가를 수 없음": 0,
+    "보류": 27,
+    "판정 불가": 0
+   },
+   "양성자화 상태": {
+    "가름": 0,
+    "가를 수 없음": 0,
+    "보류": 2,
+    "판정 불가": 0
+   }
+  },
+  "expect_agree": 2,
+  "expect_total": 2
+ },
+ "ext": {
+  "compounds": 300,
+  "X_eligible": 65,
+  "X_consistent": 59,
+  "S1_rate": 0.9076923076923077,
+  "enantiomer_pairs": 37,
+  "enantiomer_decided": 0,
+  "enantiomer_separated": 0,
+  "eligible_pairs": 47,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "non_enantiomer_pairs": 968,
+  "by_kind": {
+   "위치 이성질체": {
+    "가름": 23,
+    "가를 수 없음": 19,
+    "보류": 565,
+    "판정 불가": 2
+   },
+   "호변이성체": {
+    "가름": 0,
+    "가를 수 없음": 1,
+    "보류": 313,
+    "판정 불가": 0
+   },
+   "양성자화 상태": {
+    "가름": 0,
+    "가를 수 없음": 2,
+    "보류": 43,
+    "판정 불가": 0
+   },
+   "거울상": {
+    "가름": 0,
+    "가를 수 없음": 0,
+    "보류": 37,
+    "판정 불가": 0
+   }
+  },
+  "expect_agree": 42,
+  "expect_total": 45
+ },
+ "all": {
+  "compounds": 320,
+  "X_eligible": 66,
+  "X_consistent": 60,
+  "S1_rate": 0.9090909090909091,
+  "enantiomer_pairs": 37,
+  "enantiomer_decided": 0,
+  "enantiomer_separated": 0,
+  "eligible_pairs": 49,
+  "danger": 0,
+  "S3_rate": 0.0,
+  "non_enantiomer_pairs": 1033,
+  "by_kind": {
+   "위치 이성질체": {
+    "가름": 25,
+    "가를 수 없음": 19,
+    "보류": 599,
+    "판정 불가": 2
+   },
+   "호변이성체": {
+    "가름": 0,
+    "가를 수 없음": 1,
+    "보류": 340,
+    "판정 불가": 0
+   },
+   "양성자화 상태": {
+    "가름": 0,
+    "가를 수 없음": 2,
+    "보류": 45,
+    "판정 불가": 0
+   },
+   "거울상": {
+    "가름": 0,
+    "가를 수 없음": 0,
+    "보류": 37,
+    "판정 불가": 0
+   }
+  },
+  "expect_agree": 44,
+  "expect_total": 47
+ },
+ "build": {
+  "records": 57281,
+  "train": 31967,
+  "cal": 1000,
+  "main": 20,
+  "ext": 300,
+  "cal_eligible": 230,
+  "cal_ineligible": 770,
+  "T": 1.7729915639874076,
+  "M_cal_median": 0.7899354813621353,
+  "errmap": {
+   "r2/*": {
+    "MAE": 2.68,
+    "n": 3275
+   },
+   "r2/aromatic": {
+    "MAE": 3.129,
+    "n": 1479
+   },
+   "r2/sp": {
+    "MAE": 2.648,
+    "n": 41
+   },
+   "r2/sp2": {
+    "MAE": 2.741,
+    "n": 425
+   },
+   "r2/sp3": {
+    "MAE": 2.162,
+    "n": 1330
+   },
+   "r3/*": {
+    "MAE": 1.48,
+    "n": 2162
+   },
+   "r3/aromatic": {
+    "MAE": 2.09,
+    "n": 1048
+   },
+   "r3/sp2": {
+    "MAE": 1.145,
+    "n": 187
+   },
+   "r3/sp3": {
+    "MAE": 0.855,
+    "n": 905
+   },
+   "r4/*": {
+    "MAE": 0.706,
+    "n": 2281
+   },
+   "r4/aromatic": {
+    "MAE": 0.871,
+    "n": 1079
+   },
+   "r4/sp2": {
+    "MAE": 1.04,
+    "n": 130
+   },
+   "r4/sp3": {
+    "MAE": 0.496,
+    "n": 1054
+   }
+  }
+ }
+}

@@ -57,6 +57,7 @@
 - 원자료를 `sources/`로 옮겼다(이론 v0.19, 사업 연구 v0.8, 원문 사업계획서와 부록 1).
 - 작성 문서: SOURCE_MAP, CORE_ENGINE, BUSINESS_MODEL, DECISIONS, 원문 부합도 검토
 - 부록 1을 코어 `8ac7dea`에서 재현했다(R).
+- NMR 사전 실험(2026-12-20): 판정 층은 동작했으나 최소 예측기의 적용 범위가 좁아 대안 쌍의 96%가 보류. 사전등록 기준 미통과(S2 미확인). [experiments/nmr_pilot/RESULTS.md](../experiments/nmr_pilot/RESULTS.md)
 
 ### P1 · 커널 ①–③ + 인터뷰 시작 (2–3주)
 | 기술 | 사업 (6인 팀, 역할 분담은 WP7) |

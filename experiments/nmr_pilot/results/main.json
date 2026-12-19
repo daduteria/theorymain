@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "20230222",
+  "smiles": "CC(=O)CC1CCCCCO1",
+  "n_C": 9,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1(CC=O)CCCCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(C=O)C1CCCCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C(O)CC1CCCCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(O)=CC1CCCCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 3개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "10008821",
+  "smiles": "CC(=O)COC(C)=O",
+  "n_C": 5,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(=O)OC(C)C=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(=O)C(C)OC=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C(O)COC(=C)O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C(O)COC(C)=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 3개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C(O)OC=C(C)O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20221594",
+  "smiles": "CCOC(=O)C1(C)Cc2cc3ccccc3n2N1",
+  "n_C": 14,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCOC(=O)C1Nn2c(cc3ccccc32)C1C",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20044827",
+  "smiles": "Cc1cc(C=O)cc(C)c1OCc1ccccc1",
+  "n_C": 16,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Cc1cc(OCc2ccccc2)c(C)cc1C=O",
+    "eligible": true,
+    "M": 1.8655759512156722,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20191675",
+  "smiles": "Cc1cc(=O)c2c(=O)oc3ccc(Br)cc3c2[nH]1",
+  "n_C": 13,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Cc1c[nH]c2c(c(=O)oc3ccc(Br)cc32)c1=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Cc1cc(=O)c2c(=O)oc3cccc(Br)c3c2[nH]1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 3개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Cc1cc(=O)c2c(=O)oc3cc(Br)ccc3c2[nH]1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C1C=C(O)C2C(=O)Oc3ccc(Br)cc3C2=N1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 8개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C1C=C(O)c2c(c3cc(Br)ccc3oc2=O)N1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "C=C1CC(=O)C2=C(O)Oc3ccc(Br)cc3C2=N1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 8개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20180075",
+  "smiles": "COC(=O)CCC/C=C1\\CC2CC=C(C=O)C12",
+  "n_C": 14,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "호변이성체",
+    "smiles": "COC(O)=CCC/C=C1\\CC2CC=C(C=O)C12",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 9개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20182385",
+  "smiles": "C=C(C)C(C)(C)C1OCCO1",
+  "n_C": 9,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "C=C(C)C(C)C1(C)OCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "C=C(C)C(CC)C1OCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC=C(C)C(C)C1OCCO1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 3개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20179899",
+  "smiles": "NC(=S)N/N=C/c1ccccc1",
+  "n_C": 8,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "호변이성체",
+    "smiles": "N=C(S)N/N=C/c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "NC(S)=N/N=C/c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 1개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20198944",
+  "smiles": "NCCc1ccccn1",
+  "n_C": 7,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(N)c1ccccn1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "NCC=C1C=CC=CN1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 6개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "양성자화 상태",
+    "smiles": "[NH3+]CCc1ccccn1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 1개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "10019378",
+  "smiles": "O=C(COc1ccc(Cl)cc1Cl)N/N=C/c1ccccn1",
+  "n_C": 14,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(COc1c(Cl)cccc1Cl)N/N=C/c1ccccn1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(COc1cc(Cl)ccc1Cl)N/N=C/c1ccccn1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 3개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(COc1cccc(Cl)c1Cl)N/N=C/c1ccccn1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "O=C(COc1ccc(Cl)cc1Cl)N=NC=C1C=CC=CN1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(=COc1ccc(Cl)cc1Cl)N=NC=C1C=CC=CN1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 8개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(=COc1ccc(Cl)cc1Cl)NN=Cc1ccccn1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "10009158",
+  "smiles": "CCCCCC(=O)OC",
+  "n_C": 7,
+  "eligible": true,
+  "M": 0.32701519688345865,
+  "x_consistent": true,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC(C)CC(=O)OC",
+    "eligible": true,
+    "M": 2.7253325069256897,
+    "D": 2.720910168690449,
+    "expect_separable": true,
+    "verdict": "가름",
+    "why": [],
+    "verdict_en": "separated"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "COC(=O)CCC(C)C",
+    "eligible": true,
+    "M": 3.40842389641761,
+    "D": 3.4274232003914067,
+    "expect_separable": true,
+    "verdict": "가름",
+    "why": [],
+    "verdict_en": "separated"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CCCCC=C(O)OC",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20212670",
+  "smiles": "CC1OC2=C(C(=O)C(=O)c3c(O)cccc32)C1(C)C",
+  "n_C": 15,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC1(C)COC2=C1C(=O)C(=O)c1c(O)cccc12",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1C2=C(OC1(C)C)c1cccc(O)c1C(=O)C2=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC1OC2=C(C(=O)C(=O)c3c(O)cccc32)C1C",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC1OC2=C(C(=O)C(=O)C3=C2C=CCC3=O)C1(C)C",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 10개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC1OC2=C(C(=O)C(=O)C3=C2CC=CC3=O)C1(C)C",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 9개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC1OC2=C(C(=O)C(=O)C3C(=O)C=CC=C23)C1(C)C",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 11개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20032771",
+  "smiles": "CC(O)COc1ccccc1",
+  "n_C": 9,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(CO)Oc1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CCC(O)Oc1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "OCCCOc1ccccc1",
+    "eligible": true,
+    "M": 1.9114541252080193,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20224376",
+  "smiles": "CC(C)(O)C1=CCC2(C)OC2C1=O",
+  "n_C": 10,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1C=C(C(C)(C)O)C(=O)C2OC12",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 6개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC1=C(C(C)(C)O)C(=O)C2OC2C1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "CC(C)(O)C1=CCC2OC2(C)C1=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(C)(O)C1=C(O)C2OC2(C)C=C1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(C)(O)C1=CCC2(C)OC2=C1O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "CC(C)(O)C1C=CC2(C)OC2C1=O",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 7개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20051844",
+  "smiles": "ClC1(Br)C2CCCCC21",
+  "n_C": 7,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "ClC1CCCC2C(Br)C12",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "ClC12CCCCC1C2Br",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "ClC1C2CCCC(Br)C12",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20230498",
+  "smiles": "O=C(Nc1ncccc1Br)c1ccccc1",
+  "n_C": 12,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(Nc1cc(Br)ccn1)c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(Nc1ccc(Br)cn1)c1ccccc1",
+    "eligible": true,
+    "M": 1.1923686039710912,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "O=C(N=c1[nH]cccc1Br)c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC(=Nc1ncccc1Br)c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "30102048",
+  "smiles": "O=C/C(Cl)=C/c1ccccc1",
+  "n_C": 9,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C/C=C(\\Cl)c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "O=C(Cl)/C=C/c1ccccc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 1개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20212925",
+  "smiles": "O=CC1=CC=CC1",
+  "n_C": 6,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "호변이성체",
+    "smiles": "O=CC1C=CC=C1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "호변이성체",
+    "smiles": "OC=C1C=CC=C1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 2개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20207340",
+  "smiles": "Brc1ccc(OCCN2CCCC2)cc1",
+  "n_C": 12,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Brc1ccccc1OCCN1CCCC1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 1개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "위치 이성질체",
+    "smiles": "Brc1cccc(OCCN2CCCC2)c1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 1개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   },
+   {
+    "kind": "양성자화 상태",
+    "smiles": "Brc1ccc(OCC[NH+]2CCCC2)cc1",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 4개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ },
+ {
+  "id": "20035565",
+  "smiles": "CCc1nccnc1OC",
+  "n_C": 7,
+  "eligible": false,
+  "M": null,
+  "x_consistent": null,
+  "pairs": [
+   {
+    "kind": "호변이성체",
+    "smiles": "CC=C1NC=CN=C1OC",
+    "eligible": false,
+    "M": null,
+    "D": null,
+    "expect_separable": null,
+    "verdict": "보류",
+    "why": [
+     "참 구조 예측이 적용 범위 밖",
+     "대안 탄소 5개가 적용 범위 밖"
+    ],
+    "verdict_en": "on hold"
+   }
+  ]
+ }
+]
