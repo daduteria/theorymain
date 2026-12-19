@@ -1,9 +1,9 @@
 # 원자료 지도 (SOURCE_MAP)
 
-`sources/` 아래 원자료 74개를 **어디에 쓰는지** 기준으로 다시 묶은 색인이다. 원자료는 받은 그대로 두고 고치지 않는다. 고칠 내용은 `docs/`에 쓴다.
+`sources/` 아래 원자료 78개를 **어디에 쓰는지** 기준으로 다시 묶은 색인이다. 원자료는 받은 그대로 두고 고치지 않는다. 고칠 내용은 `docs/`에 쓴다.
 
-- `sources/theory_v0.18/`: 이론 묶음 v0.18 (00–47, 장부, 로드맵).
-  - 사업 연구가 인용하는 **v0.19의 48–51은 없다.** → [DECISIONS D6](DECISIONS.md)
+- `sources/theory_v0.19/`: 이론 묶음 v0.19 (00–51, 장부, 로드맵).
+  - v0.18과 비교해 48–51이 새로 생기고 장부가 바뀌었다. v0.18은 git 이력에 남아 있다.
 - `sources/business_v0.8/`: 사업 연구 v0.8. 지난 판본은 `ARCHIVE/`에 있다.
 
 표의 **쓰임** 칸:
@@ -15,10 +15,11 @@
 | **X** | 나중에 붙일 확장의 근거 |
 | **–** | 배경. 필요할 때만 읽음 |
 
-## 1. 먼저 읽을 것 (전체를 잡는 6개)
+## 1. 먼저 읽을 것 (전체를 잡는 7개)
 
 | 파일 | 한 줄 요약 | 쓰임 |
 |---|---|---|
+| theory/48–51 JUSTIFICATION (J01–J04) | **핵심 엔진의 사양서.** 적격성 A(P;Q,r,C,K_t,Π), 경로 j=(P_set,L,C,G,S), 반박/무효화, 갱신 7단계, ELISA C0–C7 경로 α–δ. **선행 이론(ATMS, Dung)을 직접 중복 후보로 적어 두었다** | **K** |
 | theory/42_PREMISE_ELIGIBILITY… | **이론의 핵심.** 결과의 성패와 전제의 정당화 자격은 별개의 축이다. 역할 4종, 상태 6종, J(Q)=경로의 OR | K |
 | theory/47_R07_INTEGRATED_VALIDATION… | 정당화 스키마, 계약 C01–12, **최소 시험 세트 §4.1(A–F)·§4.2(대체 경로)**, 평가 지표 | K |
 | theory/46_R07_BIO_DATABASE… | make-bio-database의 인정 (기록, 용도)·주장 상태·철회 코드 분석. 엔진의 출발점 | K |
@@ -26,7 +27,7 @@
 | business/BR01_05_OUTPUT_ECONOMIC_VALUE_MAP | 기능 → 산출 → 업무 → 가치 → 구매 사슬, 가치 계산식, 제공 형태 A–G | B |
 | business/AITIA_BUSINESS_RESEARCH_PLAN | BH01a–e 가설, 수요 증거 단계 D0–D5, BR02–10 순서 | B |
 
-## 2. 이론 묶음 (theory_v0.18)
+## 2. 이론 묶음 (theory_v0.19)
 
 ### 2.1 기초 스키마 R00 (00–10)
 | 파일 | 요약 | 쓰임 |
@@ -81,8 +82,16 @@
 | 46 BIO_DATABASE | (1절 참조) | K |
 | 47 INTEGRATED_VALIDATION | (1절 참조) | K |
 
-### 2.5 관리 문서
-- AITIA_RESEARCH_LEDGER.md: 이론 진행 장부. 변경 이력 표에 행 사이 빈 줄이 있어 표가 깨진다. 원자료라서 고치지 않는다.
+### 2.5 정당화 스키마 J01–J04 (48–51)
+| 파일 | 요약 | 엔진에서 |
+|---|---|---|
+| 48 FOUNDATIONS (J01) | 작업 정의 D01–D15, 전제 역할 9종(ELISA 예시), 적격성 5값과 판단 기준 7개, **판단 축 4개**(P 증거 상태 / P 역할 적격 / L 링크 타당 / Q 지지) | 데이터 모델, 상태 값 |
+| 49 PATHS_AND_DEFEATERS (J02) | 하이퍼에지 경로, 결합 6종(공동 필요·충분·보완·독립 대안·**토대 공유**·상충), rebut/undercut, 빈 집합·순환·전이 오류, 의존 증거의 우도비 이중 계산 예, **ATMS·Dung 선행 이론** | `support`, `independent`, 거부 사례 |
+| 50 TRANSFER_AND_REVISION (J03) | 맥락 이전 조건, **변경 유형 8종 × 영향 시작점**, 갱신 절차 7단계, 정적 DAG에서 국소 갱신이 옳을 조건, AGM·PROV | `impact`, `asof` |
+| 51 META_HYPOTHESIS_AND_ELISA (J04) | ELISA C0–C7 주장별 전제·링크, 경로 α–δ와 철회 시나리오, H/P/H_s/H_m/MH 구분, **비교 시험 JMETA-T01–06**(T03 기준선 = ATMS) | 첫 데모 사례, 평가 장치 |
+
+### 2.6 관리 문서
+- AITIA_RESEARCH_LEDGER.md: 이론 진행 장부 v0.18 (묶음 v0.19 안의 파일). 변경 이력 표에 행 사이 빈 줄이 있어 표가 깨진다. 원자료라서 고치지 않는다.
 - AITIA_RESEARCH_ROADMAP.md: 이론 로드맵 원본 (R00–R07).
 
 ## 3. 사업 연구 묶음 (business_v0.8)

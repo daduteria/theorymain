@@ -4,9 +4,9 @@ AITIA의 비즈니스 모델, 핵심 엔진(근거 커널 K0), 확장 로드맵�
 
 | 문서 | 내용 |
 |---|---|
-| [docs/ROADMAP.md](docs/ROADMAP.md) | 단계 P0–P4, 관문, 확장 목록 X01–X11 |
-| [docs/CORE_ENGINE.md](docs/CORE_ENGINE.md) | 근거 커널 설계, 불변식 I01–I13, ELISA 데모 |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | 단계 P0–P4, 관문, 확장 목록 X01–X12 |
+| [docs/CORE_ENGINE.md](docs/CORE_ENGINE.md) | 근거 커널 설계, 불변식 I01–I16, ELISA 데모 |
 | [docs/BUSINESS_MODEL.md](docs/BUSINESS_MODEL.md) | 진입 시장, 캔버스, 검증 계획 |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | 열린 결정 D1–D7 |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | 열린 결정 D1–D7 (D6 종결) |
 | [docs/SOURCE_MAP.md](docs/SOURCE_MAP.md) | 원자료 색인 |
-| `sources/` | 이론 v0.18, 사업 연구 v0.8 원자료 (수정 금지) |
+| `sources/` | 이론 v0.19, 사업 연구 v0.8 원자료 (수정 금지) |
