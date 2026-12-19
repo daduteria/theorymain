@@ -49,8 +49,8 @@ node tools/test.mjs                    # 거부 말뭉치 — 검사기가 실�
 > 아래 숫자는 `build` 가 채운다. 손으로 고치지 않는다. 전체는 [`docs/STATUS.md`](docs/STATUS.md).
 
 명제 <!--n:claims-->33<!--/n-->개 · 용어 <!--n:terms-->25<!--/n-->개 ·
-문헌 <!--n:refs-->108<!--/n-->개 중 식별자 해결(`curated`) <!--n:curated-->20<!--/n-->개 ·
-속성 <!--n:props-->5<!--/n-->개.
+문헌 <!--n:refs-->114<!--/n-->개 중 식별자 해결(`curated`) <!--n:curated-->26<!--/n-->개 ·
+속성 <!--n:props-->6<!--/n-->개.
 
 **`curated` 는 "원문 확인"이 아니다.** DOI 또는 PMID 가 해소되었다는 뜻이고, 어디까지
 읽었는지는 `read_scope` 가 따로 적는다. 현재 20개 전부 `abstract` 이고 **`fulltext` 는 0건**이다.

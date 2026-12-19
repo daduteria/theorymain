@@ -1,0 +1,22 @@
+{
+  "name": "단위가 달라 비교되지 않는 두 수치를 나란히 놓고 아무 말도 하지 않는다",
+  "expect_rule": 29,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9007",
+          "subject": { "kind": "cell", "name": "고정물용", "term": null },
+          "property": "단위가 다른 두 수치를 환산한 척 넘어간다",
+          "notes": "",
+          "sources": [
+            { "ref": "R87", "stance": "supports", "group": "a", "method_class": "labeling", "value": { "low": 5, "high": 10, "unit": "배" }, "shows": "ㄱ", "does_not_show": "ㄴ" },
+            { "ref": "R113", "stance": "supports", "group": "b", "method_class": "deuterium", "value": { "point": 4.7, "unit": "%/일" }, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

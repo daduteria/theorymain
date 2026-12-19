@@ -313,6 +313,9 @@ export function validate(state, rep) {
     // 출처끼리 어긋나는데 아무 말도 없는 것이 가장 위험하다. 침묵을 거부한다.
     if (e.conflicts.length && !notes.trim())
       rep.err(at, 25, `수치가 어긋난다 (${e.conflicts.map((c) => c.join(' vs ').replace(' vs ', '/')).join(', ')}) — notes 에 어떻게 볼 것인지 적는다`);
+    // 단위가 달라 비교가 안 되면 왜 안 되는지 적어야 한다. 환산한 척 넘어가는 것을 막는다.
+    if (e.incomparable.length && !notes.trim())
+      rep.err(at, 29, `수치의 단위가 서로 달라 비교되지 않는다 (${e.incomparable.map((c) => `${c[0]}/${c[1]}`).join(', ')}) — notes 에 왜 비교할 수 없는지 적는다`);
     if (e.stances.contradicts && !notes.trim())
       rep.err(at, 26, '출처 중 반대하는 것이 있는데 notes 가 비었다 — 어느 쪽을 어떤 이유로 보는지 적는다');
     if (e.n_effective === 1)
@@ -459,10 +462,11 @@ export function propEvidence(pr, refs) {
     const lo = v.low ?? v.point, hi = v.high ?? v.point;
     if (typeof lo === 'number' && typeof hi === 'number') iv.push({ ref: s.ref, lo, hi, unit: v.unit });
   }
-  const conflicts = [];
+  // 어긋남과 비교 불가는 다르다. 단위가 다른 두 수치는 모순이 아니라 비교가 안 되는 것이다.
+  const conflicts = [], incomparable = [];
   for (let i = 0; i < iv.length; i++) for (let j = i + 1; j < iv.length; j++) {
     const a = iv[i], b = iv[j];
-    if (a.unit !== b.unit) { conflicts.push([a.ref, b.ref, '단위가 다르다']); continue; }
+    if (a.unit !== b.unit) { incomparable.push([a.ref, b.ref, `단위가 다르다 (${a.unit} / ${b.unit})`]); continue; }
     if (a.hi < b.lo || b.hi < a.lo) conflicts.push([a.ref, b.ref, '구간이 겹치지 않는다']);
   }
 
@@ -482,7 +486,7 @@ export function propEvidence(pr, refs) {
   else verdict = 'converging';
 
   return { n: all.length, n_effective: eff.length, stances, independent_min, independent_max,
-           methods: [...methods], conflicts, refLevel, verdict };
+           methods: [...methods], conflicts, incomparable, refLevel, verdict };
 }
 
 // ── 생성 문서 (SCH-0046 — 시각·난수 금지, 같은 원본이면 같은 바이트) ──
@@ -627,6 +631,7 @@ function genProps(state) {
     L.push(`- 판정(계산): **${e.verdict}** · 출처 ${e.n_effective} · 독립 집단 ${e.independent_min}–${e.independent_max} · 방법 종류 ${e.methods.length} · ${e.refLevel}`);
     if (e.methods.length) L.push(`- 방법: ${e.methods.join(', ')}`);
     if (e.conflicts.length) L.push(`- **수치 어긋남**: ${e.conflicts.map((c) => `${c[0]} vs ${c[1]} — ${c[2]}`).join(' / ')}`);
+    if (e.incomparable.length) L.push(`- 비교 불가: ${e.incomparable.map((c) => `${c[0]} vs ${c[1]} — ${c[2]}`).join(' / ')}`);
     if (pr.notes) L.push('', `> ${esc(pr.notes)}`);
     L.push('', '| 문헌 | 태도 | 집단 | 방법 | 값 | 보여줌 | 보여주지 않음 |', '|---|---|---|---|---|---|---|');
     for (const x of pr.sources || []) {
@@ -741,6 +746,7 @@ function cmdRead(id, depth) {
       console.log(`${id} · ${pr.subject?.name} (${pr.subject?.kind}) — ${pr.property}`);
       console.log(`  판정 ${pe.verdict} · 출처 ${pe.n_effective} · 독립 집단 ${pe.independent_min}–${pe.independent_max} · 방법 종류 ${pe.methods.length}`);
       if (pe.conflicts.length) console.log(`  수치 어긋남: ${pe.conflicts.map((x) => x.join(' / ')).join(' | ')}`);
+      if (pe.incomparable.length) console.log(`  비교 불가: ${pe.incomparable.map((x) => x.join(' / ')).join(' | ')}`);
       if (pr.notes) console.log(`  메모: ${pr.notes}`);
       for (const x of pr.sources || []) {
         console.log(`\n    ${x.ref} [${refs.get(x.ref)?.level}] ${x.stance} · 집단 ${x.group ?? '모름'} · 방법 ${x.method_class ?? '모름'}`);

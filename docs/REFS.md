@@ -114,3 +114,9 @@
 | R106 | asserted | 0 | Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood |
 | R107 | asserted | 0 | Statistical Inference as Severe Testing |
 | R108 | asserted | 0 | Assessing the Reliability of Complex Models: Mathematical and Statistical Foundations of Verification, Validation, and Uncertainty Quantification, chapter 9 |
+| R109 | curated | 0 | Information transduction capacity of noisy biochemical signaling networks |
+| R110 | curated | 0 | Autophosphorylation at Thr286 of the alpha calcium-calmodulin kinase II in LTP and learning |
+| R111 | curated | 0 | Molecular regionalization of the neocortex is disrupted in Fgf8 hypomorphic mutants |
+| R112 | curated | 0 | Dose-dependent functions of Fgf8 in regulating telencephalic patterning centers |
+| R113 | curated | 0 | Rapid turnover of effector-memory CD4+ T cells in healthy humans |
+| R114 | curated | 0 | Calcium oscillations increase the efficiency and specificity of gene expression |
