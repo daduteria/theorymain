@@ -1,0 +1,25 @@
+{
+  "name": "이미 있는 명제 번호를 다시 쓴다",
+  "expect_rule": 1,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-0001",
+          "text": "시험용 명제.",
+          "tag": [
+            "DEF"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

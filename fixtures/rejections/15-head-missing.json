@@ -1,0 +1,7 @@
+{
+  "name": "끝 해시 파일을 지운다",
+  "expect_rule": 14,
+  "mutate": {
+    "kind": "remove_head"
+  }
+}

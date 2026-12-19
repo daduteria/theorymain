@@ -1,0 +1,8 @@
+{
+  "name": "중간 줄을 지운다",
+  "expect_rule": 13,
+  "mutate": {
+    "kind": "drop_line",
+    "index": 40
+  }
+}

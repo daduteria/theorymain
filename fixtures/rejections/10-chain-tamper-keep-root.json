@@ -1,0 +1,8 @@
+{
+  "name": "중간 줄 내용만 바꾼다 (root 그대로)",
+  "expect_rule": 13,
+  "mutate": {
+    "kind": "tamper_line_keep_root",
+    "index": 40
+  }
+}

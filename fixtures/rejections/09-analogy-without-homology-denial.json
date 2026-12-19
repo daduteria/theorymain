@@ -1,0 +1,25 @@
+{
+  "name": "상동성 부인 없이 유비로 등록한다",
+  "expect_rule": 9,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "면역 기억은 신경 기억과 같은 방식이다.",
+          "tag": [
+            "ANALOGY"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

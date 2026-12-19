@@ -1,0 +1,621 @@
+#!/usr/bin/env node
+// theorymain 주장 원장 — 추가 전용 사건 로그 위의 검사·생성·조회 도구.
+// Node 18+, 의존성 없음.
+//
+//   node tools/ledger.mjs check            원본 검사 (사슬·규칙·생성물 최신)
+//   node tools/ledger.mjs build [--check]  생성 문서 다시 만들기 / 최신 여부만 확인
+//   node tools/ledger.mjs read <ID> [--depth 0|1|2]
+//   node tools/ledger.mjs apply <ops.json> 사건 덧붙이기 (유일한 쓰기 길)
+//   node tools/ledger.mjs stat
+//
+// 설계 근거 카드 (Duckiteat/SCHEMA_DATA):
+//   SCH-0001 의미 없는 고정 번호 · SCH-0003 영구 결번·줄지 않는 카운터
+//   SCH-0017 해시 사슬 추가 전용 장부 · SCH-0192 권위는 정준 텍스트
+//   SCH-0034 계산할 수 있는 상태는 저장하지 않는다
+//   SCH-0046 원본은 기계용, 사람 문서는 생성물 · SCH-0096 번호 사전
+//   SCH-0101 근거 수준마다 필수 칸 · SCH-0102 모름을 칸으로 명시한다
+
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// THEORYMAIN_ROOT 는 거부 말뭉치가 임시 사본을 검사할 때만 쓴다.
+const ROOT = process.env.THEORYMAIN_ROOT
+  ? path.resolve(process.env.THEORYMAIN_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const P = {
+  log: path.join(ROOT, 'ledger/log.jsonl'),
+  head: path.join(ROOT, 'ledger/head.json'),
+  meta: path.join(ROOT, 'ledger/meta.json'),
+  ns: path.join(ROOT, 'ledger/namespaces.jsonl'),
+  docs: path.join(ROOT, 'docs'),
+  theory: path.join(ROOT, 'theory'),
+  readme: path.join(ROOT, 'README.md'),
+};
+const LEDGER_NAME = 'theorymain/ledger';
+
+// ── 정준 직렬화와 해시 (SCH-0192) ─────────────────────────────────
+// 키 정렬 · 공백 없음. 저장된 줄이 이것과 다르면 거부한다.
+export function canon(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+  const ks = Object.keys(v).filter((k) => v[k] !== undefined).sort();
+  return '{' + ks.map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+}
+const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
+const genesisPrev = () => sha256(LEDGER_NAME);
+export const rootOf = (e) =>
+  sha256(canon({ seq: e.seq, at: e.at, kind: e.kind, payload: e.payload, prev: e.prev }));
+
+// ── 어휘 ──────────────────────────────────────────────────────────
+const TAGS = new Set(['DEF', 'OBS', 'THEORY', 'HYP', 'ANALOGY', 'OPEN', 'LIMIT']);
+const LEVELS = new Set(['curated', 'abstracted', 'computed', 'predicted', 'asserted']);
+// SCH-0101 — 수준마다 필수 칸.
+const LEVEL_REQUIRES = {
+  curated: ['identifier'], // {db: DOI|PMID, id, citation}
+  abstracted: ['basis'],
+  computed: ['tool'],
+  predicted: ['confidence'],
+  asserted: [],
+};
+// SCH-0102 — 모름은 빈칸이 아니라 null 로 명시한다. 키 자체가 없으면 거부.
+const REF_KNOWN_SLOTS = ['claim_checked', 'method', 'limits'];
+const EVENT_KINDS = new Set([
+  'claim.add', 'claim.revise', 'claim.retire',
+  'term.add', 'term.revise',
+  'ref.add', 'ref.promote',
+]);
+
+// ── 보고 ──────────────────────────────────────────────────────────
+class Report {
+  constructor() { this.errors = []; this.warns = []; }
+  err(where, rule, msg) { this.errors.push({ where, rule, msg }); }
+  warn(where, rule, msg) { this.warns.push({ where, rule, msg }); }
+  get ok() { return this.errors.length === 0; }
+}
+
+// ── 로그 읽기 + 사슬 검사 (규칙 13·14) ────────────────────────────
+export function readLog(rep) {
+  if (!fs.existsSync(P.log)) return [];
+  const raw = fs.readFileSync(P.log, 'utf8');
+  const lines = raw.split('\n');
+  if (raw.length && lines[lines.length - 1] !== '') rep?.err('log.jsonl', 13, '파일이 줄바꿈으로 끝나지 않는다');
+  const events = [];
+  let prev = genesisPrev();
+  lines.forEach((line, i) => {
+    if (line === '') return;
+    const at = `log.jsonl:${i + 1}`;
+    let e;
+    try { e = JSON.parse(line); } catch { rep?.err(at, 13, 'JSON 파싱 실패'); return; }
+    if (line !== canon(e)) rep?.err(at, 13, '정준 직렬화가 아니다 (키 정렬·공백)');
+    if (e.seq !== events.length + 1) rep?.err(at, 13, `seq 불연속: ${e.seq} (기대 ${events.length + 1})`);
+    if (e.prev !== prev) rep?.err(at, 13, '사슬 끊김 — prev 가 앞 줄의 root 와 다르다');
+    const r = rootOf(e);
+    if (e.root !== r) rep?.err(at, 13, 'root 가 내용과 맞지 않는다 (줄 변조)');
+    if (!EVENT_KINDS.has(e.kind)) rep?.err(at, 13, `알 수 없는 사건 종류: ${e.kind}`);
+    prev = e.root;
+    events.push(e);
+  });
+  // 마지막 줄 변조는 사슬만으로는 안 잡힌다 — 따로 고정한 끝 해시로 잡는다.
+  if (fs.existsSync(P.head)) {
+    const head = JSON.parse(fs.readFileSync(P.head, 'utf8'));
+    const last = events[events.length - 1];
+    const curRoot = last ? last.root : genesisPrev();
+    if (head.root !== curRoot) rep?.err('head.json', 14, '끝 해시가 로그의 마지막 root 와 다르다');
+    if (head.count !== events.length) rep?.err('head.json', 14, `count 불일치: ${head.count} ≠ ${events.length}`);
+    if (head.ledger !== LEDGER_NAME) rep?.err('head.json', 14, 'ledger 이름 불일치');
+  } else if (events.length) {
+    rep?.err('head.json', 14, '끝 해시 파일이 없다');
+  }
+  return events;
+}
+
+// ── 사건 재생 → 상태 (저장하지 않고 매번 계산: SCH-0034) ──────────
+export function replay(events, rep) {
+  const claims = new Map(), terms = new Map(), refs = new Map();
+  for (const e of events) {
+    const at = `seq ${e.seq}`;
+    const p = e.payload || {};
+    switch (e.kind) {
+      case 'claim.add':
+        if (claims.has(p.id)) { rep?.err(at, 1, `명제 번호 재사용: ${p.id}`); break; }
+        claims.set(p.id, { ...p, retired: false, revisions: [] });
+        break;
+      case 'claim.revise': {
+        const c = claims.get(p.id);
+        if (!c) { rep?.err(at, 20, `없는 명제를 고친다: ${p.id}`); break; }
+        if (!p.why) { rep?.err(at, 20, 'revise 에 why 가 없다'); break; }
+        if (typeof p.revises !== 'number') { rep?.err(at, 20, 'revise 에 revises(대상 seq) 가 없다'); break; }
+        Object.assign(c, p.set || {});
+        c.revisions.push({ seq: e.seq, why: p.why });
+        break;
+      }
+      case 'claim.retire': {
+        const c = claims.get(p.id);
+        if (!c) { rep?.err(at, 20, `없는 명제를 철회한다: ${p.id}`); break; }
+        if (!p.why) { rep?.err(at, 20, 'retire 에 why 가 없다'); break; }
+        c.retired = true; c.retired_why = p.why; c.retired_at = e.at;
+        break;
+      }
+      case 'term.add':
+        if (terms.has(p.id)) { rep?.err(at, 1, `용어 번호 재사용: ${p.id}`); break; }
+        terms.set(p.id, { ...p });
+        break;
+      case 'term.revise': {
+        const t = terms.get(p.id);
+        if (!t) { rep?.err(at, 20, `없는 용어를 고친다: ${p.id}`); break; }
+        if (!p.why) { rep?.err(at, 20, 'revise 에 why 가 없다'); break; }
+        Object.assign(t, p.set || {});
+        break;
+      }
+      case 'ref.add':
+        if (refs.has(p.id)) { rep?.err(at, 1, `문헌 번호 재사용: ${p.id}`); break; }
+        refs.set(p.id, { ...p, level: p.level || 'asserted' });
+        break;
+      case 'ref.promote': {
+        const r = refs.get(p.id);
+        if (!r) { rep?.err(at, 20, `없는 문헌을 승급한다: ${p.id}`); break; }
+        Object.assign(r, p.set || {}, { level: p.level });
+        break;
+      }
+    }
+  }
+  return { claims, terms, refs };
+}
+
+// ── 번호 사전 (SCH-0096) ──────────────────────────────────────────
+function loadNamespaces(rep) {
+  const out = [];
+  if (!fs.existsSync(P.ns)) { rep?.err('namespaces.jsonl', 16, '번호 사전이 없다'); return out; }
+  for (const line of fs.readFileSync(P.ns, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const n = JSON.parse(line);
+    out.push({ ...n, re: new RegExp('^' + n.pattern + '$') });
+  }
+  return out;
+}
+const idKind = (id, nss) => nss.find((n) => n.re.test(id));
+
+// ── 검사 ──────────────────────────────────────────────────────────
+function theorySourceIds() {
+  const found = new Set();
+  const re = /\b(P\d{2}|D\d{2}|IH\d{2}|H\d{2}|MEM\d{2}|CPL\d{2}|OP\d{2}|LC\d{2}|BR\d{2}|B\d{2}|M\d{2}|DCS\d{2}|E\d{2}|S\d{2}|Q\d{2}|VP\d{2}|VC\d{2})\b/g;
+  if (!fs.existsSync(P.theory)) return found;
+  for (const f of fs.readdirSync(P.theory).filter((f) => f.endsWith('.md'))) {
+    const t = fs.readFileSync(path.join(P.theory, f), 'utf8');
+    for (const m of t.matchAll(re)) found.add(m[1]);
+  }
+  return found;
+}
+
+function cycleIn(graph) {
+  const WHITE = 0, GREY = 1, BLACK = 2;
+  const color = new Map([...graph.keys()].map((k) => [k, WHITE]));
+  const stack = [];
+  const visit = (n) => {
+    color.set(n, GREY); stack.push(n);
+    for (const m of graph.get(n) || []) {
+      if (!color.has(m)) continue;
+      if (color.get(m) === GREY) return [...stack.slice(stack.indexOf(m)), m];
+      if (color.get(m) === WHITE) { const f = visit(m); if (f) return f; }
+    }
+    stack.pop(); color.set(n, BLACK); return null;
+  };
+  for (const n of graph.keys()) if (color.get(n) === WHITE) { const f = visit(n); if (f) return f; }
+  return null;
+}
+
+export function validate(state, rep) {
+  const { claims, terms, refs } = state;
+  const nss = loadNamespaces(rep);
+  const prose = theorySourceIds();
+  const SOURCE_RE = /^(P\d{2}|D\d{2}|IH\d{2}|H\d{2}|MEM\d{2}|CPL\d{2}|OP\d{2}|LC\d{2}|BR\d{2}|B\d{2}|M\d{2}|DCS\d{2}|E\d{2}|S\d{2}|Q\d{2}|VP\d{2}|VC\d{2})$/;
+
+  // ── 문헌: 근거 수준마다 필수 칸 (규칙 17, SCH-0101) + 모름 표식 (SCH-0102)
+  for (const [id, r] of refs) {
+    const at = `refs/${id}`;
+    if (!idKind(id, nss)) rep.err(at, 16, '번호 사전에 없는 번호 모양');
+    if (!LEVELS.has(r.level)) { rep.err(at, 17, `알 수 없는 근거 수준: ${r.level}`); continue; }
+    for (const k of LEVEL_REQUIRES[r.level]) {
+      if (r[k] === undefined || r[k] === null || r[k] === '') rep.err(at, 17, `근거 수준 ${r.level} 에는 ${k} 가 필수다`);
+    }
+    if (r.level === 'curated') {
+      const idf = r.identifier || {};
+      if (!['DOI', 'PMID'].includes(idf.db)) rep.err(at, 17, 'curated 에는 DOI 또는 PMID 가 필요하다');
+      if (!idf.id || !idf.citation) rep.err(at, 17, 'curated 에는 식별자와 citation 이 모두 필요하다');
+    }
+    if (r.level === 'predicted' && !(r.confidence >= 0 && r.confidence <= 1)) rep.err(at, 17, 'confidence 는 0–1');
+    for (const k of REF_KNOWN_SLOTS) {
+      if (!(k in r)) rep.err(at, 19, `모름 칸 ${k} 가 아예 없다 — 모르면 null 로 명시한다`);
+    }
+  }
+
+  // ── 용어
+  for (const [id, t] of terms) {
+    const at = `terms/${id}`;
+    if (!idKind(id, nss)) rep.err(at, 16, '번호 사전에 없는 번호 모양');
+    for (const k of ['term', 'definition', 'kind', 'not']) {
+      if (!String(t[k] ?? '').trim()) rep.err(at, 1, `${k} 가 비었다`);
+    }
+    if (!['operational', 'borrowed', 'contested'].includes(t.kind)) rep.err(at, 1, `알 수 없는 kind: ${t.kind}`);
+    if (t.kind === 'borrowed' && !t.borrowed_from) rep.err(at, 2, 'kind 가 borrowed 인데 borrowed_from 이 없다');
+    if (t.borrowed_from && !refs.has(t.borrowed_from)) rep.err(at, 2, `없는 문헌을 가리킨다: ${t.borrowed_from}`);
+  }
+
+  // ── 명제
+  const graph = new Map();
+  const dependedOn = new Set();
+  for (const [id, c] of claims) {
+    const at = `claims/${id}`;
+    if (!idKind(id, nss)) rep.err(at, 16, '번호 사전에 없는 번호 모양');
+    const text = String(c.text ?? '').trim();
+    if (!text) rep.err(at, 1, 'text 가 비었다');
+    const tags = Array.isArray(c.tag) ? c.tag : c.tag ? [c.tag] : [];
+    if (!tags.length) rep.err(at, 1, 'tag 가 비었다');
+    for (const t of tags) if (!TAGS.has(t)) rep.err(at, 1, `알 수 없는 태그: ${t}`);
+    if ('status' in c) rep.err(at, 7, 'status 는 저장하지 않는다 — 근거에서 계산한다 (SCH-0034)');
+
+    for (const tid of c.terms || []) if (!terms.has(tid)) rep.err(at, 2, `없는 용어를 가리킨다: ${tid}`);
+    const prem = (c.premises || []).filter((p) => {
+      if (!claims.has(p)) { rep.err(at, 2, `없는 명제를 전제로 가리킨다: ${p}`); return false; }
+      dependedOn.add(p); return true;
+    });
+    graph.set(id, prem);
+    for (const p of prem) if (claims.get(p).retired && !c.retired) rep.warn(at, 21, `철회된 명제를 전제로 쓴다: ${p}`);
+
+    const ev = c.evidence || [];
+    ev.forEach((e, i) => {
+      if (!e || typeof e !== 'object') { rep.err(at, 2, `evidence[${i}] 가 객체가 아니다`); return; }
+      if (!refs.has(e.ref)) rep.err(at, 2, `evidence[${i}] 가 없는 문헌을 가리킨다: ${e.ref}`);
+      if (!String(e.shows ?? '').trim()) rep.err(at, 2, `evidence[${i}] 에 shows 가 없다`);
+      if (!String(e.does_not_show ?? '').trim()) rep.err(at, 2, `evidence[${i}] 에 does_not_show 가 없다 (과잉주장 차단)`);
+    });
+
+    if (tags.includes('HYP') && !String(c.falsifier ?? '').trim())
+      rep.err(at, 4, 'tag 가 HYP 인데 falsifier 가 없다 — 쓸 수 없으면 OPEN 으로 둔다');
+    if ((tags.includes('OBS') || tags.includes('THEORY')) && ev.length === 0)
+      rep.err(at, 5, 'tag 가 OBS/THEORY 인데 evidence 가 비었다');
+    if (tags.includes('OBS') && !String(c.scope?.organism ?? '').trim())
+      rep.err(at, 8, 'tag 가 OBS 인데 scope.organism 이 비었다');
+    if (tags.includes('ANALOGY') && !`${text} ${c.notes || ''}`.includes('상동'))
+      rep.err(at, 9, 'tag 가 ANALOGY 인데 상동성 부인 문구가 없다');
+
+    if (text.includes(' 그리고 ') || text.includes(';')) rep.warn(at, 6, "text 가 두 명제로 보인다");
+    for (const [tid, t] of terms) {
+      if (t.term && text.includes(t.term) && !(c.terms || []).includes(tid))
+        rep.warn(at, 11, `text 에 '${t.term}' 를 쓰면서 terms 에 ${tid} 를 선언하지 않았다`);
+    }
+    if (c.source != null) {
+      if (!SOURCE_RE.test(String(c.source))) rep.warn(at, 12, `source ID 형식이 아니다: ${c.source}`);
+      else if (!prose.has(c.source)) rep.warn(at, 12, `source ${c.source} 를 theory/*.md 에서 찾을 수 없다`);
+    }
+    if (!String(c.anchor ?? '').trim()) rep.warn(at, 12, 'anchor 가 비었다');
+  }
+
+  const cyc = cycleIn(graph);
+  if (cyc) rep.err('claims', 3, '전제 그래프에 순환: ' + cyc.join(' -> '));
+
+  for (const [id, c] of claims)
+    if (!(c.premises || []).length && !dependedOn.has(id)) rep.warn(id, 10, '고아 명제 (전제도 없고 아무도 전제로 쓰지 않음)');
+
+  // ── 카운터: 줄지 않고, 쓰인 최대 번호보다 커야 한다 (규칙 15, SCH-0003)
+  if (fs.existsSync(P.meta)) {
+    const meta = JSON.parse(fs.readFileSync(P.meta, 'utf8'));
+    const maxOf = (m, re) => [...m.keys()].reduce((a, k) => Math.max(a, Number(String(k).match(re)?.[1] ?? 0)), 0);
+    const used = {
+      CLM: maxOf(claims, /^CLM-(\d+)$/),
+      TERMD: maxOf(terms, /^D(\d{2})$/),
+      TERMT: maxOf(terms, /^T(\d{2})$/),
+      REF: maxOf(refs, /^R(\d+)$/),
+    };
+    for (const [k, v] of Object.entries(used)) {
+      const next = meta.next?.[k];
+      if (typeof next !== 'number') rep.err('meta.json', 15, `카운터 next.${k} 가 없다`);
+      else if (next <= v) rep.err('meta.json', 15, `카운터 next.${k}=${next} 가 쓰인 최대 번호 ${v} 보다 크지 않다`);
+    }
+  } else rep.err('meta.json', 15, '카운터 파일이 없다');
+
+  return state;
+}
+
+// ── 계산되는 상태 (저장하지 않음) ─────────────────────────────────
+export function claimEvidence(c, refs) {
+  const lv = (c.evidence || []).map((e) => refs.get(e.ref)?.level).filter(Boolean);
+  const counts = {};
+  for (const l of lv) counts[l] = (counts[l] || 0) + 1;
+  let verdict;
+  if (c.retired) verdict = 'retired';
+  else if (!lv.length) verdict = 'no-evidence';
+  else if (lv.every((l) => l === 'curated')) verdict = 'all-curated';
+  else if (lv.some((l) => l === 'curated')) verdict = 'part-curated';
+  else verdict = 'unverified';
+  return { n: lv.length, counts, verdict };
+}
+
+// ── 생성 문서 (SCH-0046 — 시각·난수 금지, 같은 원본이면 같은 바이트) ──
+const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const anchor = (id) => `#${id.toLowerCase()}`;
+
+function genClaims(state) {
+  const { claims, refs } = state;
+  const L = ['# 명제 (생성물)', '',
+    '> 생성물이다 — 원본은 `ledger/log.jsonl`. 손으로 고치지 않는다.',
+    '> 상태는 저장하지 않고 근거 수준에서 계산한다 (SCH-0034).', ''];
+  L.push('| 명제 | 태그 | 근거 | 전제 | 반증조건 |', '|---|---|---|---|---|');
+  for (const id of [...claims.keys()].sort()) {
+    const c = claims.get(id), e = claimEvidence(c, refs);
+    L.push(`| [${id}](${anchor(id)})${c.retired ? ' ~~철회~~' : ''} | ${(c.tag || []).join(' ')} | ${e.verdict} (${e.n}) | ${(c.premises || []).length} | ${c.falsifier ? '있음' : '—'} |`);
+  }
+  L.push('', '---', '');
+  for (const id of [...claims.keys()].sort()) {
+    const c = claims.get(id), e = claimEvidence(c, refs);
+    L.push(`## ${id}`, '');
+    if (c.retired) L.push(`**철회됨** — ${c.retired_why}`, '');
+    L.push(`${c.text}`, '');
+    L.push(`- 태그: ${(c.tag || []).join(' · ')}`);
+    L.push(`- 근거 판정(계산): **${e.verdict}** — ${Object.entries(e.counts).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음'}`);
+    if (c.source) L.push(`- 산문 출처: ${c.source} · \`${c.anchor || ''}\``);
+    if ((c.terms || []).length) L.push(`- 용어: ${c.terms.join(' · ')}`);
+    if ((c.premises || []).length) L.push(`- 전제: ${c.premises.map((p) => `[${p}](${anchor(p)})`).join(' · ')}`);
+    for (const ev of c.evidence || []) {
+      const r = refs.get(ev.ref);
+      L.push(`- 근거 ${ev.ref} *(${r?.level})*`);
+      L.push(`    - 보여줌: ${ev.shows}`);
+      L.push(`    - 보여주지 않음: ${ev.does_not_show}`);
+    }
+    if (c.falsifier) L.push(`- 반증 조건: ${c.falsifier}`);
+    const sc = c.scope || {};
+    if (Object.values(sc).some(Boolean)) L.push(`- 범위: 종 ${sc.organism || '—'} · 시간척도 ${sc.timescale || '—'} · 측정 ${sc.measurement || '—'}`);
+    for (const a of c.alternatives || []) L.push(`- 대안 설명: ${a}`);
+    if (c.notes) L.push(`- 메모: ${c.notes}`);
+    for (const r of c.revisions || []) L.push(`- 고침(seq ${r.seq}): ${r.why}`);
+    L.push('');
+  }
+  return L.join('\n');
+}
+
+function genTerms(state) {
+  const { terms } = state;
+  const L = ['# 용어 (생성물)', '', '> 원본은 `ledger/log.jsonl`. 손으로 고치지 않는다.',
+    '> 명제가 쓰는 모든 비자명 용어는 여기 있어야 한다 — 그것이 단어 단위 근거다.', '',
+    '| 번호 | 용어 | 종류 | 무엇이 아닌가 |', '|---|---|---|---|'];
+  for (const id of [...terms.keys()].sort()) {
+    const t = terms.get(id);
+    L.push(`| ${id} | ${esc(t.term)} | ${t.kind} | ${esc(t.not)} |`);
+  }
+  L.push('', '---', '');
+  for (const id of [...terms.keys()].sort()) {
+    const t = terms.get(id);
+    L.push(`## ${id} · ${t.term}`, '', t.definition, '',
+      `- 종류: ${t.kind}${t.borrowed_from ? ` (${t.borrowed_from})` : ''}`,
+      `- **아님**: ${t.not}`,
+      `- 측정: ${t.measured_by || '—'}`,
+      `- 산문 위치: \`${t.source || '—'}\``, '');
+  }
+  return L.join('\n');
+}
+
+function genRefs(state) {
+  const { refs, claims } = state;
+  const cited = new Map();
+  for (const [cid, c] of claims) for (const e of c.evidence || []) {
+    if (!cited.has(e.ref)) cited.set(e.ref, []);
+    cited.get(e.ref).push(cid);
+  }
+  const L = ['# 문헌 (생성물)', '', '> 원본은 `ledger/log.jsonl`. 손으로 고치지 않는다.',
+    '> `asserted` 는 원문 미확인이다. 원문을 열어 확인한 것만 `curated` 로 올린다 (SCH-0101).',
+    '> 모르는 칸은 비우지 않고 `null` 로 둔다 (SCH-0102).', '',
+    '| 번호 | 수준 | 인용됨 | 제목 |', '|---|---|---|---|'];
+  const key = (id) => Number(id.replace(/\D/g, ''));
+  for (const id of [...refs.keys()].sort((a, b) => key(a) - key(b))) {
+    const r = refs.get(id);
+    L.push(`| ${id} | ${r.level} | ${(cited.get(id) || []).length} | ${esc(r.title)} |`);
+  }
+  return L.join('\n');
+}
+
+function genStatus(state) {
+  const { claims, terms, refs } = state;
+  const live = [...claims.values()].filter((c) => !c.retired);
+  const byTag = {};
+  for (const c of live) for (const t of c.tag || []) byTag[t] = (byTag[t] || 0) + 1;
+  const byVerdict = {};
+  for (const c of live) { const v = claimEvidence(c, refs).verdict; byVerdict[v] = (byVerdict[v] || 0) + 1; }
+  const byLevel = {};
+  for (const r of refs.values()) byLevel[r.level] = (byLevel[r.level] || 0) + 1;
+  const citedRefs = new Set();
+  for (const c of claims.values()) for (const e of c.evidence || []) citedRefs.add(e.ref);
+  const unknownSlots = [...refs.values()].reduce((a, r) => a + REF_KNOWN_SLOTS.filter((k) => r[k] === null).length, 0);
+  const L = ['# 상태 (생성물)', '', '> 모든 숫자는 `ledger/log.jsonl` 에서 직접 셈. 손으로 고치지 않는다.', '',
+    '| 항목 | 값 |', '|---|---|',
+    `| 명제 (살아 있음) | ${live.length} |`,
+    `| 명제 (철회) | ${claims.size - live.length} |`,
+    `| 용어 | ${terms.size} |`,
+    `| 문헌 | ${refs.size} |`,
+    `| 문헌 중 인용됨 | ${citedRefs.size} |`,
+    `| 모름(null)으로 명시된 칸 | ${unknownSlots} |`, '',
+    '## 태그', '', '| 태그 | 수 |', '|---|---|'];
+  for (const k of Object.keys(byTag).sort()) L.push(`| ${k} | ${byTag[k]} |`);
+  L.push('', '## 근거 판정 (계산값)', '', '| 판정 | 수 |', '|---|---|');
+  for (const k of Object.keys(byVerdict).sort()) L.push(`| ${k} | ${byVerdict[k]} |`);
+  L.push('', '## 문헌 근거 수준', '', '| 수준 | 수 |', '|---|---|');
+  for (const k of Object.keys(byLevel).sort()) L.push(`| ${k} | ${byLevel[k]} |`);
+  L.push('', '## 비어 있는 곳', '');
+  const noEv = live.filter((c) => !(c.evidence || []).length).map((c) => c.id ?? '').filter(Boolean);
+  const noEvIds = [...claims.entries()].filter(([, c]) => !c.retired && !(c.evidence || []).length).map(([i]) => i);
+  L.push(`- 근거 문헌이 없는 명제: ${noEvIds.length}${noEvIds.length ? ' — ' + noEvIds.join(', ') : ''}`);
+  L.push(`- 원문 확인된 문헌: ${byLevel.curated || 0} / ${refs.size}`);
+  void noEv;
+  return L.join('\n');
+}
+
+const GENERATED = [
+  ['docs/CLAIMS.md', genClaims],
+  ['docs/TERMS.md', genTerms],
+  ['docs/REFS.md', genRefs],
+  ['docs/STATUS.md', genStatus],
+];
+
+// 손글 문서의 자리 표시 숫자 (MOD-02) — <!--n:key-->33<!--/n-->
+function markerValues(state) {
+  const live = [...state.claims.values()].filter((c) => !c.retired);
+  const curated = [...state.refs.values()].filter((r) => r.level === 'curated').length;
+  return {
+    claims: String(live.length),
+    terms: String(state.terms.size),
+    refs: String(state.refs.size),
+    curated: String(curated),
+  };
+}
+function fillMarkers(text, vals) {
+  return text.replace(/<!--n:([a-z_]+)-->(.*?)<!--\/n-->/g, (m, k, old) =>
+    k in vals ? `<!--n:${k}-->${vals[k]}<!--/n-->` : m);
+}
+
+export function build(state, { write }) {
+  const rep = new Report();
+  fs.mkdirSync(P.docs, { recursive: true });
+  for (const [rel, gen] of GENERATED) {
+    const full = path.join(ROOT, rel);
+    const next = gen(state) + '\n';
+    const cur = fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : null;
+    if (write) { if (cur !== next) fs.writeFileSync(full, next); }
+    else if (cur !== next) rep.err(rel, 18, '생성물이 원본과 다르다 — build 를 돌려야 한다 (또는 손으로 고쳤다)');
+  }
+  if (fs.existsSync(P.readme)) {
+    const cur = fs.readFileSync(P.readme, 'utf8');
+    const next = fillMarkers(cur, markerValues(state));
+    if (write) { if (cur !== next) fs.writeFileSync(P.readme, next); }
+    else if (cur !== next) rep.err('README.md', 18, '손글 문서의 자리 표시 숫자가 낡았다');
+  }
+  return rep;
+}
+
+// ── 쓰기 — 유일한 길 (MOD-05) ─────────────────────────────────────
+function cmdApply(file) {
+  const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const ops = spec.ops || [];
+  if (!ops.length) { console.error('ops 가 비었다'); process.exit(2); }
+  const rep0 = new Report();
+  const events = readLog(rep0);
+  if (!rep0.ok) { printRep(rep0); console.error('\n기존 로그가 깨져 있다 — 덧붙이지 않는다.'); process.exit(1); }
+
+  let prev = events.length ? events[events.length - 1].root : genesisPrev();
+  let seq = events.length;
+  const lines = [];
+  for (const op of ops) {
+    if (!EVENT_KINDS.has(op.kind)) { console.error(`알 수 없는 사건 종류: ${op.kind}`); process.exit(2); }
+    seq += 1;
+    const e = { seq, at: op.at || spec.at, kind: op.kind, payload: op.payload, prev };
+    if (!e.at) { console.error('at (시각) 이 없다'); process.exit(2); }
+    e.root = rootOf(e);
+    lines.push(canon(e));
+    prev = e.root;
+  }
+  fs.appendFileSync(P.log, lines.join('\n') + '\n');
+  fs.writeFileSync(P.head, JSON.stringify({ ledger: LEDGER_NAME, count: seq, root: prev }, null, 2) + '\n');
+
+  // 카운터 올리기 (줄지 않음)
+  const meta = fs.existsSync(P.meta) ? JSON.parse(fs.readFileSync(P.meta, 'utf8')) : { next: {} };
+  const bump = (k, id, re) => { const m = String(id).match(re); if (m) meta.next[k] = Math.max(meta.next[k] || 1, Number(m[1]) + 1); };
+  for (const op of ops) {
+    const id = op.payload?.id;
+    bump('CLM', id, /^CLM-(\d+)$/); bump('TERMD', id, /^D(\d{2})$/);
+    bump('TERMT', id, /^T(\d{2})$/); bump('REF', id, /^R(\d+)$/);
+  }
+  fs.writeFileSync(P.meta, JSON.stringify(meta, null, 2) + '\n');
+  console.log(`사건 ${ops.length}개 덧붙임 — seq ${seq}, root ${prev.slice(0, 12)}…`);
+  return cmdCheck({ fix: true });
+}
+
+// ── 조회 (SCH-0047 깊이) ──────────────────────────────────────────
+function cmdRead(id, depth) {
+  const rep = new Report();
+  const state = replay(readLog(rep), rep);
+  const { claims, terms, refs } = state;
+  const c = claims.get(id);
+  if (!c) {
+    const t = terms.get(id), r = refs.get(id);
+    if (t) { console.log(`${id} · ${t.term} [${t.kind}]\n  ${t.definition}\n  아님: ${t.not}`); return 0; }
+    if (r) { console.log(`${id} · ${r.level} · ${r.title}\n  확인내용: ${r.claim_checked ?? '(모름)'}\n  방법: ${r.method ?? '(모름)'}`); return 0; }
+    console.error(`없는 번호: ${id}`); return 2;
+  }
+  const e = claimEvidence(c, refs);
+  console.log(`${id} [${(c.tag || []).join(' ')}] ${e.verdict}${c.retired ? ' (철회)' : ''}`);
+  console.log(`  ${c.text}`);
+  if (depth === 0) return 0;
+  if ((c.terms || []).length) {
+    console.log('\n  용어 (단어 단위 근거)');
+    for (const tid of c.terms) { const t = terms.get(tid); console.log(`    ${tid} ${t?.term} — ${t?.definition}`); if (depth >= 2) console.log(`         아님: ${t?.not}`); }
+  }
+  if ((c.premises || []).length) {
+    console.log('\n  전제 (문장 단위)');
+    for (const p of c.premises) console.log(`    ${p} — ${claims.get(p)?.text}`);
+  }
+  if ((c.evidence || []).length) {
+    console.log('\n  근거');
+    for (const ev of c.evidence) {
+      const r = refs.get(ev.ref);
+      console.log(`    ${ev.ref} [${r?.level}] ${r?.title ?? ''}`);
+      console.log(`      보여줌:        ${ev.shows}`);
+      console.log(`      보여주지 않음: ${ev.does_not_show}`);
+    }
+  } else console.log('\n  근거: 없음');
+  console.log(`\n  반증 조건: ${c.falsifier || '— (없음)'}`);
+  if (depth >= 2) {
+    const sc = c.scope || {};
+    console.log(`\n  범위: 종 ${sc.organism || '—'} · 시간척도 ${sc.timescale || '—'} · 측정 ${sc.measurement || '—'}`);
+    for (const a of c.alternatives || []) console.log(`  대안 설명: ${a}`);
+    if (c.notes) console.log(`  메모: ${c.notes}`);
+    const back = [...claims.entries()].filter(([, x]) => (x.premises || []).includes(id)).map(([i]) => i);
+    if (back.length) console.log(`  이 명제를 전제로 쓰는 곳: ${back.join(', ')}`);
+  }
+  return 0;
+}
+
+// ── 검사 명령 ─────────────────────────────────────────────────────
+function printRep(rep) {
+  if (rep.errors.length) {
+    console.log(`\x1b[31mERROR ${rep.errors.length}\x1b[0m`);
+    for (const e of rep.errors) console.log(`  [규칙${String(e.rule).padStart(2)}] ${e.where}: ${e.msg}`);
+  }
+  if (rep.warns.length) {
+    console.log(`\x1b[33mWARN ${rep.warns.length}\x1b[0m`);
+    for (const w of rep.warns) console.log(`  [규칙${String(w.rule).padStart(2)}] ${w.where}: ${w.msg}`);
+  }
+}
+
+function cmdCheck({ fix = false } = {}) {
+  const rep = new Report();
+  const events = readLog(rep);
+  const state = replay(events, rep);
+  validate(state, rep);
+  const brep = build(state, { write: fix });
+  rep.errors.push(...brep.errors);
+  printRep(rep);
+  const live = [...state.claims.values()].filter((c) => !c.retired).length;
+  const curated = [...state.refs.values()].filter((r) => r.level === 'curated').length;
+  console.log(`\n사건 ${events.length} · 명제 ${live} · 용어 ${state.terms.size} · 문헌 ${state.refs.size}`);
+  console.log(`원문 확인(curated) 문헌: ${curated}/${state.refs.size}`);
+  console.log(`error ${rep.errors.length} · warn ${rep.warns.length}`);
+  return rep.errors.length ? 1 : 0;
+}
+
+// ── CLI (직접 실행할 때만 — 거부 말뭉치가 import 할 수 있게) ──────
+const invokedDirectly = process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (invokedDirectly) {
+  const [, , cmd, ...rest] = process.argv;
+  const argv = (flag, dflt) => { const i = rest.indexOf(flag); return i >= 0 ? rest[i + 1] : dflt; };
+  switch (cmd) {
+    case 'check': process.exit(cmdCheck()); break;
+    case 'build': process.exit(rest.includes('--check') ? cmdCheck() : cmdCheck({ fix: true })); break;
+    case 'apply': process.exit(cmdApply(rest[0])); break;
+    case 'read': process.exit(cmdRead(rest[0], Number(argv('--depth', '1')))); break;
+    case 'stat': process.exit(cmdCheck()); break;
+    default:
+      console.log('사용법: node tools/ledger.mjs <check|build|read|apply|stat>');
+      process.exit(cmd ? 2 : 0);
+  }
+}

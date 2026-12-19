@@ -1,0 +1,26 @@
+{
+  "name": "검증 상태를 저장한다 — 스스로 올릴 수 있게 된다 (SCH-0034)",
+  "expect_rule": 7,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "DEF"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [],
+          "scope": {},
+          "alternatives": [],
+          "status": "conditionally-supported"
+        }
+      }
+    ]
+  }
+}

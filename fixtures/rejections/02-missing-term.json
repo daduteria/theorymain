@@ -1,0 +1,27 @@
+{
+  "name": "없는 용어를 가리킨다",
+  "expect_rule": 2,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "DEF"
+          ],
+          "anchor": "x",
+          "terms": [
+            "D99"
+          ],
+          "premises": [],
+          "evidence": [],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

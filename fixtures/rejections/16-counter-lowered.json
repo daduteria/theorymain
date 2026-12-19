@@ -1,0 +1,9 @@
+{
+  "name": "번호 카운터를 되돌려 결번을 재사용할 길을 연다",
+  "expect_rule": 15,
+  "mutate": {
+    "kind": "lower_counter",
+    "key": "CLM",
+    "to": 2
+  }
+}

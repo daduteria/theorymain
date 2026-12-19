@@ -6,10 +6,12 @@
 이 저장소는 **산문 이론**과 **기계가 검사하는 주장 원장**을 함께 둔다.
 
 ```
-theory/     v0.7.0 산문 문서 18개. 사람이 읽는 서술
-ledger/     주장 원장. 문장 단위 명제 + 용어 + 문헌. 정본(canonical)
-tools/      원장 검사기와 커버리지 리포트
-review/     외부 비판적 검토 기록
+theory/              v0.7.0 산문 문서 18개. 사람이 읽는 서술
+ledger/log.jsonl     주장 원장 — 유일한 원본. 추가 전용, 해시 사슬
+docs/                생성 문서. 손으로 고치지 않는다
+tools/               ledger.mjs (검사·생성·조회·쓰기) · test.mjs (거부 말뭉치)
+fixtures/rejections/ 반드시 거부돼야 할 변조 21가지
+review/              외부 비판적 검토 기록
 ```
 
 ## 왜 원장을 따로 두는가
@@ -17,58 +19,68 @@ review/     외부 비판적 검토 기록
 산문은 읽기 좋지만 **어느 문장이 어느 근거에 매달려 있는지 기계가 알 수 없다.**
 문단 안에서 `[OBS]`와 `[HYP]`가 섞이고, 한 문장이 두 주장을 담고, 전제가 세 문서 밖에 있다.
 
-`ledger/claims.yaml` 은 산문을 원자 명제로 쪼개고 각 명제에 다음을 **강제로** 붙인다.
-
-| 붙는 것 | 없으면 끊기는 것 |
-|---|---|
-| `terms` | 단어 단위 근거 — 이 명제가 쓰는 모든 비자명 용어의 정의 |
-| `premises` | 문장 단위 전제 — 먼저 참이어야 하는 명제 |
-| `evidence` | 근거 — 문헌 ID + 그 문헌이 **보여주는 것** / **보여주지 않는 것** |
-| `falsifier` | 반증 가능성 — 어떤 관찰이 나오면 철회하는가 |
-| `scope` | 적용 범위 — 종·조건·시간척도·측정 |
-
-끊긴 곳은 빌드 실패다.
+원장은 산문을 원자 명제로 쪼개고 각 명제에 **단어 단위 근거**(`terms`), **문장 단위 전제**(`premises`),
+**근거**(`evidence` — 그 문헌이 *보여주는 것*과 *보여주지 않는 것*을 따로),
+**반증 조건**(`falsifier`), **적용 범위**(`scope`)를 강제로 붙인다. 끊긴 곳은 빌드 실패다.
 
 ```bash
-python3 tools/validate.py     # 12개 규칙 검사. error가 있으면 종료코드 1
-python3 tools/report.py       # 커버리지: 무엇이 비었는가
+node tools/ledger.mjs check            # 21개 규칙 + 사슬 검사. error 면 종료코드 1
+node tools/ledger.mjs read CLM-0012    # 명제 하나의 용어·전제·근거·반증조건
+node tools/ledger.mjs build            # 생성 문서 다시 만들기
+node tools/ledger.mjs apply ops.json   # 사건 덧붙이기 — 유일한 쓰기 길
+node tools/test.mjs                    # 거부 말뭉치 — 검사기가 실제로 무는지
 ```
 
-규칙과 필드 정의는 [`ledger/SCHEMA.md`](ledger/SCHEMA.md).
+규칙과 필드 정의는 [`ledger/SCHEMA.md`](ledger/SCHEMA.md). 생성 문서는
+[`docs/CLAIMS.md`](docs/CLAIMS.md) · [`docs/TERMS.md`](docs/TERMS.md) ·
+[`docs/REFS.md`](docs/REFS.md) · [`docs/STATUS.md`](docs/STATUS.md).
 
-## 현재 상태
+## 설계의 출처
 
-```
-명제 33 · 용어 25 · 문헌 108
-원문 확인된 문헌: 0/108
-error 0 · warn 0
-```
+구조를 새로 설계하지 않았다. `Duckiteat/SCHEMA_DATA` 의 설계 카드를 조립했고
+구현(`tools/ledger.mjs`)만 이 저장소의 것이다. 핵심 카드는
+`SCH-0017`(해시 사슬 장부) · `SCH-0034`(계산할 수 있는 상태는 저장하지 않는다) ·
+`SCH-0046`(원본은 기계용, 사람 문서는 생성물) · `SCH-0101`(근거 수준마다 필수 칸) ·
+`SCH-0102`(모름을 칸으로 명시한다) · `SCH-0029`(거부 말뭉치). 모듈로는
+`MOD-01` + `MOD-02` + `MOD-04` + `MOD-06` 이다.
 
-산문의 약 290개 영구 ID 중 22개가 원장에 올라와 있다. **문헌 원문 확인은 0건이다** —
-`refs.yaml` 의 `verified` 가 전부 `false` 이고, 이것이 현재의 정직한 상태다.
-검사기 규칙 7이 미검증 문헌을 근거로 `status` 를 올리는 것을 막는다.
+## 지금 상태
+
+> 아래 숫자는 `build` 가 채운다. 손으로 고치지 않는다. 전체는 [`docs/STATUS.md`](docs/STATUS.md).
+
+명제 <!--n:claims-->33<!--/n-->개 · 용어 <!--n:terms-->25<!--/n-->개 ·
+문헌 <!--n:refs-->108<!--/n-->개 중 원문 확인(`curated`) <!--n:curated-->0<!--/n-->개.
+
+**원문 확인이 0건인 것이 현재의 정직한 상태다.** 모든 문헌은 `asserted`(출처 없는 일반 지식
+수준)로 등록되어 있다. 검사기는 원문 식별자 없이 `curated` 로 올리는 것을 거부한다.
+
+산문의 약 290개 영구 ID 중 22개가 원장에 올라와 있다.
 
 ## 작업 규칙
 
 - 산문과 원장이 어긋나면 **원장을 고치고 산문을 맞춘다.**
-- 기존 영구 ID(P/D/IH/H/MEM/CPL/OP/LC/BR/B/M/DCS/E/S/Q/R/VP/VC)는 삭제·재번호화하지
-  않는다. 원장의 `CLM-####` 는 그 위에 얹는 더 잘게 쪼갠 층이며 `source` 로 가리킨다.
-- 원문을 열어 확인하기 전에 `verified: true` 로 올리지 않는다. 목록에 있다는 사실은
-  근거가 아니다.
+- `ledger/log.jsonl` 을 직접 편집하지 않는다. 쓰기 길은 `apply` 하나다.
+- 기존 영구 ID를 삭제·재번호화하지 않는다. 원장의 `CLM-####` 는 그 위에 얹는 더 잘게 쪼갠
+  층이며 `source` 로 가리킨다.
+- 원문을 열어 확인하기 전에 `curated` 로 올리지 않는다. 목록에 있다는 사실은 근거가 아니다.
 - 반증 조건을 쓸 수 없는 명제는 `HYP` 로 등록하지 않는다. `OPEN` 으로 둔다.
-- 명제를 철회할 때 지우지 않는다. `status: retired` 와 사유·날짜를 남긴다.
+- 명제를 지우지 않는다. `claim.retire` 로 사유와 함께 사슬에 남긴다.
+- 검사 규칙을 더하면 `fixtures/rejections/` 에 거부 사례도 함께 더한다.
 - 자세한 연구 관리 지침은 [`theory/AGENTS.md`](theory/AGENTS.md).
 
-## 다음 우선 과제
+## 다음 (M1 · M2)
 
-[`review/v0.7_review.md`](review/v0.7_review.md) 의 권고 순서를 따른다.
+M0 커널은 틀이다. 틀만으로는 아무것도 검증되지 않는다.
 
-1. `[OBS]` 근거 문헌 20–30편 원문 확인 → `refs.yaml` 채우기. **그 전에는 ID를 늘리지 않는다.**
-2. IH04(`CLM-0012`)를 수치 예측으로. 대상 지정 후 전송 비트와 ATP 비용 양쪽 계산.
-3. IH05(`CLM-0021`)에 창발이 일어나지 **않는** 조건 명시.
-4. MEM02 분할 확정, MEM03에 turnover 열 추가.
-5. 신경–면역 축(`CLM-0034`)을 독립 모듈로 승격.
-6. 선행 이론(자유에너지 원리·예측처리·IIT·attractor) 대비표.
+1. **문헌 원문 확인** — `[OBS]` 근거 20–30편을 열어 `ref.promote` 로 `curated` 승급.
+   이것이 끝나기 전에 ID를 늘리지 않는다.
+2. **M1 분자 결합** — 명제의 용어·근거를 `Duckiteat/make-bio-database` 의 정의항
+   `D\d{6}` · 관찰 `O\d{6}` 에 건다. LPS→TLR4→NF-κB 경로의 정의항 43개가 이미 있어
+   `CLM-0030`~`CLM-0034` 가 바로 붙는다. 번호 사전에 자리는 등록해 두었다.
+3. **M2 예측 판정** — `falsifier` 를 사전등록으로 승격하고 관찰과 대조 (`MOD-09`).
+   첫 대상은 `CLM-0012`(IH04 전달량 감소)의 수치 예측.
+
+검토와 권고는 [`review/v0.7_review.md`](review/v0.7_review.md).
 
 ## 범위 밖
 

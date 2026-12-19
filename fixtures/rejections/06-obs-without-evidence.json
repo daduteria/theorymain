@@ -1,0 +1,27 @@
+{
+  "name": "근거 없이 관찰로 등록한다",
+  "expect_rule": 5,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "OBS"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [],
+          "scope": {
+            "organism": "마우스"
+          },
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

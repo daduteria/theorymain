@@ -1,0 +1,45 @@
+{
+  "name": "전제가 서로를 가리켜 순환한다",
+  "expect_rule": 3,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "DEF"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [
+            "CLM-9002"
+          ],
+          "evidence": [],
+          "scope": {},
+          "alternatives": []
+        }
+      },
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9002",
+          "text": "시험용 명제.",
+          "tag": [
+            "DEF"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [
+            "CLM-9001"
+          ],
+          "evidence": [],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

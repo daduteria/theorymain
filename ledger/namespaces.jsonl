@@ -1,0 +1,12 @@
+{"ns":"CLM","status":"own","pattern":"CLM-\\d{4}","examples":["CLM-0012"],"defined_by":"ledger/log.jsonl (claim.add)","href":"docs/CLAIMS.md","note":"원자 명제. 산문 ID 위에 얹는 더 잘게 쪼갠 층"}
+{"ns":"TERM-D","status":"own","pattern":"D\\d{2}","examples":["D04"],"defined_by":"ledger/log.jsonl (term.add)","href":"docs/TERMS.md","note":"산문 01_FOUNDATIONS.md 의 용어 D01–D15. 생물DB 의 D\\d{6} 과 자릿수로 구분된다"}
+{"ns":"TERM-T","status":"own","pattern":"T\\d{2}","examples":["T05"],"defined_by":"ledger/log.jsonl (term.add)","href":"docs/TERMS.md","note":"산문이 정의 없이 쓰던 용어. 기존 D 번호를 늘리지 않으려고 분리"}
+{"ns":"REF","status":"own","pattern":"R\\d{2,3}","examples":["R102"],"defined_by":"ledger/log.jsonl (ref.add)","href":"docs/REFS.md","note":"문헌. 산문 16_LITERATURE.md 의 R01–R108 과 같은 번호"}
+{"ns":"PROSE","status":"word","pattern":"(P|IH|H|MEM|CPL|OP|LC|BR|B|M|DCS|E|S|Q|VP|VC)\\d{2}","examples":["IH04","MEM12"],"defined_by":"theory/*.md","href":null,"note":"산문의 영구 ID. 원장은 claim.source 로 가리키기만 한다"}
+{"ns":"BIO-SENSE","status":"external","pattern":"D\\d{6}","examples":["D000069"],"defined_by":"Duckiteat/make-bio-database data/db.json senses","href":null,"note":"M1 예약 — 정의항. M0 에서는 자리만 등록한다"}
+{"ns":"BIO-TERM","status":"external","pattern":"T\\d{6}","examples":["T000042"],"defined_by":"Duckiteat/make-bio-database data/db.json terms","href":null,"note":"M1 예약 — 개념"}
+{"ns":"BIO-STEP","status":"external","pattern":"S\\d{6}","examples":["S000009"],"defined_by":"Duckiteat/make-bio-database data/db.json steps","href":null,"note":"M1 예약 — 기전 단계"}
+{"ns":"BIO-OBS","status":"external","pattern":"O\\d{6}","examples":["O000001"],"defined_by":"Duckiteat/make-bio-database data/db.json observations","href":null,"note":"M1 예약 — 관찰(조건·방법·불확도 포함)"}
+{"ns":"BIO-VALUE","status":"external","pattern":"V\\d{6}","examples":["V000001"],"defined_by":"Duckiteat/make-bio-database data/db.json values","href":null,"note":"M1 예약 — 값"}
+{"ns":"BIO-LIMIT","status":"external","pattern":"L\\d{6}","examples":["L000001"],"defined_by":"Duckiteat/make-bio-database data/db.json limitations","href":null,"note":"M1 예약 — 한계 등록부"}
+{"ns":"CARD","status":"external","pattern":"(SCH-\\d{4}|CMP-\\d{4}|MOD-\\d{2})","examples":["SCH-0101","MOD-06"],"defined_by":"Duckiteat/SCHEMA_DATA","href":null,"note":"설계 카드. 이 원장의 설계 근거"}

@@ -1,0 +1,19 @@
+{
+  "name": "이유 없이 명제를 고친다",
+  "expect_rule": 20,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.revise",
+        "payload": {
+          "id": "CLM-0001",
+          "revises": 1,
+          "set": {
+            "text": "조용히 바꿈"
+          }
+        }
+      }
+    ]
+  }
+}

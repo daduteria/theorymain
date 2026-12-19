@@ -1,0 +1,31 @@
+{
+  "name": "대상 종 없이 관찰로 등록한다",
+  "expect_rule": 8,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "OBS"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [
+            {
+              "ref": "R01",
+              "shows": "a",
+              "does_not_show": "b"
+            }
+          ],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

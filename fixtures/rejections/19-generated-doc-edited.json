@@ -1,0 +1,8 @@
+{
+  "name": "생성 문서를 손으로 고친다",
+  "expect_rule": 18,
+  "mutate": {
+    "kind": "edit_generated",
+    "file": "docs/STATUS.md"
+  }
+}

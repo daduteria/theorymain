@@ -1,0 +1,13 @@
+name: check
+on: [push, pull_request]
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: 원장 검사 (사슬 · 규칙 · 생성물 최신)
+        run: node tools/ledger.mjs check
+      - name: 거부 말뭉치 (검사기가 실제로 무는지)
+        run: node tools/test.mjs

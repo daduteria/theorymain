@@ -1,0 +1,19 @@
+{
+  "name": "모름 칸을 아예 빼 버린다 — 빈칸과 모름을 구별할 수 없게",
+  "expect_rule": 19,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "ref.add",
+        "payload": {
+          "id": "R200",
+          "title": "시험",
+          "level": "asserted",
+          "claim_checked": null,
+          "limits": null
+        }
+      }
+    ]
+  }
+}

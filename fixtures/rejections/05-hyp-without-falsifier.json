@@ -1,0 +1,25 @@
+{
+  "name": "반증 조건 없이 가설로 등록한다",
+  "expect_rule": 4,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "HYP"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "마지막 줄만 바꾸고 사슬을 복구한다 — 끝 해시로만 잡힌다",
+  "expect_rule": 14,
+  "mutate": {
+    "kind": "tamper_last_line"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "근거에 '보여주지 않음' 이 없다 — 과잉주장 차단 장치를 뺀다",
+  "expect_rule": 2,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "claim.add",
+        "payload": {
+          "id": "CLM-9001",
+          "text": "시험용 명제.",
+          "tag": [
+            "THEORY"
+          ],
+          "anchor": "x",
+          "terms": [],
+          "premises": [],
+          "evidence": [
+            {
+              "ref": "R01",
+              "shows": "무언가를 보여준다"
+            }
+          ],
+          "scope": {},
+          "alternatives": []
+        }
+      }
+    ]
+  }
+}
