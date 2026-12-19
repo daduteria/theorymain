@@ -22,7 +22,7 @@
 | `obs.add` | `id`, `kind`(measured / simulated / hypothetical), `raw` 또는 `derived_from`, `origin`{group, dataset, instrument, lot, sample, method_class}, `unit`, `uncertainty` |
 | `obs.revise` | `id`, `revises`, `why` |
 | `obs.retract` | `id`, `why` |
-| `claim.add` | `id`, `text`, `type`(empirical / hypothesis / approximation / decision / formal), `context`{대상, 종, 매트릭스, 기기, 방법, 시간, 조건, 관심량, 용도} |
+| `claim.add` | `id`, `text`, `type`(empirical / hypothesis / approximation / decision / formal), `layer`(판독값 / 관찰 / 효과 / 기전, 원문 6-3), `context`{대상, 종, 매트릭스, 기기, 방법, 시간, 조건, 관심량, 용도}. 선택: `ladder`, `rank` |
 | `claim.revise`, `claim.retire` | M0와 같다 |
 | `evid.add` | `obs`, `claim`, `stance`(supports / contradicts), `why` |
 
@@ -43,6 +43,7 @@
 | `kind`가 어휘 밖이다 | `kind: "estimated"` |
 | 철회에 이유가 없다 | `obs.retract` without `why` |
 | 경험적 주장에 `context`가 없다 | `claim.add type=empirical` without context |
+| `layer`가 어휘 밖이다 | `layer: "해석"` |
 
 ## 산출물
 - `engine/ledger.mjs`: 위 사건 종류와 규칙
