@@ -299,3 +299,29 @@
 `R117`(Mestas & Hughes 2004)은 기전 수준의 구체적 불일치 목록을 따로 든다.
 
 이 정도로 갈리는 문제를 전제로 삼을 수는 없다. 그래서 칸으로 만들었다.
+
+
+## 외부 DB 동결 — `EXT-##`
+
+다른 리포의 자료를 쓰려면 **발췌해서 동결한다.** 링크로 가리키지 않는다.
+
+```
+{ kind: "ext.add",
+  payload: { id: "EXT-01",
+             repo: "Duckiteat/make-bio-database",
+             commit: "fb53c5f4…",                      // 40자리
+             path: "ledger/external/make-bio-database.json",
+             sha256: "faa99dfe…",                      // 파일 바이트의 해시
+             source_file: "data/db.json", extracted: {...} } }
+```
+
+- 파일 바이트가 한 글자라도 바뀌면 **거부** (규칙 31). 원본이 바뀌어도 우리가 쓴 것은
+  바뀌지 않고, 바꾸려면 다시 동결해야 하며 그것은 커밋으로 남는다.
+- 속성은 `subject.term` 과 `bio: [...]` 로 외부 번호를 가리킨다. 동결한 스냅샷에 없는
+  번호로 결합하면 **거부** (규칙 32).
+- 외부 자료에 종이 붙어 있는데 (`context.species` / `condition.species`, 정의항이면 거기
+  달린 값·관찰을 따라간다) 속성의 `species_gap` 이 `unknown` 이면 **거부** (규칙 33).
+  사람 파라미터에 마우스 근거를 걸어놓고 간극을 모른다고 둘 수 없다.
+
+**비슷한 번호에 갖다 붙이지 않는다.** FGF2 는 FGF8 이 아니고, 칼모듈린은 CaMKII 가
+아니며, CD8 기억세포는 CD4 가 아니다. 결합할 분자가 없으면 결합하지 않는다.

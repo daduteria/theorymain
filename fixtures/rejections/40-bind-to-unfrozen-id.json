@@ -1,0 +1,22 @@
+{
+  "name": "동결하지 않은 외부 번호로 결합한다",
+  "expect_rule": 32,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-9012",
+          "subject": { "kind": "molecule", "name": "고정물용", "term": "D000999" },
+          "property": "스냅샷에 없는 번호에 건다",
+          "notes": "고정물",
+          "species_gap": { "to_human": "not_applicable", "why": null, "refs": [] },
+          "sources": [
+            { "ref": "R55", "stance": "supports", "group": "a", "method_class": "review", "organism": null, "value": null, "shows": "ㄱ", "does_not_show": "ㄴ" }
+          ]
+        }
+      }
+    ]
+  }
+}

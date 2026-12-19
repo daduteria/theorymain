@@ -1,0 +1,39 @@
+{
+  "name": "사람 파라미터에 결합해놓고 사람과의 간극은 모른다고 적는다",
+  "expect_rule": 33,
+  "mutate": {
+    "kind": "append",
+    "events": [
+      {
+        "kind": "prop.add",
+        "payload": {
+          "id": "PROP-0009",
+          "subject": {
+            "kind": "molecule",
+            "name": "고정물용",
+            "term": "D000067"
+          },
+          "property": "사람 값에 걸고 간극은 모른다고 둔다",
+          "notes": "고정물",
+          "species_gap": {
+            "to_human": "unknown",
+            "why": null,
+            "refs": []
+          },
+          "sources": [
+            {
+              "ref": "R55",
+              "stance": "supports",
+              "group": "a",
+              "method_class": "review",
+              "organism": "마우스",
+              "value": null,
+              "shows": "ㄱ",
+              "does_not_show": "ㄴ"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "동결한 외부 DB 스냅샷을 몰래 고친다",
+  "expect_rule": 31,
+  "mutate": {
+    "kind": "edit_external",
+    "path": "ledger/external/make-bio-database.json",
+    "find": "Toll-like receptor 4",
+    "replace": "Toll-like receptor 9"
+  }
+}

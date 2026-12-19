@@ -1,0 +1,8 @@
+{
+  "name": "동결한 외부 DB 스냅샷 파일을 지운다",
+  "expect_rule": 31,
+  "mutate": {
+    "kind": "remove_external",
+    "path": "ledger/external/make-bio-database.json"
+  }
+}

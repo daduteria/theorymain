@@ -64,11 +64,14 @@ const REF_KNOWN_SLOTS = ['claim_checked', 'method', 'limits'];
 // 확인의 깊이. 유료 장벽 때문에 abstract 에서 멈추는 일이 흔하다 —
 // 그것을 fulltext 인 척 적지 않게 하는 것이 이 칸의 목적이다.
 const READ_SCOPES = new Set(['bibliography', 'abstract', 'fulltext']);
+// 외부 DB 스냅샷. 원본이 바뀌어도 우리가 쓴 것은 바뀌지 않는다 — 대신 해시가 어긋나면 거부한다.
+const EXT_DIR = 'ledger/external';
 const EVENT_KINDS = new Set([
   'claim.add', 'claim.revise', 'claim.retire',
   'term.add', 'term.revise',
   'ref.add', 'ref.promote',
   'prop.add', 'prop.revise', 'prop.retire',
+  'ext.add',
 ]);
 // 한 주체(분자·세포·계)의 한 속성에 대한 출처들의 태도.
 // out_of_scope 는 "이 문헌을 봤지만 이 속성을 다루지 않는다" — 걸어놓고 안 받치는 것을 드러낸다.
@@ -126,7 +129,7 @@ export function readLog(rep) {
 
 // ── 사건 재생 → 상태 (저장하지 않고 매번 계산: SCH-0034) ──────────
 export function replay(events, rep) {
-  const claims = new Map(), terms = new Map(), refs = new Map(), props = new Map();
+  const claims = new Map(), terms = new Map(), refs = new Map(), props = new Map(), exts = new Map();
   for (const e of events) {
     const at = `seq ${e.seq}`;
     const p = e.payload || {};
@@ -166,6 +169,10 @@ export function replay(events, rep) {
         if (refs.has(p.id)) { rep?.err(at, 1, `문헌 번호 재사용: ${p.id}`); break; }
         refs.set(p.id, { ...p, level: p.level || 'asserted' });
         break;
+      case 'ext.add':
+        if (exts.has(p.id)) { rep?.err(at, 1, `외부 스냅샷 번호 재사용: ${p.id}`); break; }
+        exts.set(p.id, { ...p });
+        break;
       case 'prop.add':
         if (props.has(p.id)) { rep?.err(at, 1, `속성 번호 재사용: ${p.id}`); break; }
         props.set(p.id, { ...p, retired: false, revisions: [] });
@@ -194,7 +201,7 @@ export function replay(events, rep) {
       }
     }
   }
-  return { claims, terms, refs, props };
+  return { claims, terms, refs, props, exts };
 }
 
 // ── 번호 사전 (SCH-0096) ──────────────────────────────────────────
@@ -240,7 +247,7 @@ function cycleIn(graph) {
 }
 
 export function validate(state, rep) {
-  const { claims, terms, refs, props } = state;
+  const { claims, terms, refs, props, exts } = state;
   const nss = loadNamespaces(rep);
   const prose = theorySourceIds();
   const SOURCE_RE = /^(P\d{2}|D\d{2}|IH\d{2}|H\d{2}|MEM\d{2}|CPL\d{2}|OP\d{2}|LC\d{2}|BR\d{2}|B\d{2}|M\d{2}|DCS\d{2}|E\d{2}|S\d{2}|Q\d{2}|VP\d{2}|VC\d{2})$/;
@@ -272,6 +279,42 @@ export function validate(state, rep) {
     }
   }
 
+  // ── 외부 스냅샷 (규칙 31) — 동결한 바이트가 그대로인가
+  const extIds = new Map();   // 외부 번호 → 스냅샷 번호
+  for (const [id, x] of exts) {
+    const at = `ext/${id}`;
+    if (!idKind(id, nss)) rep.err(at, 16, '번호 사전에 없는 번호 모양');
+    for (const k of ['repo', 'commit', 'path', 'sha256'])
+      if (!String(x[k] ?? '').trim()) rep.err(at, 31, `${k} 가 비었다`);
+    if (!/^[0-9a-f]{40}$/.test(String(x.commit ?? ''))) rep.err(at, 31, `commit 이 40자리 해시가 아니다: ${x.commit}`);
+    const full = path.join(ROOT, x.path || '');
+    if (!x.path || !fs.existsSync(full)) { rep.err(at, 31, `스냅샷 파일이 없다: ${x.path}`); continue; }
+    const got = sha256(fs.readFileSync(full, 'utf8').replace(/\n$/, ''));
+    if (got !== x.sha256) { rep.err(at, 31, `스냅샷이 바뀌었다 — 기록 ${String(x.sha256).slice(0, 12)}… 실제 ${got.slice(0, 12)}…`); continue; }
+    let snap;
+    try { snap = JSON.parse(fs.readFileSync(full, 'utf8')); }
+    catch { rep.err(at, 31, '스냅샷이 JSON 이 아니다'); continue; }
+    if (snap.source?.commit !== x.commit) rep.err(at, 31, `스냅샷 안의 commit 이 사건과 다르다: ${snap.source?.commit}`);
+    for (const bucket of ['senses', 'terms', 'steps', 'observations', 'values', 'limitations'])
+      for (const k of Object.keys(snap[bucket] || {})) extIds.set(k, { ext: id, bucket, rec: snap[bucket][k] });
+    if (!extIds.size) rep.err(at, 31, '스냅샷이 비었다');
+  }
+  // 동결한 번호의 종. 정의항 자체에는 종이 없으므로 그 정의항에 달린 값·관찰까지 따라간다.
+  const speciesOnSense = new Map();
+  for (const [, e] of extIds) {
+    const sp = e.rec?.context?.species ?? e.rec?.condition?.species;
+    if (!sp) continue;
+    const on = e.rec?.subject ?? String(e.rec?.observable?.target ?? '').split('/')[0];
+    if (on) { const set = speciesOnSense.get(on) || new Set(); set.add(sp); speciesOnSense.set(on, set); }
+  }
+  const extSpecies = (k) => {
+    const e = extIds.get(k); if (!e) return null;
+    const own = e.rec?.condition?.species ?? e.rec?.context?.species;
+    if (own) return own;
+    const s2 = speciesOnSense.get(k);
+    return s2 ? [...s2].join('/') : null;
+  };
+
   // ── 속성: 한 주체의 한 특성에 걸린 출처 묶음 (규칙 22–26)
   for (const [id, pr] of props) {
     const at = `props/${id}`;
@@ -283,6 +326,10 @@ export function validate(state, rep) {
     if (!('term' in subj)) rep.err(at, 22, 'subject.term 키가 없다 — 용어 번호가 없으면 null 로 명시한다');
     if (subj.term != null && !terms.has(subj.term) && !idKind(subj.term, nss))
       rep.err(at, 22, `subject.term 이 번호 사전에도 용어에도 없다: ${subj.term}`);
+    // 외부 DB 번호로 결합했다면 동결한 스냅샷 안에 있어야 한다 (규칙 32)
+    const extBound = [subj.term, ...(pr.bio || [])].filter((k) => k != null && /^[DTSOVL]\d{6}$/.test(String(k)));
+    for (const k of extBound)
+      if (!extIds.has(k)) rep.err(at, 32, `동결한 스냅샷에 없는 외부 번호로 결합한다: ${k} — 발췌에 넣고 다시 동결해야 한다`);
 
     const src = pr.sources;
     if (!Array.isArray(src) || !src.length) { rep.err(at, 22, 'sources 가 비었다'); continue; }
@@ -323,6 +370,13 @@ export function validate(state, rep) {
       if (gap.to_human !== 'unknown' && gap.to_human !== 'not_applicable' && !String(gap.why ?? '').trim())
         rep.err(at, 30, `species_gap.to_human 이 ${gap.to_human} 인데 why 가 비었다 — 근거 없이 단정하지 않는다`);
       if (gap.to_human === 'unknown') rep.warn(at, 30, '사람과의 간극이 아직 모름이다');
+    }
+
+    // 사람 파라미터에 결합해놓고 사람과의 간극은 모른다고 적을 수 없다 (규칙 33)
+    for (const k of extBound) {
+      const sp = extSpecies(k);
+      if (sp && gap && gap.to_human === 'unknown')
+        rep.err(at, 33, `${k} 에 달린 외부 자료는 종 ${sp} 로 기록되어 있는데 species_gap 이 unknown 이다 — 결합했으면 간극을 적는다`);
     }
 
     const e = propEvidence(pr, refs);
@@ -652,6 +706,7 @@ function genProps(state) {
     const pr = props.get(id), e = propEvidence(pr, refs);
     L.push('', `## ${id}`, '', `**${esc(pr.subject?.name)}** (${pr.subject?.kind}) — ${pr.property}`, '');
     if (pr.subject?.term) L.push(`- 용어: \`${pr.subject.term}\``);
+    if ((pr.bio || []).length) L.push(`- 분자 결합 (EXT-01 동결): ${pr.bio.map((b) => `\`${b}\``).join(', ')}`);
     L.push(`- 판정(계산): **${e.verdict}** · 출처 ${e.n_effective} · 독립 집단 ${e.independent_min}–${e.independent_max} · 방법 종류 ${e.methods.length} · ${e.refLevel}`);
     if (e.methods.length) L.push(`- 방법: ${e.methods.join(', ')}`);
     if (e.organisms.length) L.push(`- 종: ${e.organisms.join(', ')}`);
@@ -693,6 +748,7 @@ function markerValues(state) {
     refs: String(state.refs.size),
     curated: String(curated),
     props: String([...state.props.values()].filter((p) => !p.retired).length),
+    bound: String([...state.props.values()].filter((p) => !p.retired && (p.bio || []).length).length),
   };
 }
 function fillMarkers(text, vals) {
@@ -774,6 +830,7 @@ function cmdRead(id, depth) {
       if (pe.conflicts.length) console.log(`  수치 어긋남: ${pe.conflicts.map((x) => x.join(' / ')).join(' | ')}`);
       if (pe.incomparable.length) console.log(`  비교 불가: ${pe.incomparable.map((x) => x.join(' / ')).join(' | ')}`);
       console.log(`  종: ${pe.organisms.join(', ') || '모름'} · 사람과의 간극: ${pr.species_gap?.to_human ?? '—'}${pr.species_gap?.why ? ` (${pr.species_gap.why})` : ''}`);
+      if ((pr.bio || []).length) console.log(`  분자 결합: ${pr.bio.join(', ')}`);
       if (pr.notes) console.log(`  메모: ${pr.notes}`);
       for (const x of pr.sources || []) {
         console.log(`\n    ${x.ref} [${refs.get(x.ref)?.level}] ${x.stance} · 집단 ${x.group ?? '모름'} · 방법 ${x.method_class ?? '모름'} · 종 ${x.organism ?? '모름'}`);
@@ -856,7 +913,7 @@ function cmdCheck({ fix = false } = {}) {
   printRep(rep);
   const live = [...state.claims.values()].filter((c) => !c.retired).length;
   const curated = [...state.refs.values()].filter((r) => r.level === 'curated').length;
-  console.log(`\n사건 ${events.length} · 명제 ${live} · 용어 ${state.terms.size} · 문헌 ${state.refs.size} · 속성 ${state.props.size}`);
+  console.log(`\n사건 ${events.length} · 명제 ${live} · 용어 ${state.terms.size} · 문헌 ${state.refs.size} · 속성 ${state.props.size} (분자 결합 ${[...state.props.values()].filter((x) => (x.bio || []).length).length}) · 외부 스냅샷 ${state.exts.size}`);
   const scopes = {};
   for (const r of state.refs.values()) if (r.level === 'curated') scopes[r.read_scope ?? 'null'] = (scopes[r.read_scope ?? 'null'] || 0) + 1;
   const scopeStr = Object.entries(scopes).map(([k, v]) => `${k} ${v}`).join(' · ') || '없음';

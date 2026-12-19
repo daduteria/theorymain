@@ -53,6 +53,17 @@ function appendValid(w, events) {
 }
 
 const MUTATIONS = {
+  // 동결한 외부 스냅샷을 몰래 고친다 → 해시가 어긋나야 한다
+  edit_external(w, a) {
+    const f = path.join(w, a.path);
+    const t = fs.readFileSync(f, 'utf8');
+    if (!t.includes(a.find)) throw new Error(`스냅샷에서 못 찾음: ${a.find}`);
+    fs.writeFileSync(f, t.replace(a.find, a.replace));
+  },
+  // 동결한 스냅샷 파일을 지운다
+  remove_external(w, a) {
+    fs.rmSync(path.join(w, a.path));
+  },
   // 사슬 — 중간 줄의 내용만 바꾼다 (root 는 그대로) → root 재계산 불일치
   tamper_line_keep_root(w, a) {
     const ls = readLines(w);
