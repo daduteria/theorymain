@@ -1,0 +1,1061 @@
+# 문헌 원장 (refs.yaml)
+#
+# 각 문헌은 claims.yaml의 evidence가 참조하는 유일한 출처다.
+# verified: 원문을 직접 열어 주장·방법·조건·효과크기·한계를 확인했는가?
+#   false = 아직 2차 기억/목록 수준. [OBS] 태그 주장의 근거로 쓰면 validator가 경고한다.
+# 원문 확인을 마치면 verified를 true로 바꾸고 checked_on, claim_checked, method,
+# organism, limits를 채운다. 확인 없이 true로 바꾸지 않는다.
+
+refs:
+  R01:
+    title: "Hippocampal Replay Is Not a Simple Function of Experience"
+    authors: "Gupta et al. (2010)"
+    url: "https://doi.org/10.1016/j.neuron.2010.01.034"
+    used_for: "미경험 경로 시퀀스 관찰"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R02:
+    title: "On the constructive episodic simulation of past and future events"
+    authors: "Schacter & Addis (2007)"
+    url: "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/on-the-constructive-episodic-simulation-of-past-and-future-events/4857CCE46631D0DBC017B7F45AB4028A"
+    used_for: "기억 요소의 재조합 가설"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R03:
+    title: "Internally generated sequences in learning and executing goal-directed behavior"
+    authors: "(2014)"
+    url: "https://doi.org/10.1016/j.tics.2014.06.011"
+    used_for: "내부 생성 신경 시퀀스 종설"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R04:
+    title: "Decoding cognition from spontaneous neural activity"
+    authors: "Liu et al. (2022)"
+    url: "https://doi.org/10.1038/s41583-022-00570-z"
+    used_for: "자발적 활동의 표현 내용과 연구 방법"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R05:
+    title: "Restructuring processes and Aha! experiences in insight problem solving"
+    authors: "(2023)"
+    url: "https://doi.org/10.1038/s44159-023-00257-x"
+    used_for: "인지적 재구성 및 Aha 경험 구분"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R06:
+    title: "An insight-related neural reward signal"
+    authors: "Oh et al. (2020)"
+    url: "https://doi.org/10.1016/j.neuroimage.2020.116757"
+    used_for: "통찰·보상 관련 EEG 활동"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R07:
+    title: "Attractor and integrator networks in the brain"
+    authors: "Khona & Fiete (2022)"
+    url: "https://doi.org/10.1038/s41583-022-00642-0"
+    used_for: "패턴 상태의 유지·통합·동역학 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R08:
+    title: "In search of the neural circuits of intrinsic motivation"
+    authors: "Kaplan & Oudeyer (2007)"
+    url: "https://doi.org/10.3389/neuro.01.1.1.017.2007"
+    used_for: "학습 진전에 대한 내재적 동기 가설"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R09:
+    title: "Formal Theory of Fun and Creativity"
+    authors: "Schmidhuber (2010)"
+    url: "https://doi.org/10.1007/978-3-642-15880-3_6"
+    used_for: "계산적 학습 진전 보상 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R10:
+    title: "A neural substrate of prediction and reward"
+    authors: "Schultz, Dayan & Montague (1997)"
+    url: "https://doi.org/10.1126/science.275.5306.1593"
+    used_for: "보상 예측 오류와 도파민 활동"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R11:
+    title: "Neuromodulation of neuronal circuits: back to the future"
+    authors: "Marder (2012)"
+    url: "https://doi.org/10.1016/j.neuron.2012.09.010"
+    used_for: "신경조절과 기능적 회로 변화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R12:
+    title: "Uncertainty, Neuromodulation, and Attention"
+    authors: "Yu & Dayan (2005)"
+    url: "https://doi.org/10.1016/j.neuron.2005.04.026"
+    used_for: "불확실성과 신경조절의 계산 가설"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R13:
+    title: "Interoceptive inference, emotion, and the embodied self"
+    authors: "Seth (2013)"
+    url: "https://doi.org/10.1016/j.tics.2013.09.007"
+    used_for: "내수용감각과 감정의 추론 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R14:
+    title: "Interoceptive predictions in the brain"
+    authors: "Barrett & Simmons (2015)"
+    url: "https://doi.org/10.1038/nrn3950"
+    used_for: "신체 상태와 예측·조절 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R15:
+    title: "On the relationship between emotion and cognition"
+    authors: "Pessoa (2008)"
+    url: "https://doi.org/10.1038/nrn2317"
+    used_for: "인지-정서 회로의 동적 통합"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R16:
+    title: "Eligibility Traces and Plasticity on Behavioral Time Scales"
+    authors: "Gerstner et al. (2018)"
+    url: "https://doi.org/10.3389/fncir.2018.00053"
+    used_for: "3요소 학습 규칙과 실험적 근거"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R17:
+    title: "Metaplasticity: the plasticity of synaptic plasticity"
+    authors: "Abraham & Bear (1996).  80018-X)"
+    url: "https://doi.org/10.1016/S0166-2236(96"
+    used_for: "이후 가소성 조건 변화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R18:
+    title: "What are the computations of the cerebellum, the basal ganglia and the cerebral cortex?"
+    authors: "Doya (1999).  00046-5)"
+    url: "https://doi.org/10.1016/S0893-6080(99"
+    used_for: "학습 방식 기준 영역별 분류 가설"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R19:
+    title: "A hierarchy of intrinsic timescales across primate cortex"
+    authors: "Murray et al. (2014)"
+    url: "https://doi.org/10.1038/nn.3862"
+    used_for: "감각·전전두 영역의 시간척도 차이"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R20:
+    title: "The neocortical circuit: themes and variations"
+    authors: "(2015)"
+    url: "https://doi.org/10.1038/nn.3917"
+    used_for: "공통 회로와 영역별 변형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R21:
+    title: "Pattern separation in the hippocampus"
+    authors: "Yassa & Stark (2011)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3183227/"
+    used_for: "해마의 패턴 분리 연구"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R22:
+    title: "The basal ganglia and the cerebellum: nodes in an integrated network"
+    authors: "Bostan & Strick (2018)"
+    url: "https://doi.org/10.1038/s41583-018-0002-7"
+    used_for: "특수화된 뇌 영역 간 통합"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R23:
+    title: "What about False Insights?"
+    authors: "Danek & Wiley (2017)"
+    url: "https://doi.org/10.3389/fpsyg.2016.02077"
+    used_for: "통찰과 정답·확신의 분리"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R24:
+    title: "The free-energy principle: a unified brain theory?"
+    authors: "Friston (2010)"
+    url: "https://doi.org/10.1038/nrn2787"
+    used_for: "예측·능동적 추론 관련 통합 이론 배경"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R25:
+    title: "Canonical Microcircuits for Predictive Coding"
+    authors: "Bastos et al. (2012)"
+    url: "https://doi.org/10.1016/j.neuron.2012.10.038"
+    used_for: "공통 피질 미세회로의 계산 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R26:
+    title: "Pleasure systems in the brain"
+    authors: "Berridge & Kringelbach (2015)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4425246/"
+    used_for: "보상·동기·쾌감의 구분"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R27:
+    title: "Canonical computations of cerebral cortex"
+    authors: "Miller (2016)"
+    url: "https://doi.org/10.1016/j.conb.2016.01.008"
+    used_for: "피질의 공통 연산 가설과 특수성, 선택성 및 이득 조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R28:
+    title: "Cortical connectivity and sensory coding"
+    authors: "Harris & Mrsic-Flogel (2013)"
+    url: "https://doi.org/10.1038/nature12654"
+    used_for: "감각 표현, 특징과 연결, 맥락 피드백"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R29:
+    title: "The neural instantiation of a priority map"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6625938/"
+    used_for: "두정피질 관련 주의 우선순위 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R30:
+    title: "An Integrative Theory of Prefrontal Cortex Function"
+    authors: "Miller & Cohen (2001)"
+    url: "https://doi.org/10.1146/annurev.neuro.24.1.167"
+    used_for: "목표·규칙에 따른 정보 흐름 편향"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R31:
+    title: "Thalamocortical Circuitry Matters"
+    authors: "Sherman (2022)"
+    url: "https://www.cambridge.org/core/books/abs/thalamus/thalamocortical-circuitry-matters/544824C326A659F3E027CC85C3A68C0F"
+    used_for: "시상-피질 전달 및 조절, 고차 시상"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R32:
+    title: "The Thalamus in Attention"
+    authors: "Kastner & Arcaro (2022)"
+    url: "https://www.cambridge.org/core/books/abs/thalamus/thalamus-in-attention/258AC010479DCD0828B5541FABFB2CFD"
+    used_for: "시각 시상 및 주의 관련 전달 조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R33:
+    title: "Memory and Plasticity in the Olfactory System: From Infancy to Adulthood"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK55967/"
+    used_for: "후각 경로의 시상 의무 경유 예외"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R34:
+    title: "Pattern Separation in the Dentate Gyrus: A Role for the CA3 Backprojection"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2976779/"
+    used_for: "DG와 CA3 기능의 연계 및 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R35:
+    title: "Emotion processing and the amygdala"
+    authors: "Pessoa & Adolphs (2010)"
+    url: "https://doi.org/10.1038/nrn2920"
+    used_for: "생물학적 중요성 및 복수 경로"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R36:
+    title: "A Critical Review of Habit Learning and the Basal Ganglia"
+    url: "https://doi.org/10.3389/fnsys.2011.00066"
+    used_for: "기저핵 처리 경로와 습관·학습"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R37:
+    title: "Recent data on the cerebellum require new models and theories"
+    authors: "Zang & De Schutter (2023)"
+    url: "https://doi.org/10.1016/j.conb.2023.102765"
+    used_for: "소뇌의 복합적 학습 및 등반섬유 신호"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R38:
+    title: "The Hypothalamus: Autonomic, Hormonal, and Behavioral Control of Survival"
+    authors: "Principles of Neural Science, 6e"
+    url: "https://neurology.mhmedical.com/content.aspx?bookid=3024&sectionid=254334227"
+    used_for: "항상성과 내분비·자율·행동 조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R39:
+    title: "Saliency, switching, attention and control: a network model of insula function"
+    authors: "Menon & Uddin (2010)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2899886/"
+    used_for: "뇌섬엽과 네트워크 조절 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R40:
+    title: "The Expected Value of Control"
+    authors: "Shenhav et al. (2013)"
+    url: "https://doi.org/10.1016/j.neuron.2013.07.007"
+    used_for: "앞쪽 대상피질과 조절 배분 이론"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R41:
+    title: "Basal forebrain cholinergic signalling: development, connectivity and roles in cognition"
+    url: "https://doi.org/10.1038/s41583-023-00677-x"
+    used_for: "기저전뇌의 콜린성 조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R42:
+    title: "An integrative theory of locus coeruleus-norepinephrine function"
+    authors: "Aston-Jones & Cohen (2005)"
+    url: "https://doi.org/10.1146/annurev.neuro.28.061604.135709"
+    used_for: "청반핵과 적응적 이득 이론"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R43:
+    title: "Arousal and sleep circuits"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6879642/"
+    used_for: "뇌간 및 망상체의 각성·수면 회로"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R44:
+    title: "The default network and self-generated thought"
+    authors: "Andrews-Hanna et al. (2014)"
+    url: "https://doi.org/10.1111/nyas.12360"
+    used_for: "내부 생성적 사고와 기본모드 네트워크"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R45:
+    title: "Evolution of neural circuitry and cognition"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11285921/"
+    used_for: "기존 신경회로의 재배치·공동선택"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R46:
+    title: "Architectures of Neuronal Circuits"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8916593/"
+    used_for: "회로 구조, 진화 및 발생"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R47:
+    title: "Emx2 patterns the neocortex by regulating FGF positional signaling"
+    authors: "Fukuchi-Shimogori & Grove (2003)"
+    url: "https://doi.org/10.1038/nn1093"
+    used_for: "발생적 위치 및 신호 조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R48:
+    title: "FGF8 acts as a classic diffusible morphogen to pattern the neocortex"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2947756/"
+    used_for: "FGF8 농도 구배와 신피질 영역 패턴 형성"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R49:
+    title: "Epigenetic control of neural precursor cell fate during development"
+    url: "https://doi.org/10.1038/nrn2810"
+    used_for: "신경 발생 중의 후성유전학적 분화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R50:
+    title: "Elementary nervous systems"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935009/"
+    used_for: "국소 감각-효과기와 분산망 기원 가설"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R51:
+    title: "From nerve net to nerve ring, nerve cord and brain — evolution of the nervous system"
+    url: "https://doi.org/10.1038/nrn.2015.15"
+    used_for: "신경계 통합·중앙화 모델"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R52:
+    title: "Stepwise emergence of the neuronal gene expression program in early animal evolution"
+    authors: "Najle et al. (2023)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10580291/"
+    used_for: "판형동물의 펩타이드성 세포 및 관련 유전자"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R53:
+    title: "Non-overlapping Neural Networks in Hydra vulgaris"
+    url: "https://www.sciencedirect.com/science/article/pii/S0960982217302208"
+    used_for: "행동 관련 기능적 신경망 분화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R54:
+    title: "Properdin: a tightly regulated critical inflammatory modulator"
+    url: "https://doi.org/10.1111/imr.12466"
+    used_for: "보체의 분자적 연쇄·조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R55:
+    title: "Innate Immune Recognition"
+    authors: "Janeway & Medzhitov (2002)"
+    url: "https://doi.org/10.1146/annurev.immunol.20.083001.084359"
+    used_for: "선천면역의 선택적 분자 인식"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R56:
+    title: "Processing stimulus dynamics by the NF-κB network in single cells"
+    authors: "Son et al. (2023)"
+    url: "https://doi.org/10.1038/s12276-023-01133-7"
+    used_for: "단일 세포 신호전달 및 시간적 정보 처리"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R57:
+    title: "Targeting T cell activation in immuno-oncology"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193998/"
+    used_for: "T세포 활성화와 공동자극·관용"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R58:
+    title: "Somatosensory and autonomic neuronal regulation of the immune response"
+    url: "https://doi.org/10.1038/s41583-021-00555-4"
+    used_for: "말초 신경-면역 상호작용 및 조절"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R59:
+    title: "Enteric nervous system: sensory transduction, neural circuits and gastrointestinal motility"
+    url: "https://doi.org/10.1038/s41575-020-0271-2"
+    used_for: "장신경계의 감각·국소 회로 및 운동"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R60:
+    title: "The Spinal Cord Circuitry Underlying Muscle Stretch Reflexes"
+    authors: "Neuroscience (2e)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK10809/"
+    used_for: "국소 척수 신장반사의 핵심 경로"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R61:
+    title: "Sherlock Holmes and the curious case of the human locomotor central pattern generator"
+    url: "https://doi.org/10.1152/jn.00554.2017"
+    used_for: "CPG의 인간 연구 근거와 한계"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R62:
+    title: "Quantitative modeling of bacterial chemotaxis: Signal amplification and accurate adaptation"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3737589/"
+    used_for: "비신경성 감지·운동·적응 피드백"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R63:
+    title: "Network motifs: theory and experimental approaches"
+    authors: "Alon (2007)"
+    url: "https://doi.org/10.1038/nrg2102"
+    used_for: "공통 생화학적 조절 모티프"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R64:
+    title: "Immunosensation: Neuroimmune Cross Talk in the Skin"
+    url: "https://www.annualreviews.org/doi/10.1146/annurev-immunol-101719-113805"
+    used_for: "국소 축삭반사 및 신경면역 연결"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R65:
+    title: "Magnetic sensitivity of cryptochrome 4 from a migratory songbird"
+    authors: "Xu et al. (2021)"
+    url: "https://doi.org/10.1038/s41586-021-03618-9"
+    used_for: "시험관 내 스핀 의존 자기장 감응의 비교"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R66:
+    title: "Posner molecules: from atomic structure to nuclear spins"
+    authors: "Swift et al. (2018)"
+    url: "https://doi.org/10.1039/c7cp07720c"
+    used_for: "미검증 핵스핀 기반 인지 가설 연구"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R67:
+    title: "The ensemble nature of allostery"
+    authors: "Motlagh et al. (2014)"
+    url: "https://doi.org/10.1038/nature13001"
+    used_for: "구조 앙상블과 정보 전달"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R68:
+    title: "Elements of Information Theory, 2e"
+    authors: "Cover & Thomas (2006)"
+    url: "https://cs-114.org/wp-content/uploads/2015/01/Elements_of_Information_Theory_Elements.pdf"
+    used_for: "조건부 엔트로피, 데이터 처리 부등식 및 부가정보"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R69:
+    title: "The information bottleneck method"
+    authors: "Tishby et al"
+    url: "https://arxiv.org/abs/physics/0004057"
+    used_for: "관련 정보 보존과 압축"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R70:
+    title: "The application of information theory to biochemical signaling systems"
+    authors: "Rhee et al. (2012).  ; Cheong et al. (2011). [Information transduction capacity of noisy biochemical signaling networks](https://doi.org/10.1126/science.1204553)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3820280/"
+    used_for: "생화학 신호의 정보량과 잡음"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R71:
+    title: "CRISPR provides acquired resistance against viruses in prokaryotes"
+    authors: "Barrangou et al. (2007)"
+    url: "https://doi.org/10.1126/science.1138140"
+    used_for: "획득 서열 정보"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R72:
+    title: "Global Fit Analysis of Glucose Binding Curves Reveals a Minimal Model for Kinetic Cooperativity in Human Glucokinase"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3023980/"
+    used_for: "분자 구조의 상태 의존적 반응 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R73:
+    title: "Cryo-EM structure of a neuronal functional amyloid implicated in memory persistence in Drosophila"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7182444/"
+    used_for: "Orb2와 기능적 응집 상태"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R74:
+    title: "Universal Response-Adaptation Relation in Bacterial Chemotaxis"
+    authors: "Krembel et al"
+    url: "https://doi.org/10.1128/jb.02171-14"
+    used_for: "수용체 메틸화와 단기 이력"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R75:
+    title: "Molecular mechanisms of maintenance DNA methylation"
+    authors: "Mulholland & Nishiyama (2025)"
+    url: "https://doi.org/10.1266/ggs.25-00073"
+    used_for: "메틸화 유지 기전"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R76:
+    title: "Molecular mechanisms of transgenerational epigenetic inheritance"
+    authors: "Fitz-James & Cavalli (2022)"
+    url: "https://doi.org/10.1038/s41576-021-00438-5"
+    used_for: "후성유전 정보 재구축과 생물종별 한계"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R77:
+    title: "Short-Term Synaptic Plasticity"
+    authors: "Zucker & Regehr (2002)"
+    url: "https://regehr.med.harvard.edu/BZ_WR_2002.pdf"
+    used_for: "잔류 칼슘, 단기 촉진·억압"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R78:
+    title: "Synaptic theory of working memory"
+    authors: "Mongillo et al. (2008)"
+    url: "https://doi.org/10.1126/science.1150769"
+    used_for: "단기 시냅스 기반 기억 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R79:
+    title: "Plasticity of intrinsic neuronal excitability"
+    authors: "Debanne et al. (2019)"
+    url: "https://doi.org/10.1016/j.conb.2018.09.001"
+    used_for: "내재적 흥분성 변화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R80:
+    title: "Feedback in the β-catenin destruction complex imparts bistability and cellular memory"
+    url: "https://pubmed.ncbi.nlm.nih.gov/36598937/"
+    used_for: "분자 피드백 및 히스테리시스"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R81:
+    title: "Defining trained immunity and its role in health and disease"
+    authors: "Netea et al. (2020)"
+    url: "https://doi.org/10.1038/s41577-020-0285-6"
+    used_for: "선천면역의 대사 및 후성유전 재편"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R82:
+    title: "Many roads to symmetry breaking: molecular mechanisms and theoretical models of yeast cell polarity"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5341721/"
+    used_for: "위치 표지와 극성"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R83:
+    title: "Engram Synapses and Synapse Dynamics in Memory Processing"
+    authors: "Sung et al. (2026)"
+    url: "https://doi.org/10.1111/jnc.70404"
+    used_for: "시냅스 가소성과 구조 변화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R84:
+    title: "Memory engrams: Recalling the past and imagining the future"
+    authors: "Josselyn & Tonegawa (2020)"
+    url: "https://dspace.mit.edu/entities/publication/36eea02d-4b45-45d2-8432-88b808e3d18d"
+    used_for: "분산 기억 엔그램"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R85:
+    title: "Reactivation of Latent Working Memories with Transcranial Magnetic Stimulation"
+    authors: "Rose et al. (2016)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5221753/"
+    used_for: "잠재 작업기억 재활성화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R86:
+    title: "B cell memory: building two walls of protection against pathogens"
+    authors: "Akkaya et al. (2020)"
+    url: "https://doi.org/10.1038/s41577-019-0244-2"
+    used_for: "기억 B세포와 장수 형질세포"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R87:
+    title: "Memories that last: Dynamics of memory T cells throughout the body"
+    url: "https://doi.org/10.1111/imr.13211"
+    used_for: "T세포 집단 유지"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R88:
+    title: "Mechanical memory and dosing influence stem cell fate"
+    authors: "Yang et al. (2014)"
+    url: "https://doi.org/10.1038/nmat3889"
+    used_for: "인간 중간엽 줄기세포의 과거 강성 경험"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R89:
+    title: "The impact of extracellular matrix viscoelasticity on cellular behavior"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7676152/"
+    used_for: "세포외기질의 기계 정보와 반응"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R90:
+    title: "Autonomous synchronization of the circadian KaiC phosphorylation rhythm"
+    authors: "Ito et al. (2007)"
+    url: "https://doi.org/10.1038/nsmb1312"
+    used_for: "단백질 기반 진동 및 동기화"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R91:
+    title: "Long-Term, Stochastic Editing of Regenerative Anatomy via Targeting Endogenous Bioelectric Gradients"
+    authors: "Durant et al. (2017)"
+    url: "https://doi.org/10.1016/j.bpj.2017.04.011"
+    used_for: "플라나리아 재생 패턴과 전기적 상태"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R92:
+    title: "Hemoglobin: Structure, Function and Allostery"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7370311/"
+    used_for: "협동적 결합과 알로스테리 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R93:
+    title: "Self-perpetuating states in signal transduction: positive feedback, double-negative feedback and bistability"
+    authors: "Ferrell (2002).  00314-9)"
+    url: "https://doi.org/10.1016/S0955-0674(02"
+    used_for: "되먹임과 쌍안정성 발생 조건"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R94:
+    title: "Bacterial quorum sensing in complex and dynamically changing environments"
+    authors: "Mukherjee & Bassler (2019)"
+    url: "https://doi.org/10.1038/s41579-019-0186-5"
+    used_for: "세포 간 공유 신호와 집단 행동"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R95:
+    title: "Modeling the Notch response"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6879322/"
+    used_for: "Notch–Delta 상호작용과 측방 억제 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R96:
+    title: "Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients"
+    authors: "Raspopovic et al. (2014)"
+    url: "https://doi.org/10.1126/science.1252960"
+    used_for: "발생에서의 특정 공간 패턴 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R97:
+    title: "Neural networks and physical systems with emergent collective computational abilities"
+    authors: "Hopfield (1982)"
+    url: "https://authors.library.caltech.edu/records/w41x7-8bn13"
+    used_for: "집단적 계산 및 연합기억 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R98:
+    title: "Calcium oscillations increase the efficiency and specificity of gene expression"
+    authors: "Dolmetsch et al. (1998)"
+    url: "https://doi.org/10.1038/31960"
+    used_for: "화학적 신호 시간 패턴과 발현의 연결"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R99:
+    title: "The Concept of Coupling in the Mammalian Circadian Clock Network"
+    authors: "Pilorz et al. (2020)"
+    url: "https://doi.org/10.1016/j.jmb.2019.12.037"
+    used_for: "세포 및 조직 사이 생체시계의 동조"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R100:
+    title: "The importance of mixed selectivity in complex cognitive tasks"
+    authors: "Rigotti et al. (2013)"
+    url: "https://doi.org/10.1038/nature12160"
+    used_for: "단일 뉴런의 혼합 선택성과 집단 표현"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R101:
+    title: "Neural correlations, population coding and computation"
+    authors: "Averbeck et al. (2006)"
+    url: "https://doi.org/10.1038/nrn1888"
+    used_for: "집단 부호화와 상관·잡음의 영향"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R102:
+    title: "A revised view of the role of CaMKII in learning and memory"
+    authors: "Bayer & Giese (2025)"
+    url: "https://doi.org/10.1038/s41593-024-01809-x"
+    used_for: "CaMKII 신호 처리와 기억 유지 가설의 수정"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R103:
+    title: "Nonnegative Decomposition of Multivariate Information"
+    authors: "Williams & Beer (2010)"
+    url: "https://arxiv.org/abs/1004.2515"
+    used_for: "다변량 정보의 중복·시너지 분해 모형"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R104:
+    title: "Strong inference"
+    authors: "Platt, J. R. (1964)"
+    url: "https://www.cognitionandculture.net/wp-content/uploads/science64_strong_inference.pdf"
+    used_for: "Science 146, 347–353. 경쟁 가설과 판별 시험의 연구 전략"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R105:
+    title: "Causal inference in statistics: An overview"
+    authors: "Pearl, J. (2009)"
+    url: "https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf"
+    used_for: "인과 모형과 식별 조건"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R106:
+    title: "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood"
+    authors: "Raue et al. (2009)"
+    url: "https://doi.org/10.1093/bioinformatics/btp358"
+    used_for: "동적 모형의 파라미터 식별가능성; 다른 기전의 식별 문제와 동일시하지 않고 구분에 참고"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R107:
+    title: "Statistical Inference as Severe Testing"
+    authors: "Mayo, D. G. (2018)"
+    url: "https://errorstatistics.com/wp-content/uploads/2021/03/ei_ii_the-error-statistical-philosophy.pdf"
+    used_for: "오류를 발견할 수 있는 시험과 증거 평가의 철학"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
+  R108:
+    title: "Assessing the Reliability of Complex Models: Mathematical and Statistical Foundations of Verification, Validation, and Uncertainty Quantification, chapter 9"
+    authors: "National Research Council (2012)"
+    url: "https://www.nationalacademies.org/read/13395/chapter/9"
+    used_for: "계산 모델의 검증·타당화·불확실성"
+    verified: false
+    checked_on: null
+    claim_checked: null      # 원문이 실제로 주장하는 것
+    method: null             # 종, 표본, 측정, 개입
+    limits: null             # 저자 스스로 밝힌 한계
