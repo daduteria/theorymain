@@ -9,6 +9,7 @@
 - `docs/CORE_ENGINE.md`: 근거 커널 K0 설계, 불변식 I01–I20.
 - `docs/BUSINESS_MODEL.md`: 진입 시장, 캔버스, D 단계 검증 계획.
 - `docs/SOURCE_MAP.md`: 원자료 80개 색인. 원자료가 필요하면 전부 읽지 말고 이 지도로 찾는다.
+- `docs/VALIDATION_GUIDEBOOK.md`: 검증 실험 절차 점검표(사전등록→판정→보고→외부 검토→재현 감사)와 실패 사례. 새 검증 실험을 시작하면 여기부터 따른다.
 - `docs/reviews/ORIGINAL_PLAN_ALIGNMENT.md`: 원문 사업계획서 대비 부합도. 계획을 바꿀 때 원문 명제(A–L)와 어긋나는지 먼저 본다.
 - `sources/`: 받은 원자료. **읽기 전용, 수정 금지.**
 

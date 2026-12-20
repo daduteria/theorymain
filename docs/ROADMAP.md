@@ -60,8 +60,9 @@
 - NMR 사전 실험(2026-12-20): 판정 층은 동작했으나 최소 예측기의 적용 범위가 좁아 대안 쌍의 96%가 보류. 사전등록 기준 미통과(S2 미확인). [experiments/nmr_pilot/RESULTS.md](../experiments/nmr_pilot/RESULTS.md)
 - NMR 2차 사전 실험(2026-12-19): 판정 규칙만 바꿈(방법 능력 표, 서로 다른 피크 목록, 피크 수·우연 겹침, 기록 검증 R-A/B/C). 사전등록 기준 통과(S1 63/69, 거울상 38/38 방법상 불가, 위험 오판 0/49, 기록 1,385개 검증 통과). 1차 "가를 수 없음" 위치 이성질체 19쌍 중 14쌍이 가름으로 바뀜. 사후 진단: 새 규칙이 참 구조 6.6%를 버림(부분입체 위치, 오차 상관). 보류 95%는 그대로 → 3차는 예측기 교체 또는 규칙 보정. [experiments/nmr_pilot2/RESULTS.md](../experiments/nmr_pilot2/RESULTS.md)
 - NMR 3차 사전 실험(2026-12-20): 새 시험 묶음 1,000개(누수 0), 구성 5개 비교. 주 구성(혼합 예측기 + 보정 규칙) 수행률 4.7% → 47.8%, 화합물 단위 위험 상한 4.42%, 거울상 조건 판정 116쌍 정상. 참 구조 일치 88.4%로 기준 90% 미달 → **미통과**. 원인: r = 1 영역에서 오차 크기를 모르는 겹침 모델, 좁은 부분입체 위치 판정. 규칙 보정은 두 예측기 모두에서 효과. [experiments/nmr_pilot3/RESULTS.md](../experiments/nmr_pilot3/RESULTS.md)
-- NMR 4차 사전 실험(2026-12-20): 부분입체 위치를 표지 치환 시험으로 일반화. 새 시험 묶음 2,000개(1–3차와 골격 겹침 0)에서 **사전등록 기준 통과**: 참 구조 일치 91.7%(하한 90.5%), 화합물 단위 위험 상한 4.07%, 수행률 50.9%, 기록 35,040개 검증 통과. z 겹침 모델은 효과 없음. 범위: nmrshiftdb2 안의 피크 목록까지, 외부 자료·원시 스펙트럼은 미확인. [experiments/nmr_pilot4/RESULTS.md](../experiments/nmr_pilot4/RESULTS.md)
+- NMR 4차 사전 실험(2026-12-20): 부분입체 위치를 표지 치환 시험으로 일반화. 새 시험 묶음 2,000개(1–3차와 연결 구조 키 겹침 0)에서 **사전등록 기준 통과**: 참 구조 일치 91.7%(하한 90.5%), 화합물 단위 위험 상한 4.07%, 수행률 50.9%, 기록 35,040개 검증 통과. z 겹침 모델은 효과 없음. 범위: nmrshiftdb2 안의 피크 목록까지, 외부 자료·원시 스펙트럼은 미확인. [experiments/nmr_pilot4/RESULTS.md](../experiments/nmr_pilot4/RESULTS.md)
 - NMR 1–4차 전 과정 보고서: [experiments/NMR_PILOTS_REPORT.md](../experiments/NMR_PILOTS_REPORT.md), 분류 원리: [experiments/NMR_PRINCIPLES.md](../experiments/NMR_PRINCIPLES.md)
+- 검증 실험 가이드북(1–4차 절차·피드백 정리): [docs/VALIDATION_GUIDEBOOK.md](VALIDATION_GUIDEBOOK.md)
 
 ### P1 · 커널 ①–③ + 인터뷰 시작 (2–3주)
 | 기술 | 사업 (6인 팀, 역할 분담은 WP7) |
