@@ -30,6 +30,7 @@
 |---|---|---|---|
 | 12-19 | [원문 사업계획서 부합도](reviews/ORIGINAL_PLAN_ALIGNMENT.md) | 원문 명제 A–L 대비 나아진 점·퇴보한 점. 부록 1 에피네프린 재현 포함 | 정정안 R1–R9. 에피네프린 4개 시나리오 수치 일치(R) |
 | 12-19 | [R1–R9 반영 보고서](reviews/R1-R9_APPLIED_REPORT.md) | 정정안 적용과 D8 결정 | 핵심 제품 = 대안 × 대조군 판별 → 층별 주장 상한 |
+| 12-20 | [MVP 계획서 05 확인·단계 A 감사](reviews/MVP05_STAGE_A_AUDIT.md) | M0·make-bio-database·NMR 실행 감사, 재사용 분류, NMR 규칙 구멍 5개 확인 | D3 ④안 권장(확정은 사용자). 라이선스 확인 필요 |
 
 ## 3. NMR 검증 실험
 ### 3.1 종합
