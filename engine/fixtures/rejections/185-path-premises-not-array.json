@@ -1,0 +1,76 @@
+{
+ "name": "premises 가 배열이 아니다",
+ "expect_rule": 50,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "empirical",
+     "layer": "관찰",
+     "text": "시험용 명제.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     }
+    }
+   },
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "lab-A",
+      "dataset": "ds-A",
+      "instrument": "inst-A",
+      "lot": "lot-A",
+      "sample": "s-A",
+      "method_class": "assay"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     }
+    }
+   },
+   {
+    "kind": "path.add",
+    "payload": {
+     "id": "PTH-9001",
+     "target": "CLM-9001",
+     "premises": "OBS-9001",
+     "link": {
+      "kind": "causal",
+      "warrant": "고정물 보증"
+     },
+     "joint": null,
+     "sufficiency": null,
+     "context": null
+    }
+   }
+  ]
+ }
+}

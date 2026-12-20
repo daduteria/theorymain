@@ -11,6 +11,9 @@
 //   node engine/ledger.mjs ceiling <CLM-ID> [--json]         층별 상한과 막은 대안
 //   node engine/ledger.mjs review <CLM-ID> [--json]          검토 순서
 //   node engine/ledger.mjs independent <PTH> <PTH> [--json]  두 경로의 독립
+//   node engine/ledger.mjs asof <last|last-N|seq|ISO시각> [--json]   그 시점까지 재생한 상태 (WP4)
+//   node engine/ledger.mjs impact <seq|last|ops.json> [--json] [--out 파일] [--synthetic]   변경 영향 (ops.json 은 미리보기, 쓰지 않음)
+//   node engine/ledger.mjs report <CLM-ID> [--asof 시점] [--out 파일] [--synthetic]   판정 보고서
 //
 // 포크 원본: theorymain `claude/awesome-galileo-ek70g8` 9d7edbd `tools/ledger.mjs` (M0).
 // 가져온 것: 정준 직렬화, 해시 사슬, 끝 해시, 줄지 않는 카운터, 번호 사전, apply 단일 쓰기 길,
@@ -23,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateObservation, OBS_KINDS, EVIDENCE_ROLE, statusOf } from './contracts/obs.mjs';
+import { cutOf, snapshot, impact, judgmentReport, impactReport } from './report.mjs';
 import { JUSTIFY_KINDS, JUSTIFY_NS, emptyJustify, replayJustify, validateJustify, evaluate, support, ceiling, reviewQueue, independent } from './justify.mjs';
 
 // AITIA_LEDGER_ROOT 는 거부 말뭉치가 임시 사본을 검사할 때만 쓴다.
@@ -646,6 +650,76 @@ function cmdJustify(cmd, args, json) {
   return 0;
 }
 
+// 옵션 읽기: --key value
+const optOf = (args, k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
+const posOf = (args) => args.filter((x, i) => !x.startsWith('--') && !(i > 0 && ['--out', '--asof'].includes(args[i - 1])));
+const describe = (e) => `seq ${e.seq} · ${e.kind} · ${e.payload?.id ?? ''}${e.payload?.why ? ` — ${e.payload.why}` : ''}`;
+const emit = (args, text) => { const out = optOf(args, '--out'); if (out) { fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true }); fs.writeFileSync(out, text); } else process.stdout.write(text); };
+
+function cmdAsof(args) {
+  const rep = new Report();
+  const events = readLog(rep);
+  const n = cutOf(events, posOf(args)[0]);
+  const state = replay(events.slice(0, n), null);
+  const out = { cut: n, root: n ? events[n - 1].root : null, ...snapshot(state) };
+  console.log(args.includes('--json') ? canon(out) : JSON.stringify(out, null, 2));
+  return 0;
+}
+
+// 덧붙이기 전 사건을 만든다 (apply 와 같은 길, 쓰지 않음)
+function buildEvents(events, spec) {
+  let prev = events.length ? events[events.length - 1].root : genesisPrev();
+  let seq = events.length;
+  const added = [];
+  for (const op of spec.ops || []) {
+    if (!EVENT_KINDS.has(op.kind)) throw new Error(`알 수 없는 사건 종류: ${op.kind}`);
+    seq += 1;
+    const e = { seq, at: op.at || spec.at, kind: op.kind, payload: op.payload, prev };
+    if (!e.at) throw new Error('at (시각) 이 없다');
+    e.root = rootOf(e);
+    added.push(e); prev = e.root;
+  }
+  return added;
+}
+
+function cmdImpact(args) {
+  const rep = new Report();
+  const events = readLog(rep);
+  if (!rep.ok) { printRep(rep); return 1; }
+  const arg = posOf(args)[0];
+  let before, after, trigger, title;
+  if (/\.json$/.test(String(arg))) {
+    const added = buildEvents(events, JSON.parse(fs.readFileSync(arg, 'utf8')));
+    const trial = new Report();
+    validate(replay([...events, ...added], trial), trial);
+    const base = new Report();
+    validate(replay(events, base), base);
+    const fresh = trial.errors.filter((x) => !base.errors.some((y) => y.where === x.where && y.rule === x.rule && y.msg === x.msg)).filter((x) => x.rule !== 15);
+    if (fresh.length) { printRep({ errors: fresh, warns: [] }); console.error('\n미리보기 사건이 규칙을 어긴다.'); return 1; }
+    before = replay(events, null); after = replay([...events, ...added], null);
+    trigger = added.map((e) => `(미리보기) ${describe(e)}`); title = `미리보기 ${path.basename(arg)}`;
+  } else {
+    const n = cutOf(events, arg ?? 'last');
+    if (n < 1) { console.error('사건이 없다'); return 2; }
+    before = replay(events.slice(0, n - 1), null); after = replay(events.slice(0, n), null);
+    trigger = [describe(events[n - 1])]; title = `seq ${n}`;
+  }
+  const r = impact(before, after, { foundation, independentSources }, trigger);
+  emit(args, args.includes('--json') ? canon(r) + '\n' : impactReport(r, { title, synthetic: args.includes('--synthetic') }));
+  return 0;
+}
+
+function cmdReport(args) {
+  const rep = new Report();
+  const events = readLog(rep);
+  const n = cutOf(events, optOf(args, '--asof') ?? 'last');
+  const state = replay(events.slice(0, n), null);
+  const cid = posOf(args)[0];
+  if (!state.claims.has(cid)) { console.error(`없는 명제: ${cid}`); return 2; }
+  emit(args, judgmentReport(state, cid, { cut: n, root: n ? events[n - 1].root : null, synthetic: args.includes('--synthetic') }));
+  return 0;
+}
+
 function cmdFoundation(ids, json) {
   const { state } = loadState();
   const roots = foundation(state.obs, ids);
@@ -666,8 +740,11 @@ if (invokedDirectly) {
     case 'read': process.exit(cmdRead(rest[0]));
     case 'foundation': process.exit(cmdFoundation(rest.filter((x) => !x.startsWith('--')), rest.includes('--json')));
     case 'status': case 'ceiling': case 'review': case 'independent': process.exit(cmdJustify(cmd, rest, rest.includes('--json')));
+    case 'asof': process.exit(cmdAsof(rest));
+    case 'impact': process.exit(cmdImpact(rest));
+    case 'report': process.exit(cmdReport(rest));
     default:
-      console.log('사용법: node engine/ledger.mjs <check|build|apply|read|foundation|status|ceiling|review|independent>');
+      console.log('사용법: node engine/ledger.mjs <check|build|apply|read|foundation|status|ceiling|review|independent|asof|impact|report>');
       process.exit(cmd ? 2 : 0);
   }
 }

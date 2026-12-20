@@ -179,7 +179,7 @@ for (const [f, fx] of exp) withCopy((w) => {
   MUTATIONS[fx.mutate.kind](w, fx.mutate);
   const q = fx.query;
   // 정당화 질의(WP3)는 원장이 규칙을 지킬 때만 의미가 있다 — build 뒤 check 가 통과해야 한다
-  if (['status', 'ceiling', 'review', 'independent'].includes(q.cmd)) {
+  if (['status', 'ceiling', 'review', 'independent', 'asof', 'impact'].includes(q.cmd)) {
     const b = run(w, ['build']);
     if (b.code !== 0) { fails.push(`${f}: 기대 고정물의 원장이 규칙을 어긴다 — ${fx.name}\n${b.out}`); return; }
   }
@@ -193,8 +193,30 @@ for (const [f, fx] of exp) withCopy((w) => {
   else pass += 1;
 });
 
+// 4) 영향 미리보기는 원장을 바꾸지 않는다 (WP4 완료 조건). 규칙을 어기는 미리보기는 거부된다.
+const ledgerFiles = (w) => ['log.jsonl', 'head.json', 'meta.json', 'STATUS.md'].map((f) => fs.readFileSync(path.join(w, 'data/ledger', f), 'utf8')).join('\u0000');
+withCopy((w) => {
+  const okOps = path.join(w, 'preview-ok.json'), badOps = path.join(w, 'preview-bad.json');
+  fs.writeFileSync(okOps, JSON.stringify({ at: '2026-12-20T03:00:00Z', ops: [{ kind: 'obs.retract', payload: { id: 'OBS-0003', why: '미리보기' } }] }));
+  fs.writeFileSync(badOps, JSON.stringify({ at: '2026-12-20T03:00:00Z', ops: [{ kind: 'obs.retract', payload: { id: 'OBS-0003' } }] }));
+  const before = ledgerFiles(w);
+  const a = run(w, ['impact', okOps]);
+  const b = run(w, ['impact', badOps]);
+  if (a.code !== 0 || !a.out.includes('변경 영향 보고서')) fails.push(`영향 미리보기가 보고서를 내지 못했다\n${a.out}`);
+  else if (b.code === 0) fails.push('규칙을 어기는 미리보기가 통과했다');
+  else if (ledgerFiles(w) !== before) fails.push('영향 미리보기가 원장을 바꿨다');
+  else pass += 1;
+});
+
+// 5) 커밋된 판정·영향 보고서 샘플이 다시 만든 것과 같다 (결정론)
+{
+  let code = 0, out = '';
+  try { out = execFileSync('node', [path.join(ROOT, 'engine/samples/make_samples.mjs'), '--check'], { encoding: 'utf8', stdio: 'pipe' }); } catch (e) { code = e.status ?? 1; out = String(e.stdout ?? '') + String(e.stderr ?? ''); }
+  if (code !== 0) fails.push(`보고서 샘플 불일치\n${out}`); else pass += 1;
+}
+
 // ── 바닥값 ────────────────────────────────────────────────────────
-const total = 1 + rej.length + acc.length + exp.length;
+const total = 3 + rej.length + acc.length + exp.length;
 const floor = JSON.parse(fs.readFileSync(path.join(FIX, 'FLOOR.json'), 'utf8'));
 const ported = rej.filter(([, fx]) => fx.ported_from).length;
 if (rej.length < floor.rejections) fails.push(`거부 고정물 ${rej.length}개 < 바닥값 ${floor.rejections}`);

@@ -62,3 +62,11 @@
 
 ## 결정
 없음.
+
+## 진행 (2026-12-20)
+- [x] `impact`(seq 또는 ops.json 미리보기), `asof`(last·last-N·seq·ISO 시각), 판정 보고서 생성기 → `engine/report.mjs`, CLI `impact`·`asof`·`report`
+- [x] 사례 8개 → `engine/fixtures/expect/impact-*.json` 13개(1a–c I13, 2a–c 독립 경로·과잉 전파 없음, 3a–b 토대 공유, 4 하위 전파, 5 무관한 사건, 6 상한 하강, 7 새 대안, 8 넘김 전파)
+- [x] 판정 보고서·영향 보고서 샘플 → `docs/generated/samples/` (합성, 결정론 대조)
+- [x] 미리보기가 원장을 바꾸지 않음: `engine/test.mjs` 4) 원장 파일 4개 바이트 대조
+- 바꾼 점: 사다리 C0–C7 대신 결론 층(판독값·관찰·효과·기전)으로 "상한 하강"을 시험했다. `ladder` 칸이 아직 없다(WP3). 생성 위치는 `docs/generated/JUDGMENT-<CLM>.md` 고정 대신 `--out` 지정으로 했다. 실제 원장에는 경로가 없어 고정 생성물로 두면 빈 문서가 된다.
+

@@ -12,9 +12,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const RULES = [1, 2, 3, 7, 13, 14, 15, 16, 18, 20, 31, 34, 35, 36, 37, 40, 41, 42, 43, 44, 45, 46, 48, 50, 51, 52, 53, 54, 55, 56, 57];
-const FILES = ['engine/ledger.mjs', 'engine/contracts/obs.mjs', 'engine/justify.mjs'];
+const FILES = ['engine/ledger.mjs', 'engine/contracts/obs.mjs', 'engine/justify.mjs', 'engine/report.mjs'];
 const SITES = process.argv.includes('--sites');
-// 의미 규칙 (WP3 계산): engine/justify.mjs 의 계산 규칙을 하나씩 뒤집고 기대 고정물이 빨개지는지 본다.
+// 의미 규칙 (WP3·WP4 계산): engine/justify.mjs·report.mjs 의 계산 규칙을 하나씩 뒤집고 기대 고정물이 빨개지는지 본다.
 //   node engine/verify/mutate_checker.mjs --semantics
 const SEMANTICS = [
   ['판정 없는 전제 = 보류', "let av = a ? ASSESS_VALUES.premise[a.value] : '보류';", "let av = a ? ASSESS_VALUES.premise[a.value] : '예';"],
@@ -40,15 +40,26 @@ const SEMANTICS = [
   ['상한은 지지된 층까지', "const ok = chain.filter((c) => ev.status.get(c).value === '범위 있는 지지');", "const ok = chain;"],
   ['경로 사이 OR', "let v = c.retired ? '아니오' : OR(ps.map((p) => nextPath.get(p.id)));", "let v = c.retired ? '아니오' : AND(ps.map((p) => nextPath.get(p.id)));"],
   ['전제 명제 상태 물려받음 (I03)', "rv = cur.get(pr.ref);", "rv = '예';"],
+  ['원천 철회는 파생 전제를 막는다 (I06)', "if (o.retired) return d;", "if (false) return d;"],
+  // WP4 (engine/report.mjs)
+  ['영향: 막힌 경로', "if (a && a.value === '예' && b.value !== '예') blocked.push", "if (false) blocked.push", 'engine/report.mjs'],
+  ['영향: 살아남은 독립 경로', "if (alive.length) surviving.push", "if (false) surviving.push", 'engine/report.mjs'],
+  ['영향: 토대 공유 경로 쌍', "if (r.value !== '예') shared.push", "if (false) shared.push", 'engine/report.mjs'],
+  ['영향: 경로만 막힌 명제는 하위로 번지지 않음', "const moved = new Set([...changed.map((x) => x.claim), ...ceilings.map((x) => x.claim)]);", "const moved = new Set([...changed.map((x) => x.claim), ...ceilings.map((x) => x.claim), ...touched]);", 'engine/report.mjs'],
+  ['영향: 하위 주장', "for (const c of [...moved]) for (const u of users.get(c) || []) if (moved.has(u)) downstream.add(u);", "", 'engine/report.mjs'],
+  ['영향: 상한 변화', "if (a.ceiling !== b.ceiling) ceilings.push", "if (false) ceilings.push", 'engine/report.mjs'],
+  ['영향: 넘김 표시', "if (b.overridden && String(a.overridden) !== String(b.overridden)) overrides.push", "if (false) overrides.push", 'engine/report.mjs'],
+  ['영향: 보류로 바뀐 이유', "if (b.status === '보류' && a.status !== '보류') {", "if (false) {", 'engine/report.mjs'],
+  ['과거 시점 last-N (I13)', "return Math.max(0, n - Number(m[1]));", "return n;", 'engine/report.mjs'],
 ];
 if (process.argv.includes('--semantics')) {
   const res = [];
-  for (const [name, from, to] of SEMANTICS) {
+  for (const [name, from, to, file = 'engine/justify.mjs'] of SEMANTICS) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'k0-sem-'));
     try {
       fs.cpSync(path.join(ROOT, 'engine'), path.join(tmp, 'engine'), { recursive: true });
       fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true });
-      const p = path.join(tmp, 'engine/justify.mjs'), s = fs.readFileSync(p, 'utf8');
+      const p = path.join(tmp, file), s = fs.readFileSync(p, 'utf8');
       if (s.split(from).length !== 2) { res.push({ name, caught: null }); continue; }
       fs.writeFileSync(p, s.replace(from, to));
       let code = 0, out = '';

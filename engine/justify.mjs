@@ -60,6 +60,12 @@ export function replayJustify(J, e, p, at, rep, retireOf) {
 
 // 판별 수치: 예측 차이 |Δ| 가 z·σ 보다 크면 가름 (make-bio-database obs_compare 와 같은 착상, 코드는 복사하지 않음)
 export const discFromNumbers = (n) => (Math.abs(n.delta) > (n.z ?? 1.96) * n.sigma ? '가름' : '가를 수 없음');
+// derived_from 을 따라 올라가 철회된 원천이 있으면 그 번호 (원천을 철회하면 파생도 함께 재심사, I06)
+function retiredRoot(obs, id, seen = new Set()) {
+  if (seen.has(id)) return null; seen.add(id);
+  for (const d of obs.get(id)?.derived_from || []) { const o = obs.get(d); if (!o) continue; if (o.retired) return d; const r = retiredRoot(obs, d, seen); if (r) return r; }
+  return null;
+}
 const subjectKey = (s) => (s?.kind === 'premise' ? `premise|${s.path}|${s.ref}` : s?.kind === 'cancel' ? `cancel|${s.alt}` : `${s?.kind}|${s?.path}`);
 
 // ── 검사 (규칙 50–57) ─────────────────────────────────────────────
@@ -168,7 +174,8 @@ export function evaluate(state) {
   const D = latestBy(state.discs, (d) => d.alt);
   const ovrBy = new Map();
   for (const o of state.overrides.values()) { if (!ovrBy.has(o.target)) ovrBy.set(o.target, []); ovrBy.get(o.target).push(o.id); }
-  const livePaths = [...paths.values()].filter((p) => !p.retired && claims.has(p.target));
+  // 형식이 깨진 경로(규칙 50 오류)는 계산에서 뺀다 — 검사 보고가 계산 예외에 묻히지 않게
+  const livePaths = [...paths.values()].filter((p) => !p.retired && claims.has(p.target) && Array.isArray(p.premises) && p.link);
   const altsOn = new Map();
   for (const a of alts.values()) { const k = a.target?.path; if (!altsOn.has(k)) altsOn.set(k, []); altsOn.get(k).push(a); }
   const undercuts = [...state.defeats.values()].filter((d) => d.kind === 'undercut');
@@ -215,6 +222,7 @@ export function evaluate(state) {
         if (diff.length && !str(a?.transfer_why)) { av = av === '아니오' ? av : '보류'; why.push(`맥락 이전 판정 없음 (${diff.map((k) => `${k}: ${c.context[k]} → ${tgt.context[k]}`).join(', ')})`); }
       }
       if (o?.retired) { rv = '아니오'; why.push('전제 관측 철회됨'); }
+      else if (o) { const gone = retiredRoot(obs, pr.ref); if (gone) { rv = '아니오'; why.push(`전제 관측의 원천 ${gone} 철회됨 (I06 토대 공유 재심사)`); } }
       const evidence = o ? `${o.kind}${o.retired ? ' (철회)' : ''}` : c ? (c.retired ? '철회' : `명제 ${rv}`) : null;
       return { ref: pr.ref, role: pr.role, value: AND([av, rv]), eligibility: a ? a.value : '판정 없음', evidence, why, flags };
     });
@@ -355,7 +363,7 @@ export function independent(state, a, b, helpers, ev = evaluate(state)) {
     const claimsSeen = new Set(), obsSeen = new Set();
     const walkPath = (p) => { for (const pr of p.premises) { if (state.obs.has(pr.ref)) obsSeen.add(pr.ref); else if (state.claims.has(pr.ref) && !claimsSeen.has(pr.ref)) { claimsSeen.add(pr.ref); for (const q of ev.livePaths.filter((x) => x.target === pr.ref)) walkPath(q); } } };
     const p = state.paths.get(pid);
-    if (p) walkPath(p);
+    if (p && Array.isArray(p.premises)) walkPath(p);
     return { claims: claimsSeen, roots: helpers.foundation(state.obs, [...obsSeen]) };
   };
   const A = basis(a), B = basis(b);

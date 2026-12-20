@@ -403,6 +403,62 @@ WP('182-rebut-target-missing', 'rebut 대상 명제가 없다', 54, () => [...ba
 WP('183-path-premise-self', '결론을 자기 전제로 쓴다', 50, () => [c1(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('CLM-9001', '관측·추정')]))]);
 WP('184-override-target-missing', '없는 명제를 넘긴다', 57, () => [ev('override.add', ovr('OVR-9001', 'CLM-9999'))]);
 
+// WP3 검사 자리 보강 (mutate_checker --sites 가 찾은 빈 자리마다 하나)
+WP('185-path-premises-not-array', 'premises 가 배열이 아니다', 50, () => [...base(), ev('path.add', { ...pth('PTH-9001', 'CLM-9001', []), premises: 'OBS-9001' })]);
+WP('186-path-missing-joint-key', 'joint 키가 없다 — 없으면 null', 50, () => [...base(), ev('path.add', without(pth('PTH-9001', 'CLM-9001', ['OBS-9001']), 'joint'))]);
+WP('187-path-premise-dangling', '없는 관측을 전제로 가리킨다', 50, () => [c1(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9999']))]);
+WP('188-path-if-wrong-out-of-vocab', 'if_wrong 이 어휘 밖이다', 50, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('OBS-9001', '관측·추정', { if_wrong: '모름' })]))]);
+WP('189-assess-subject-kind-unknown', '판정 대상 종류가 어휘 밖이다', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', { kind: 'claim', path: 'PTH-9001' }, '허용'))]);
+WP('190-assess-path-missing', '없는 경로의 링크를 판정한다', 53, () => [...base(), ev('assess.add', asm('ASM-9001', sL('PTH-9999'), '적용 가능'))]);
+WP('191-undercut-target-missing', 'undercut 대상 경로가 없다', 54, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('defeat.add', { id: 'DEF-9001', kind: 'undercut', target: { path: 'PTH-9999' }, via: 'PTH-9001' })]);
+WP('192-undercut-self', '자기 링크를 자기 경로로 무효화한다', 54, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('defeat.add', { id: 'DEF-9001', kind: 'undercut', target: { path: 'PTH-9001' }, via: 'PTH-9001' })]);
+WP('193-alt-text-empty', '대안 내용이 비었다', 55, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예', { text: '' }))]);
+WP('194-alt-source-out-of-vocab', '대안 출처가 어휘 밖이다', 55, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예', { source: '자동 생성' }))]);
+WP('195-disc-alt-missing', '없는 대안을 판별한다', 56, () => [...base(), obsB(), ev('disc.add', dsc('DSC-9001', 'ALT-9999', '보류'))]);
+WP('196-disc-result-out-of-vocab', '판별 결과가 어휘 밖이다', 56, () => [...base(), obsB(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '아마 가름'))]);
+WP('197-disc-without-by', '판별자가 없다', 56, () => [...base(), obsB(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '보류', { by: '' }))]);
+WP('198-disc-numbers-malformed', '판별 수치의 sigma 가 0 이다', 56, () => [...base(), obsB(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '보류', { numbers: { delta: 1, sigma: 0 } }))]);
+
+// ── WP4 영향·과거 시점 (사례 8개, plan/WP4_IMPACT.md) ─────────────────────
+const twoPaths = () => [c1(), obsA(), obsB(), ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002'])];
+const retractA = () => ev('obs.retract', { id: 'OBS-9001', why: '고정물 — 시료 오염' });
+WX('impact-1a-I13-asof-before-retraction', 'I13 철회 전 시점의 상태가 당시 그대로 나온다', () => [c1(), obsA(), ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), retractA()],
+  { cmd: 'asof', ids: ['last-1'], field: 'claims.CLM-9001.status' }, '범위 있는 지지');
+WX('impact-1b-I13-asof-now', 'I13 철회 뒤 현재 상태', () => [c1(), obsA(), ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), retractA()],
+  { cmd: 'asof', ids: ['last'], field: 'claims.CLM-9001.status' }, '지지 없음');
+WX('impact-1c-I13-raw-kept', 'I13 철회해도 원자료는 남는다 (철회 표시만)', () => [c1(), obsA(), retractA()],
+  { cmd: 'read', id: 'OBS-9001', field: 'retired' }, true);
+WX('impact-2a-retract-independent-kept', '철회 → 독립 경로 유지: 상태 변화 없음, 막힌 경로 1, 남은 경로 1', () => [...twoPaths(), retractA()],
+  { cmd: 'impact', ids: ['last'], field: 'summary' }, { kept: 1, no_alternative: 0, review: 0 });
+WX('impact-2b-retract-surviving-path', '철회 → 남은 독립 경로가 이름으로 나온다', () => [...twoPaths(), retractA()],
+  { cmd: 'impact', ids: ['last'], field: 'surviving' }, [{ claim: 'CLM-9001', paths: ['PTH-9002'] }]);
+WX('impact-2c-no-over-propagation', '경로 하나만 막히고 상태가 그대로면 하위 주장으로 번지지 않는다', () => [...twoPaths(), c2({ layer: '효과' }), ...vetted('PTH-9003', 'CLM-9002', [pre('CLM-9001', '관측·추정')]), retractA()],
+  { cmd: 'impact', ids: ['last'], field: 'downstream' }, []);
+const lotShared = () => [c1(), ev('obs.add', measured({ id: 'OBS-9000', origin: { ...org('A'), lot: 'L1' } })),
+  ev('obs.add', measured({ id: 'OBS-9001', derived_from: ['OBS-9000'], origin: org('A') })), ev('obs.add', measured({ id: 'OBS-9002', derived_from: ['OBS-9000'], origin: org('B') })),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002']),
+  ev('obs.retract', { id: 'OBS-9000', why: '고정물 — 로트 L1 회수' })];
+WX('impact-3a-shared-foundation-no-alternative', '원천 회수 → 두 경로 모두 막힘, 독립 대안 없음', lotShared, { cmd: 'impact', ids: ['last'], field: 'no_alternative' }, ['CLM-9001']);
+WX('impact-3b-shared-foundation-named', '토대 공유로 함께 무너진 경로 쌍이 나온다', lotShared, { cmd: 'impact', ids: ['last'], field: 'shared_foundation.0.paths' }, ['PTH-9001', 'PTH-9002']);
+WX('impact-4-downstream', 'Q 가 보류로 바뀌면 Q 를 전제로 쓴 R 이 표시된다', () => [c1(), c2({ layer: '효과' }), obsA(), ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']),
+  ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')]), ev('assess.add', asm('ASM-8001', sP('PTH-9001', 'OBS-9001'), '보류', { why: '고정물 — 검량 기록 재확인 필요' }))],
+{ cmd: 'impact', ids: ['last'], field: 'downstream' }, ['CLM-9002']);
+WX('impact-5-unrelated-event-empty', '무관한 사건은 영향 목록이 비어 있다 (과잉 철회 없음)', () => [...twoPaths(), ev('claim.add', claim({ id: 'CLM-9003', text: '무관한 명제.' }))],
+  { cmd: 'impact', ids: ['last'], field: 'summary' }, { kept: 0, no_alternative: 0, review: 0 });
+const ladder = (last) => [c1({ layer: '관찰' }), c2({ layer: '효과' }), ev('claim.add', claim({ id: 'CLM-9003', layer: '기전' })), obsA(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')]), ...vetted('PTH-9003', 'CLM-9003', [pre('CLM-9002', '관측·추정')]), last];
+WX('impact-6-ceiling-drops', '맨 위 경로가 막히면 상한이 한 층 내려간다', () => ladder(ev('assess.add', asm('ASM-8001', sL('PTH-9003'), '미해결', { why: '고정물 — 인과 설계 없음' }))),
+  { cmd: 'impact', ids: ['last'], field: 'ceilings' }, [{ after: '효과', before: '기전', claim: 'CLM-9003' }]);
+WX('impact-7-new-alternative', '흉내 가능한 대안이 대조군 없이 추가되면 상한이 내려가고 영향 보고서에 나온다', () => ladder(ev('alt.add', alt('ALT-9001', 'PTH-9003', '예', { text: '매트릭스 간섭' }))),
+  { cmd: 'impact', ids: ['last'], field: 'pending.0.reasons.0.why' }, ['링크(causal): 대안 ALT-9001 미해결: 대안이 흉내 낼 수 있다 — 가를 판별 없음']);
+WX('impact-8-override-propagates', '보류를 넘기면 넘김 표시가 하위 결론까지 영향 보고서에 나온다', () => pend20(),
+  { cmd: 'impact', ids: ['last'], field: 'overrides' }, [{ by: ['OVR-9001'], claim: 'CLM-9001' }, { by: ['OVR-9001'], claim: 'CLM-9002' }]);
+
+// 판정·영향 보고서 샘플의 사건 파일 (engine/samples/make_samples.mjs 가 쓴다)
+const SAMPLES = [['enzyme', enzyme], ['lot-recall', lotShared]];
+fs.mkdirSync(path.join(ROOT, 'engine/samples'), { recursive: true });
+for (const [name, build] of SAMPLES) { asmN = 0; fs.writeFileSync(path.join(ROOT, 'engine/samples', `${name}.ops.json`), JSON.stringify({ at: '2026-12-20T02:00:00Z', ops: build() }, null, 1) + '\n'); }
+
 const write = (dir, name, obj) => { fs.mkdirSync(path.join(HERE, dir), { recursive: true }); fs.writeFileSync(path.join(HERE, dir, name + '.json'), JSON.stringify(obj, null, 1) + '\n'); };
 for (const d of ['rejections', 'accept', 'expect']) fs.rmSync(path.join(HERE, d), { recursive: true, force: true });
 for (const r of R) write('rejections', r.file, { name: r.name, expect_rule: r.rule, ported_from: r.origin ?? null, mutate: r.mutate, ...(r.env ? { env: r.env } : {}) });
