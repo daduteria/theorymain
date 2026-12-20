@@ -189,13 +189,16 @@
 
 검토 문서의 수치 인용(1–4차 표, 4차 지표)은 모두 이 보고서와 일치한다.
 
+## 8-1. 재현 감사 (2026-12-20)
+판정 커밋 `f3698a1`의 코드를 작업 폴더 밖으로 꺼내, `PYTHONHASHSEED` 0과 98765로 처음부터 두 번 다시 돌렸다. 시험 결과 JSON 5개와 준비 산출물(p4.pkl)이 모두 원 결과와 바이트 동일했다. 고정 사례 테스트는 9/9 통과, 기록 35,040개는 거부 0이었다. 범위는 같은 기계, 같은 라이브러리 판의 자기 재현이다. 다른 기계와 다른 사람의 재현은 미확인이다. → [nmr_pilot4/AUDIT.md](nmr_pilot4/AUDIT.md)
+
 ## 9. 파일 색인
 | 경로 | 내용 |
 |---|---|
 | `nmr_pilot/` | 1차: PREREG, common.py(읽기, 예측기 P1, 대안 생성), build.py, judge.py, RESULTS, WALKTHROUGH |
 | `nmr_pilot2/` | 2차: common2.py(피크 목록, 짝짓기, 겹침), rules.py, method_capability.json, fixtures, RESULTS |
 | `nmr_pilot3/` | 3차: predictor2.py(P2), common3.py(R3, 경험 겹침), criteria.json, rules3.py, build3/judge3, RESULTS |
-| `nmr_pilot4/` | 4차: common4.py(표지 시험, z 모델), build4/judge4, rules4.py, RESULTS, export/(엑셀, 보고서, 변환 스크립트) |
+| `nmr_pilot4/` | 4차: common4.py(표지 시험, z 모델), build4/judge4, rules4.py, RESULTS, AUDIT(재현 감사), export/(엑셀, 보고서, 변환 스크립트) |
 | `NMR_PRINCIPLES.md` | 분류 원리: 이성질체, 위상 관계, 확률, 동위원소 표지 |
 | `NMR_PILOTS_REPORT.md` | 이 문서 |
 
