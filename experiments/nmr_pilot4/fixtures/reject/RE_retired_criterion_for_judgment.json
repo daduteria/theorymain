@@ -1,0 +1,29 @@
+{
+ "method": {
+  "technique": "NMR",
+  "nucleus": "13C",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "candidate_role": "alternative",
+ "purpose": "judgment",
+ "criteria": [
+  {
+   "id": "PRED-P1",
+   "version": 1
+  },
+  {
+   "id": "OVERLAP",
+   "version": 1
+  }
+ ],
+ "condition": {},
+ "assumptions_unverified": [],
+ "alt_kind": "위치 이성질체",
+ "result": "가름",
+ "_expect": "R-E"
+}

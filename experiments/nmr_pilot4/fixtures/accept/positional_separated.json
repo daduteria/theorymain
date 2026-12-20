@@ -1,0 +1,36 @@
+{
+ "method": {
+  "technique": "NMR",
+  "nucleus": "13C",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "candidate_role": "alternative",
+ "purpose": "judgment",
+ "criteria": [
+  {
+   "id": "PRED-P2",
+   "version": 1
+  },
+  {
+   "id": "MATCH-M",
+   "version": 1
+  },
+  {
+   "id": "PEAKCOUNT",
+   "version": 2
+  },
+  {
+   "id": "OVERLAP",
+   "version": 2
+  }
+ ],
+ "condition": {},
+ "assumptions_unverified": [],
+ "alt_kind": "위치 이성질체",
+ "result": "가름"
+}
