@@ -1,0 +1,64 @@
+# 보고서 모음
+
+- 갱신: 2026-12-20
+- 지금까지 만든 보고서를 한곳에서 찾도록 정리한 목록이다. 파일은 원래 자리에 둔다. 문서끼리의 링크와 코드가 쓰는 경로가 깨지지 않게 하기 위해서다.
+- 처음 읽는다면 **"빠르게 읽기"** 순서를 따른다.
+
+## 빠르게 읽기 (6개)
+1. [ROADMAP](ROADMAP.md): 지금 어느 단계인지, 다음 할 일
+2. [R1–R9 반영 보고서](reviews/R1-R9_APPLIED_REPORT.md): 원문 사업계획서와 맞추고, 핵심 제품을 정한 결정(D8)
+3. [NMR 1–4차 전 과정 보고서](../experiments/NMR_PILOTS_REPORT.md): 검증 실험 전체 흐름과 결과
+4. [NMR 4차 재현 감사](../experiments/nmr_pilot4/AUDIT.md): 결과를 다시 만들 수 있는지
+5. [검토 04 대조, 결정론·씨앗 보고서](../experiments/NMR_REVIEW04_SEED_REPORT.md): 씨앗을 바꾸면 무엇이 바뀌는지, 5차 설계 검토
+6. [검증 실험 가이드북](VALIDATION_GUIDEBOOK.md): 다음 실험에 그대로 쓰는 절차
+
+---
+
+## 1. 사업·계획
+| 일자 | 보고서 | 내용 |
+|---|---|---|
+| 12-19 | [ROADMAP](ROADMAP.md) | 단계 P0–P4, 관문, 확장 X01–X12, 진행 기록 |
+| 12-19 | [작업 파트 개요](plan/00_OVERVIEW.md), [WP1–WP9](plan/) | 파트별 범위와 완료 조건 |
+| 12-19 | [비즈니스 모델](BUSINESS_MODEL.md) | 진입 시장, 캔버스, 수요 검증 계획 D0–D5 |
+| 12-19 | [핵심 엔진 K0](CORE_ENGINE.md) | 근거 커널 설계, 불변식 I01–I20 |
+| 12-19 | [결정 기록](DECISIONS.md) | 열린 결정과 내린 결정 D1–D8 |
+| 12-19 | [원자료 지도](SOURCE_MAP.md) | 받은 원자료 80개 색인 |
+
+## 2. 원문 대조·결정
+| 일자 | 보고서 | 내용 | 결론 |
+|---|---|---|---|
+| 12-19 | [원문 사업계획서 부합도](reviews/ORIGINAL_PLAN_ALIGNMENT.md) | 원문 명제 A–L 대비 나아진 점·퇴보한 점. 부록 1 에피네프린 재현 포함 | 정정안 R1–R9. 에피네프린 4개 시나리오 수치 일치(R) |
+| 12-19 | [R1–R9 반영 보고서](reviews/R1-R9_APPLIED_REPORT.md) | 정정안 적용과 D8 결정 | 핵심 제품 = 대안 × 대조군 판별 → 층별 주장 상한 |
+
+## 3. NMR 검증 실험
+### 3.1 종합
+| 일자 | 보고서 | 내용 |
+|---|---|---|
+| 12-20 | [1–4차 전 과정 보고서](../experiments/NMR_PILOTS_REPORT.md) | 왜, 어떻게, 차수별 경과, 누적 표, 정정, 외부 검토 03·04 대조, 재현 감사 요약 |
+| 12-20 | [분류 원리](../experiments/NMR_PRINCIPLES.md) | 이성질체, 위상 관계, 확률, 동위원소 표지 시험 |
+| 12-20 | [검토 04 대조, 결정론·씨앗](../experiments/NMR_REVIEW04_SEED_REPORT.md) | 무작위 위치 전수, 스레드 불변, 씨앗 민감도, 5차 설계 검토 |
+
+### 3.2 차수별
+| 차수 | 사전등록 | 결과 | 판정 | 그 밖 |
+|---|---|---|---|---|
+| 1차 | [PREREG](../experiments/nmr_pilot/PREREG.md) | [RESULTS](../experiments/nmr_pilot/RESULTS.md) | 미통과 (수행률 4.5%) | [전 과정 해설·코드 해설](../experiments/nmr_pilot/WALKTHROUGH.md) |
+| 2차 | [PREREG](../experiments/nmr_pilot2/PREREG.md) | [RESULTS](../experiments/nmr_pilot2/RESULTS.md) | 당시 기준 통과 (위험 0/49) | 사후 진단: 참 구조 6.6% 오배제 |
+| 3차 | [PREREG](../experiments/nmr_pilot3/PREREG.md) | [RESULTS](../experiments/nmr_pilot3/RESULTS.md) | 미통과 (일치 88.4%) | 수행률 47.8% |
+| 4차 | [PREREG](../experiments/nmr_pilot4/PREREG.md) | [RESULTS](../experiments/nmr_pilot4/RESULTS.md) | **통과** (일치 91.7%, 하한 90.5%, 위험 상한 4.07%) | [재현 감사](../experiments/nmr_pilot4/AUDIT.md), [엑셀 보고서](../experiments/nmr_pilot4/export/REPORT.md), [엑셀 파일](../experiments/nmr_pilot4/export/NMR4_main_B_test_results.xlsx) |
+
+### 3.3 외부 검토 대조
+| 검토 | 받은 것 | 대조 결과가 있는 곳 |
+|---|---|---|
+| AVF 프레임워크 v0.1, 평가기준 적격성 02 | 검증 틀 제안 | 새 체계로 만들지 않고 3차 규칙 R-D·R-E와 기준 등록부로 흡수 ([3차 PREREG](../experiments/nmr_pilot3/PREREG.md)) |
+| 검토 03 | 1–4차 종합 평가 | [전 과정 보고서 8절](../experiments/NMR_PILOTS_REPORT.md) |
+| 검토 04 | 분자군별 적용 범위 설계 | [보고서 8-2절](../experiments/NMR_PILOTS_REPORT.md), [결정론·씨앗 보고서](../experiments/NMR_REVIEW04_SEED_REPORT.md) |
+
+## 4. 절차
+| 일자 | 문서 | 내용 |
+|---|---|---|
+| 12-20 | [검증 실험 가이드북](VALIDATION_GUIDEBOOK.md) | 단계별 점검표, 원칙 14개, 양식, 실패 사례, 다른 분야로 옮기는 법 |
+
+## 5. 아직 보고서가 없는 것
+- 수요 검증(WP7 고객 인터뷰): 이 리포에 인터뷰 기록이 아직 없다
+- ELISA 데모(WP6), 근거 커널 구현(WP1–WP3): 착수 전
+- NMR 5차(분자군별 적용 범위): 설계 검토만 끝남, 사용자 결정 대기
