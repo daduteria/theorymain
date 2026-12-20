@@ -1,0 +1,19 @@
+{
+ "name": "없는 사전등록을 판정한다",
+ "expect_rule": 20,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0999",
+     "run": 16,
+     "verdict": "agree",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

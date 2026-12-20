@@ -1,0 +1,19 @@
+{
+ "name": "없는 명제를 고친다",
+ "expect_rule": 20,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.revise",
+    "payload": {
+     "id": "CLM-0999",
+     "revises": 6,
+     "why": "고정물",
+     "set": {}
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "name": "생성 문서를 손으로 고친다",
+ "expect_rule": 18,
+ "ported_from": "M0-19",
+ "mutate": {
+  "kind": "edit_generated",
+  "file": "data/ledger/STATUS.md"
+ }
+}

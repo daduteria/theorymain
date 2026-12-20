@@ -1,0 +1,9 @@
+{
+ "name": "번호 사전 파일을 지운다",
+ "expect_rule": 16,
+ "ported_from": null,
+ "mutate": {
+  "kind": "remove_file",
+  "path": "data/ledger/namespaces.jsonl"
+ }
+}

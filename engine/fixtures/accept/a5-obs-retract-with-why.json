@@ -1,0 +1,15 @@
+{
+ "name": "이유 있는 철회",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.retract",
+    "payload": {
+     "id": "OBS-0003",
+     "why": "고정물 — 재실행으로 대체"
+    }
+   }
+  ]
+ }
+}

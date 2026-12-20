@@ -1,0 +1,67 @@
+{
+ "name": "실측 입력 계산 값을 근사 명제의 근거로",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "simulated",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "model",
+      "dataset": null,
+      "instrument": null,
+      "lot": null,
+      "sample": null,
+      "method_class": "simulation"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0002",
+      "locator": "x"
+     },
+     "execution": {
+      "mode": "deterministic",
+      "engine": "e",
+      "engine_commit": "c",
+      "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+      "inputs_status": "measured",
+      "seed": null,
+      "replicates": 1
+     }
+    }
+   },
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "approximation",
+     "layer": null,
+     "text": "시험용 명제."
+    }
+   },
+   {
+    "kind": "evid.add",
+    "payload": {
+     "id": "EVD-9001",
+     "obs": "OBS-9001",
+     "claim": "CLM-9001",
+     "stance": "supports",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

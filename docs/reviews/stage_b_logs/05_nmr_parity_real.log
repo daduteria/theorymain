@@ -1,0 +1,23 @@
+✓ 기존 거부 RA_enantiomer_separated_by_1D13C.json: Python [R-A] · Node 레거시 [R-A] · Node 새 규칙 []
+✓ 기존 거부 RB_method_without_nucleus.json: Python [R-B] · Node 레거시 [R-B] · Node 새 규칙 []
+✓ 기존 거부 RC_assignment_used_for_alternative.json: Python [R-C] · Node 레거시 [R-C] · Node 새 규칙 []
+✓ 기존 거부 RD_method_impossible_condition_unverified.json: Python [R-D] · Node 레거시 [R-D] · Node 새 규칙 []
+✓ 기존 거부 RE_retired_criterion_for_judgment.json: Python [R-E] · Node 레거시 [R-E] · Node 새 규칙 [R-J]
+✓ 기존 수용 enantiomer_method_impossible_solvent_recorded.json: Python [] · Node 레거시 [] · Node 새 규칙 []
+✓ 기존 수용 enantiomer_pending_condition_unverified.json: Python [] · Node 레거시 [] · Node 새 규칙 []
+✓ 기존 수용 positional_separated.json: Python [] · Node 레거시 [] · Node 새 규칙 []
+✓ 기존 수용 retired_criterion_for_comparison.json: Python [] · Node 레거시 [] · Node 새 규칙 []
+✓ 새 거부 RF_unregistered_method_id.json: Python [] · Node 레거시 [] · Node 새 규칙 [R-F,R-J]
+✓ 새 거부 RG_method_spec_mismatch.json: Python [] · Node 레거시 [] · Node 새 규칙 [R-G]
+✓ 새 거부 RH_result_outside_vocab.json: Python [] · Node 레거시 [] · Node 새 규칙 [R-H]
+✓ 새 거부 RI_missing_assignment_used.json: Python [] · Node 레거시 [] · Node 새 규칙 [R-I]
+✓ 새 거부 RJ_criterion_out_of_scope.json: Python [] · Node 레거시 [] · Node 새 규칙 [R-J]
+✓ 새 거부 RJ_judgment_with_match_only.json: Python [] · Node 레거시 [] · Node 새 규칙 [R-J]
+✓ 새 수용 comparison_with_partial_criteria.json: Python [] · Node 레거시 [] · Node 새 규칙 []
+
+변조 대조: 바탕 549건 (실제 기록 97건마다 1건) × 변조 → 13176건, 두 구현 불일치 0건 · Python 이 낸 코드 분포 {"R-D":1656,"R-B":2745,"R-E":3568,"R-C":1251,"R-A":188}
+실제 기록 53200건: Python 거부 0 · 레거시 코드 불일치 0 · 새 규칙(R-F..R-J) 거부 0 {}
+결과 분포 {"true/일치":7636,"alternative/보류":23084,"alternative/가를 수 없음":7134,"alternative/가름":8106,"true/불일치":835,"alternative/판정 불가":1492,"alternative/보류(조건 미확인)":1080,"true/보류":3589,"alternative/가를 수 없음(방법상 불가)":244}
+
+고정물 16건 · 실패 0
+exit=0

@@ -1,0 +1,20 @@
+{
+ "name": "없는 실행을 판정한다",
+ "expect_rule": 36,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0001",
+     "run": 999,
+     "verdict": "agree",
+     "exploratory": true,
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

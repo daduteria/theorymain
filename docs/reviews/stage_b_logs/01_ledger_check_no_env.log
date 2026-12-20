@@ -1,0 +1,8 @@
+WARN 3
+  [규칙31] ext/EXT-0002: BIODB_ROOT 가 없어 참조 파일을 대조하지 못했다 (U)
+  [규칙31] ext/EXT-0003: BIODB_ROOT 가 없어 참조 파일을 대조하지 못했다 (U)
+  [규칙31] ext/EXT-0004: NMRSHIFTDB_ROOT 가 없어 참조 파일을 대조하지 못했다 (U)
+
+사건 15 · 명제 2 · 관측 4 (measured 1, hypothetical 3) · 근거 연결 2 · 외부 4 · 사전등록 1 · 실행 1
+error 0 · warn 3
+exit=0

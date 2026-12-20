@@ -1,0 +1,12 @@
+{
+ "name": "끝 해시의 원장 이름을 바꾼다",
+ "expect_rule": 14,
+ "ported_from": null,
+ "mutate": {
+  "kind": "edit_json",
+  "path": "data/ledger/head.json",
+  "set": {
+   "ledger": "other"
+  }
+ }
+}

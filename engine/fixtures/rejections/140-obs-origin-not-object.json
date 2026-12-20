@@ -1,0 +1,34 @@
+{
+ "name": "origin 이 객체가 아니다",
+ "expect_rule": 42,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": "lab-A",
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     }
+    }
+   }
+  ]
+ }
+}

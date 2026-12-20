@@ -1,0 +1,20 @@
+{
+ "name": "판정 verdict 가 어휘 밖",
+ "expect_rule": 36,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0001",
+     "run": 14,
+     "verdict": "probably",
+     "exploratory": true,
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

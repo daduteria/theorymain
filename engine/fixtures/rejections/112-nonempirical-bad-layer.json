@@ -1,0 +1,19 @@
+{
+ "name": "가설에 어휘 밖 층",
+ "expect_rule": 40,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "hypothesis",
+     "layer": "해석",
+     "text": "시험용 명제."
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "name": "원자료 하나에서 파생 둘 — 독립 원천은 1개",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "lab-A",
+      "dataset": "ds-1",
+      "instrument": null,
+      "lot": null,
+      "sample": "s-1",
+      "method_class": "assay"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     },
+     "derived_from": [
+      "OBS-0001"
+     ]
+    }
+   },
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9002",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "lab-A",
+      "dataset": "ds-1",
+      "instrument": null,
+      "lot": null,
+      "sample": "s-1",
+      "method_class": "assay"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     },
+     "derived_from": [
+      "OBS-0001"
+     ]
+    }
+   }
+  ]
+ },
+ "query": {
+  "cmd": "foundation",
+  "ids": [
+   "OBS-9001",
+   "OBS-9002"
+  ]
+ },
+ "expect": {
+  "roots": [
+   "OBS-0001"
+  ],
+  "independent": {
+   "known": 1,
+   "max": 1,
+   "min": 1,
+   "unknown": 0
+  }
+ }
+}

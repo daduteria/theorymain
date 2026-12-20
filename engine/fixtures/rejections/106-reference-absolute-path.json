@@ -1,0 +1,25 @@
+{
+ "name": "참조 path 가 절대 경로",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "ext.add",
+    "payload": {
+     "id": "EXT-9001",
+     "mode": "reference",
+     "repo": "r",
+     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "path": "/etc/passwd",
+     "sha256": "e346432021b04179518d9614f3560ccd71354a4ee101ddcb893d6959a9d6301c",
+     "root_env": "X_ROOT"
+    }
+   }
+  ]
+ },
+ "env": {
+  "X_ROOT": "${W}/ref"
+ }
+}

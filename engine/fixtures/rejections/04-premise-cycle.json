@@ -1,0 +1,56 @@
+{
+ "name": "전제가 서로를 가리켜 순환한다",
+ "expect_rule": 3,
+ "ported_from": "M0-04",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "empirical",
+     "layer": "관찰",
+     "text": "시험용 명제.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     },
+     "premises": [
+      "CLM-9002"
+     ]
+    }
+   },
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9002",
+     "type": "empirical",
+     "layer": "관찰",
+     "text": "시험용 명제.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     },
+     "premises": [
+      "CLM-9001"
+     ]
+    }
+   }
+  ]
+ }
+}

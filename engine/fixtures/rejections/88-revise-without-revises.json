@@ -1,0 +1,18 @@
+{
+ "name": "revises(대상 seq) 없이 고친다",
+ "expect_rule": 20,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.revise",
+    "payload": {
+     "id": "CLM-0001",
+     "why": "고정물",
+     "set": {}
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "name": "seq 를 하나 건너뛴다 (사슬은 맞게)",
+ "expect_rule": 13,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.retract",
+    "payload": {
+     "id": "OBS-0003",
+     "why": "고정물"
+    },
+    "seq_skip": true
+   }
+  ]
+ }
+}

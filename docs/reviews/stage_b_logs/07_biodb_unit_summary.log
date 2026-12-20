@@ -1,0 +1,4 @@
+# tests 572
+# pass 572
+# fail 0
+make-bio-database fb53c5f: node --test tests/*.test.mjs (전체 이력 복제, 2026-12-20)

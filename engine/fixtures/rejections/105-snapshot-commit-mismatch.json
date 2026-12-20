@@ -1,0 +1,31 @@
+{
+ "name": "스냅샷 안의 commit 이 사건과 다르다",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "multi",
+  "steps": [
+   {
+    "kind": "write_file",
+    "path": "data/ledger/ext/EXT-9001.json",
+    "content": "{\"source\":{\"commit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"files\":{}}\n"
+   },
+   {
+    "kind": "append",
+    "events": [
+     {
+      "kind": "ext.add",
+      "payload": {
+       "id": "EXT-9001",
+       "mode": "snapshot",
+       "repo": "r",
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "data/ledger/ext/EXT-9001.json",
+       "sha256": "c5b3dbdd5d24999eba34000f0da632a3cd68ca55d29df194aae539184542adb0"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

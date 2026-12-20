@@ -1,0 +1,16 @@
+{
+ "name": "알 수 없는 사건 종류를 사슬에 맞게 끼운다",
+ "expect_rule": 13,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.delete",
+    "payload": {
+     "id": "CLM-0001"
+    }
+   }
+  ]
+ }
+}

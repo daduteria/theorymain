@@ -1,0 +1,17 @@
+{
+ "name": "없는 관측을 철회한다",
+ "expect_rule": 20,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.retract",
+    "payload": {
+     "id": "OBS-0999",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

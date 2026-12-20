@@ -1,0 +1,20 @@
+{
+ "name": "근거 번호 모양이 사전에 없다",
+ "expect_rule": 16,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "evid.add",
+    "payload": {
+     "id": "EV-1",
+     "obs": "OBS-0001",
+     "claim": "CLM-0001",
+     "stance": "supports",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

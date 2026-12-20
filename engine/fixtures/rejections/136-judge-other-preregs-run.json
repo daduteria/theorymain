@@ -1,0 +1,50 @@
+{
+ "name": "다른 사전등록의 실행으로 판정한다",
+ "expect_rule": 36,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.add",
+    "payload": {
+     "id": "PRE-9003",
+     "target": "CLM-0002",
+     "kind": "computational",
+     "question": "고정물",
+     "engine": "e",
+     "criteria": {
+      "metric": "cAMP_final",
+      "op": ">=",
+      "threshold": 1000,
+      "unit": "u"
+     },
+     "blind": {
+      "achieved": true
+     }
+    }
+   },
+   {
+    "kind": "run.add",
+    "payload": {
+     "prereg": "PRE-9003",
+     "engine": "e",
+     "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+     "output": {
+      "cAMP_final": 2297
+     }
+    }
+   },
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0001",
+     "run": 17,
+     "verdict": "agree",
+     "exploratory": true,
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

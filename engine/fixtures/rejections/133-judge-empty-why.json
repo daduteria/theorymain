@@ -1,0 +1,20 @@
+{
+ "name": "판정 why 가 비었다",
+ "expect_rule": 36,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0001",
+     "run": 14,
+     "verdict": "agree",
+     "exploratory": true,
+     "why": ""
+    }
+   }
+  ]
+ }
+}

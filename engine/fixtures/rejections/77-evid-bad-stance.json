@@ -1,0 +1,20 @@
+{
+ "name": "어휘 밖 stance",
+ "expect_rule": 48,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "evid.add",
+    "payload": {
+     "id": "EVD-9001",
+     "obs": "OBS-0001",
+     "claim": "CLM-0001",
+     "stance": "maybe",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

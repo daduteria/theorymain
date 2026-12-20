@@ -1,0 +1,29 @@
+{
+ "name": "가상 값을 근사 명제의 근거로 건다",
+ "expect_rule": 44,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "approximation",
+     "layer": null,
+     "text": "시험용 명제."
+    }
+   },
+   {
+    "kind": "evid.add",
+    "payload": {
+     "id": "EVD-9001",
+     "obs": "OBS-0004",
+     "claim": "CLM-9001",
+     "stance": "supports",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

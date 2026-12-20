@@ -1,0 +1,19 @@
+{
+ "name": "경험적 주장에 context 가 없다",
+ "expect_rule": 40,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "empirical",
+     "layer": "관찰",
+     "text": "시험용 명제."
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "name": "끝 해시 파일을 지운다",
+ "expect_rule": 14,
+ "ported_from": "M0-15",
+ "mutate": {
+  "kind": "remove_head"
+ }
+}

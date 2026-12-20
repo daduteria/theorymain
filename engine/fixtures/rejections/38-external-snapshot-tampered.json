@@ -1,0 +1,11 @@
+{
+ "name": "동결한 외부 스냅샷을 몰래 고친다",
+ "expect_rule": 31,
+ "ported_from": "M0-38",
+ "mutate": {
+  "kind": "edit_external",
+  "path": "data/ledger/ext/EXT-0001.json",
+  "find": "원리상 불가",
+  "replace": "가름"
+ }
+}

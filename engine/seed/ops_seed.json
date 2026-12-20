@@ -1,0 +1,439 @@
+{
+ "at": "2026-12-20T00:00:00Z",
+ "ops": [
+  {
+   "kind": "ext.add",
+   "payload": {
+    "id": "EXT-0001",
+    "mode": "snapshot",
+    "repo": "daduteria/theorymain",
+    "commit": "f3698a1e8e53ca204b11d2854293380177a20812",
+    "path": "data/ledger/ext/EXT-0001.json",
+    "sha256": "1d4cfddd84876b09685d1628d74e5fbb7e42c88b7e15d77e3f4cf705fb02127a",
+    "why": "NMR 4차 방법 능력 표와 기준 등록부를 판정 시점 판으로 동결"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "ext.add",
+   "payload": {
+    "id": "EXT-0002",
+    "mode": "reference",
+    "repo": "https://github.com/Duckiteat/make-bio-database",
+    "commit": "fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+    "path": "examples/scenarios/gtp-regeneration-hypothetical.json",
+    "sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+    "root_env": "BIODB_ROOT",
+    "why": "라이선스 확인 전 — 복사하지 않고 고정 커밋 파일 해시만 기록 (D3 ④)"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "ext.add",
+   "payload": {
+    "id": "EXT-0003",
+    "mode": "reference",
+    "repo": "https://github.com/Duckiteat/make-bio-database",
+    "commit": "fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+    "path": "examples/scenarios/stochastic-birth-death-hypothetical.json",
+    "sha256": "1dde07c83f7bda6c8a2a309884d8666be9d6d1a5ded3fd23322b0fd33c247012",
+    "root_env": "BIODB_ROOT",
+    "why": "라이선스 확인 전 — 복사하지 않고 고정 커밋 파일 해시만 기록 (D3 ④)"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "ext.add",
+   "payload": {
+    "id": "EXT-0004",
+    "mode": "reference",
+    "repo": "nmrshiftdb2",
+    "commit": null,
+    "retrieved": "2026-12-19",
+    "url": "https://sourceforge.net/projects/nmrshiftdb2/files/data/nmrshiftdb2withsignals.sd/download",
+    "path": "nmrshiftdb2withsignals.sd",
+    "sha256": "0e86688360e23c88ccf0eb82a1251315fa57ec6f5b376dc8886f3311793a0afe",
+    "root_env": "NMRSHIFTDB_ROOT",
+    "why": "NMR 1–4차가 쓴 같은 파일 (NMR_PILOTS_REPORT 의 sha256 과 같음). 받은 날짜는 이 사본의 파일 시각"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "obs.add",
+   "payload": {
+    "id": "OBS-0001",
+    "kind": "measured",
+    "quantity": "13C 화학적 이동 목록 (원자별)",
+    "value": [
+     {
+      "shift_ppm": 27.7,
+      "multiplicity": "Q",
+      "atom": 6
+     },
+     {
+      "shift_ppm": 54.3,
+      "multiplicity": "D",
+      "atom": 0
+     },
+     {
+      "shift_ppm": 83.9,
+      "multiplicity": "S",
+      "atom": 2
+     },
+     {
+      "shift_ppm": 163.5,
+      "multiplicity": "S",
+      "atom": 4
+     },
+     {
+      "shift_ppm": 83.9,
+      "multiplicity": "S",
+      "atom": 5
+     },
+     {
+      "shift_ppm": 27.7,
+      "multiplicity": "Q",
+      "atom": 9
+     },
+     {
+      "shift_ppm": 27.7,
+      "multiplicity": "Q",
+      "atom": 8
+     },
+     {
+      "shift_ppm": 27.7,
+      "multiplicity": "Q",
+      "atom": 7
+     },
+     {
+      "shift_ppm": 27.7,
+      "multiplicity": "Q",
+      "atom": 3
+     },
+     {
+      "shift_ppm": 163.5,
+      "multiplicity": "S",
+      "atom": 1
+     },
+     {
+      "shift_ppm": 27.7,
+      "multiplicity": "Q",
+      "atom": 10
+     }
+    ],
+    "unit": "ppm",
+    "uncertainty": {
+     "kind": "none_reported",
+     "basis": "레코드에 불확실성 없음. 값은 소수 첫째 자리까지 기록됨"
+    },
+    "conditions": {
+     "solvent": null,
+     "temperature_K": null,
+     "field_MHz": null,
+     "assignment_method": null
+    },
+    "origin": {
+     "group": null,
+     "dataset": "nmrshiftdb2withsignals",
+     "instrument": null,
+     "lot": null,
+     "sample": "nmrshiftdb2:20026468",
+     "method_class": "1D-13C"
+    },
+    "version": "nmrshiftdb2withsignals.sd sha256:0e86688360e23c88ccf0eb82a1251315fa57ec6f5b376dc8886f3311793a0afe",
+    "scope": {
+     "applies_to": "nmrshiftdb2 레코드 20026468 (InChIKey TUMZMHLPNBEBQU-UHFFFAOYSA-N) 의 이 스펙트럼",
+     "not_for": [
+      "용매·온도 의존 해석 (조건 미보고)"
+     ]
+    },
+    "source": {
+     "ext": "EXT-0004",
+     "locator": "nmrshiftdb2 ID 20026468 / Spectrum 13C 0"
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "claim.add",
+   "payload": {
+    "id": "CLM-0001",
+    "type": "empirical",
+    "layer": "판독값",
+    "text": "nmrshiftdb2 레코드 20026468 의 13C 스펙트럼에는 서로 다른 이동값 4개(27.7, 54.3, 83.9, 163.5 ppm)가 기록돼 있다.",
+    "context": {
+     "대상": "nmrshiftdb2:20026468",
+     "종": null,
+     "시료_매트릭스": null,
+     "기기": null,
+     "방법": "1D-13C",
+     "시간": null,
+     "조건": null,
+     "관심량": "13C 화학적 이동",
+     "용도": "판독값 확인"
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "evid.add",
+   "payload": {
+    "id": "EVD-0001",
+    "obs": "OBS-0001",
+    "claim": "CLM-0001",
+    "stance": "supports",
+    "why": "레코드의 피크 목록을 그대로 읽음 (판독값 층 — 구조 동정은 주장하지 않는다)"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "obs.add",
+   "payload": {
+    "id": "OBS-0002",
+    "kind": "hypothetical",
+    "quantity": "cAMP@세포질 60 s 시점 분자 수 (D000039|cytosol)",
+    "value": 2297.2016655270554,
+    "unit": "분자 수",
+    "uncertainty": null,
+    "conditions": {
+     "t_end_s": 60,
+     "dt_s": 0.001,
+     "reservoirs": "finite(기본)"
+    },
+    "origin": {
+     "group": "make-bio-database",
+     "dataset": "gtp-regeneration-hypothetical.json@fb53c5f",
+     "instrument": null,
+     "lot": null,
+     "sample": null,
+     "method_class": "kinetic-simulation"
+    },
+    "version": "make-bio-database@fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+    "scope": {
+     "applies_to": "시뮬레이션 모형 안의 값 — 대상 D000051, 시나리오 gtp-regeneration-hypothetical.json",
+     "not_for": [
+      "실측값 대체",
+      "경험적 주장의 근거"
+     ],
+     "input_origin_count": {
+      "unrecorded": 14,
+      "assumed": 7
+     }
+    },
+    "source": {
+     "ext": "EXT-0002",
+     "locator": "examples/scenarios/gtp-regeneration-hypothetical.json"
+    },
+    "execution": {
+     "mode": "deterministic",
+     "engine": "make-bio-database core.simulateRate",
+     "engine_commit": "fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+     "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+     "db_sha256": "81f072882fe8467dbe40b5607d74c61979fbe95481bf7443bed45fdd4a16b1fe",
+     "inputs_status": "mixed",
+     "seed": null,
+     "replicates": 1,
+     "params": {
+      "target": "D000051",
+      "t_end": 60,
+      "dt": 0.001
+     }
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "obs.add",
+   "payload": {
+    "id": "OBS-0003",
+    "kind": "hypothetical",
+    "quantity": "GTP@세포질 저장소 60 s 시점 양 (D000035|cytosol)",
+    "value": 15.25642583440522,
+    "unit": "분자 수",
+    "uncertainty": null,
+    "conditions": {
+     "t_end_s": 60,
+     "dt_s": 0.001,
+     "reservoirs": "finite(기본)"
+    },
+    "origin": {
+     "group": "make-bio-database",
+     "dataset": "gtp-regeneration-hypothetical.json@fb53c5f",
+     "instrument": null,
+     "lot": null,
+     "sample": null,
+     "method_class": "kinetic-simulation"
+    },
+    "version": "make-bio-database@fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+    "scope": {
+     "applies_to": "시뮬레이션 모형 안의 값 — 대상 D000051, 시나리오 gtp-regeneration-hypothetical.json",
+     "not_for": [
+      "실측값 대체",
+      "경험적 주장의 근거"
+     ],
+     "input_origin_count": {
+      "unrecorded": 14,
+      "assumed": 7
+     }
+    },
+    "source": {
+     "ext": "EXT-0002",
+     "locator": "examples/scenarios/gtp-regeneration-hypothetical.json"
+    },
+    "execution": {
+     "mode": "deterministic",
+     "engine": "make-bio-database core.simulateRate",
+     "engine_commit": "fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+     "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+     "db_sha256": "81f072882fe8467dbe40b5607d74c61979fbe95481bf7443bed45fdd4a16b1fe",
+     "inputs_status": "mixed",
+     "seed": null,
+     "replicates": 1,
+     "params": {
+      "target": "D000051",
+      "t_end": 60,
+      "dt": 0.001
+     }
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "obs.add",
+   "payload": {
+    "id": "OBS-0004",
+    "kind": "hypothetical",
+    "quantity": "D000165|nucleoplasm 끝 시점 분자 수 분포",
+    "value": {
+     "mean": 38.8,
+     "min": 25,
+     "max": 48,
+     "n": 5,
+     "values": [
+      48,
+      42,
+      42,
+      37,
+      25
+     ]
+    },
+    "unit": "분자 수",
+    "uncertainty": {
+     "kind": "distribution",
+     "sd": 8.64291617453276,
+     "basis": "궤적 5개의 표본 표준편차 (seed 20261009)"
+    },
+    "conditions": {
+     "t_end": 7200,
+     "commitment": false
+    },
+    "origin": {
+     "group": "make-bio-database",
+     "dataset": "stochastic-birth-death-hypothetical.json@fb53c5f",
+     "instrument": null,
+     "lot": null,
+     "sample": null,
+     "method_class": "kinetic-simulation"
+    },
+    "version": "make-bio-database@fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+    "scope": {
+     "applies_to": "시뮬레이션 모형 안의 값 — 대상 D000174, 시나리오 stochastic-birth-death-hypothetical.json",
+     "not_for": [
+      "실측값 대체",
+      "경험적 주장의 근거"
+     ],
+     "input_origin_count": {
+      "unrecorded": 1,
+      "assumed": 3,
+      "abstracted": 3
+     }
+    },
+    "source": {
+     "ext": "EXT-0003",
+     "locator": "examples/scenarios/stochastic-birth-death-hypothetical.json"
+    },
+    "execution": {
+     "mode": "stochastic",
+     "engine": "make-bio-database orchestrator.runEnsemble (rust)",
+     "engine_commit": "fb53c5f4ab3f25c74d7d0ffea942b9be047e2e2d",
+     "input_sha256": "1dde07c83f7bda6c8a2a309884d8666be9d6d1a5ded3fd23322b0fd33c247012",
+     "db_sha256": "81f072882fe8467dbe40b5607d74c61979fbe95481bf7443bed45fdd4a16b1fe",
+     "inputs_status": "mixed",
+     "seed": 20261009,
+     "replicates": 5,
+     "params": {
+      "target": "D000174",
+      "species": "D000165|nucleoplasm",
+      "t_end": 7200,
+      "trajectories": "0..4"
+     }
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "claim.add",
+   "payload": {
+    "id": "CLM-0002",
+    "type": "hypothesis",
+    "text": "GTP 재생 공급이 있는 가상 시나리오에서, 이 모형은 60 s 동안 cAMP 를 시작값(1000)보다 많이 쌓는다."
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "evid.add",
+   "payload": {
+    "id": "EVD-0002",
+    "obs": "OBS-0002",
+    "claim": "CLM-0002",
+    "stance": "supports",
+    "why": "모형 안 결정론 실행 값. 입력 기원 assumed 7 · unrecorded 14 — 가상이므로 가설의 근거로만 건다"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "prereg.add",
+   "payload": {
+    "id": "PRE-0001",
+    "kind": "computational",
+    "target": "CLM-0002",
+    "question": "GTP 재생 시나리오 60 s 끝에서 cAMP 분자 수가 1000 이상인가",
+    "engine": "make-bio-database core.simulateRate @fb53c5f",
+    "criteria": {
+     "metric": "cAMP_final",
+     "op": ">=",
+     "threshold": 1000,
+     "unit": "분자 수"
+    },
+    "blind": {
+     "achieved": false,
+     "why": "단계 A 감사(2026-12-19)에서 같은 실행의 cAMP 2297.20 을 이미 보았다 — 탐색으로만 판정한다"
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "run.add",
+   "payload": {
+    "prereg": "PRE-0001",
+    "engine": "make-bio-database core.simulateRate @fb53c5f",
+    "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+    "output": {
+     "cAMP_final": 2297.2016655270554
+    }
+   },
+   "at": "2026-12-20T00:00:00Z"
+  },
+  {
+   "kind": "prereg.judge",
+   "payload": {
+    "id": "PRE-0001",
+    "run": 14,
+    "verdict": "agree",
+    "exploratory": true,
+    "why": "cAMP_final 2297.20 ≥ 1000. 가려지지 않은 사전등록이라 검증이 아니라 탐색이다"
+   },
+   "at": "2026-12-20T00:00:00Z"
+  }
+ ]
+}

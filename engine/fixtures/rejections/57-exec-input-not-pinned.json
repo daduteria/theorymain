@@ -1,0 +1,50 @@
+{
+ "name": "계산 입력 해시가 어느 외부 자료와도 맞지 않는다",
+ "expect_rule": 41,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "hypothetical",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "model",
+      "dataset": null,
+      "instrument": null,
+      "lot": null,
+      "sample": null,
+      "method_class": "simulation"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0002",
+      "locator": "x"
+     },
+     "execution": {
+      "mode": "deterministic",
+      "engine": "e",
+      "engine_commit": "c",
+      "input_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "inputs_status": "assumed",
+      "seed": null,
+      "replicates": 1
+     }
+    }
+   }
+  ]
+ }
+}

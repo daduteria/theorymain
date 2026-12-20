@@ -1,0 +1,9 @@
+{
+ "name": "줄을 정준 직렬화가 아닌 모양으로 바꾼다",
+ "expect_rule": 13,
+ "ported_from": "M0-13",
+ "mutate": {
+  "kind": "non_canonical",
+  "index": 5
+ }
+}

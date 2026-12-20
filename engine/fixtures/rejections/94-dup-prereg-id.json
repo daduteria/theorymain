@@ -1,0 +1,29 @@
+{
+ "name": "사전등록 번호 재사용",
+ "expect_rule": 1,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.add",
+    "payload": {
+     "id": "PRE-0001",
+     "target": "CLM-0002",
+     "kind": "computational",
+     "question": "고정물",
+     "engine": "e",
+     "criteria": {
+      "metric": "cAMP_final",
+      "op": ">=",
+      "threshold": 1000,
+      "unit": "u"
+     },
+     "blind": {
+      "achieved": true
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "name": "계산 사전등록에 engine 이 없다",
+ "expect_rule": 34,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.add",
+    "payload": {
+     "id": "PRE-9003",
+     "target": "CLM-0002",
+     "kind": "computational",
+     "question": "고정물",
+     "criteria": {
+      "metric": "cAMP_final",
+      "op": ">=",
+      "threshold": 1000,
+      "unit": "u"
+     },
+     "blind": {
+      "achieved": true
+     }
+    }
+   }
+  ]
+ }
+}

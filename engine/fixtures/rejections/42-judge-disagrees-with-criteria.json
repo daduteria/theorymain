@@ -1,0 +1,20 @@
+{
+ "name": "기준이 일치라고 말하는데 판정자가 모순이라고 적는다",
+ "expect_rule": 37,
+ "ported_from": "M0-42",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0001",
+     "run": 14,
+     "verdict": "contradict",
+     "exploratory": true,
+     "why": "고정물 — 관측 2297 ≥ 1000 인데 모순이라 적음"
+    }
+   }
+  ]
+ }
+}

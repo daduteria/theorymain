@@ -63,7 +63,7 @@ M0 47개 중 도메인 중립인 **21개**를 옮긴다.
 
 **권장 판단 방법:** WP1 착수 전에 `obs_compare.js`, `assay_audit.js`, `claims.js`가 make-bio-database의 DB 형식 없이 순수 함수로 호출되는지 확인한다(반나절). 호출되면 ④, 아니면 ①로 가고 필요한 계산만 옮긴다. 확인 결과를 DECISIONS D3에 적고 사용자가 정한다.
 
-**④안이면 달라지는 것:** `engine/vendor/biodb/`에 고정 커밋 `fb53c5f`의 해당 파일을 복사하고 출처를 기록한다. 복사한 파일의 원래 테스트도 함께 가져와 `engine/test.mjs`에서 돌린다.
+**④안이면 달라지는 것:** ~~`engine/vendor/biodb/`에 고정 커밋 `fb53c5f`의 해당 파일을 복사~~ → **2026-12-20 사용자 결정으로 대체:** 라이선스 확인 전까지 복사하지 않는다. `engine/adapters/biodb/biodb.mjs`가 곁에 둔 고정 커밋 사본(`BIODB_ROOT`)을 확인한 뒤 require 해 부른다. 원래 테스트는 저쪽 저장소에서 그대로 돌린다(572개 중 570 통과, 얕은 복제에서만 2개 실패).
 
 ## 산출물
 ```
@@ -77,12 +77,12 @@ engine/SCHEMA.md           사건 종류와 규칙 번호표
 ```
 
 ## 작업 단계
-- [ ] 포크한 원본 커밋 해시를 기록한다 (`awesome-galileo` 9d7edbd).
-- [ ] 걷어낼 규칙과 칸을 지우고, 규칙 번호를 새로 매긴다. 옛 번호 → 새 번호 대응표를 남긴다.
-- [ ] 21개 거부 사례를 새 사건 형식으로 옮긴다.
-- [ ] 빈 원장 + 시드 사건 몇 개로 `check`가 통과하는지 본다.
-- [ ] `test.mjs`에 기대 상태 사례(`expect/`) 실행 경로를 추가한다. WP2–WP4가 쓴다.
-- [ ] CI 설정(M0의 `.github/workflows/check.yml`)을 옮긴다.
+- [x] 포크한 원본 커밋 해시를 기록한다 (`awesome-galileo` 9d7edbd). → `engine/ledger.mjs` 머리말, `engine/SCHEMA.md` 1절
+- [x] 걷어낼 규칙과 칸을 지우고, 규칙 번호를 새로 매긴다. 옛 번호 → 새 번호 대응표를 남긴다. → 이식 규칙은 M0 번호 유지(대응 = 항등), 새 규칙 40번부터. `engine/SCHEMA.md` 4절
+- [x] 21개 거부 사례를 새 사건 형식으로 옮긴다. → `engine/fixtures/rejections/` (`ported_from` 칸)
+- [x] 빈 원장 + 시드 사건 몇 개로 `check`가 통과하는지 본다. → 씨앗 15사건, error 0
+- [x] `test.mjs`에 기대 상태 사례(`expect/`) 실행 경로를 추가한다. WP2–WP4가 쓴다. → 기대 4·수용 5
+- [x] CI 설정(M0의 `.github/workflows/check.yml`)을 옮긴다. → `.github/workflows/engine-check.yml` (GitHub에서 실행 여부는 U)
 
 ## 완료 조건
 - `node engine/test.mjs` → 거부 21/21, 규칙마다 실제로 그 규칙에 걸리는 사례가 있다.
@@ -96,5 +96,5 @@ engine/SCHEMA.md           사건 종류와 규칙 번호표
 | 두 커널이 따로 진화한다 | 포크 원본 해시를 기록한다. 공통 부분(canon, 사슬)은 나중에 공유 모듈로 뺄 수 있다 |
 
 ## 결정
-- **D3:** 재검토 중. 위 "권장 판단 방법"의 확인 결과로 ①과 ④ 중에서 정한다.
+- **D3:** 결정됨 (2026-12-20) ④, 복사 없이 고정 커밋 참조 호출. 단계 B 결과는 [STAGE_B_REPORT](../reviews/STAGE_B_REPORT.md).
 - **D2:** 엔진을 둘 리포. 새 리포가 생기기 전에는 이 브랜치 `engine/`에서 시작하고, 나중에 이력째 옮긴다.

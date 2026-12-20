@@ -1,0 +1,22 @@
+{
+ "name": "외부 자료 repo 가 비었다",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "ext.add",
+    "payload": {
+     "id": "EXT-9001",
+     "mode": "reference",
+     "repo": "",
+     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "path": "a.json",
+     "sha256": "e346432021b04179518d9614f3560ccd71354a4ee101ddcb893d6959a9d6301c",
+     "root_env": "X_ROOT"
+    }
+   }
+  ]
+ }
+}

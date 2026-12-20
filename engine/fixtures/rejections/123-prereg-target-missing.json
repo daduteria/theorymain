@@ -1,0 +1,29 @@
+{
+ "name": "없는 대상을 사전등록한다",
+ "expect_rule": 34,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.add",
+    "payload": {
+     "id": "PRE-9003",
+     "target": "CLM-0999",
+     "kind": "computational",
+     "question": "고정물",
+     "engine": "e",
+     "criteria": {
+      "metric": "cAMP_final",
+      "op": ">=",
+      "threshold": 1000,
+      "unit": "u"
+     },
+     "blind": {
+      "achieved": true
+     }
+    }
+   }
+  ]
+ }
+}

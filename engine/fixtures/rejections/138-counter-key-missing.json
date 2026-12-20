@@ -1,0 +1,12 @@
+{
+ "name": "쓰인 번호의 카운터 칸이 없다",
+ "expect_rule": 15,
+ "ported_from": null,
+ "mutate": {
+  "kind": "edit_json",
+  "path": "data/ledger/meta.json",
+  "unset": [
+   "next.OBS"
+  ]
+ }
+}

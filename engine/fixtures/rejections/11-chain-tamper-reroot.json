@@ -1,0 +1,9 @@
+{
+ "name": "중간 줄 내용과 root 를 함께 바꾼다",
+ "expect_rule": 13,
+ "ported_from": "M0-11",
+ "mutate": {
+  "kind": "tamper_line_reroot",
+  "index": 5
+ }
+}

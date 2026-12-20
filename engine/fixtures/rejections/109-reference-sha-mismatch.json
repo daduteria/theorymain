@@ -1,0 +1,35 @@
+{
+ "name": "참조 사본이 고정한 판과 다르다",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "multi",
+  "steps": [
+   {
+    "kind": "write_file",
+    "path": "ref/a.json",
+    "content": "{\"a\":2}\n"
+   },
+   {
+    "kind": "append",
+    "events": [
+     {
+      "kind": "ext.add",
+      "payload": {
+       "id": "EXT-9001",
+       "mode": "reference",
+       "repo": "r",
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "a.json",
+       "sha256": "e346432021b04179518d9614f3560ccd71354a4ee101ddcb893d6959a9d6301c",
+       "root_env": "X_ROOT"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "env": {
+  "X_ROOT": "${W}/ref"
+ }
+}

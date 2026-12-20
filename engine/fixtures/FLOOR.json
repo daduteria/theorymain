@@ -1,0 +1,9 @@
+{
+ "_설명": "바닥값 — 시험을 약화하면(고정물 삭제·규칙 완화) 여기서 빨개진다. 낮추려면 이 파일을 고치는 커밋이 눈에 보여야 한다. max_collateral 은 기대 규칙 외 다른 규칙이 함께 걸리는 거부 고정물의 최대 수(12-chain-drop-line 은 줄을 지우면 끝 해시·근거 연결도 깨지므로 본질적).",
+ "rejections": 121,
+ "ported_from_m0": 21,
+ "rules_biting": 23,
+ "accept": 5,
+ "expect": 7,
+ "max_collateral": 1
+}

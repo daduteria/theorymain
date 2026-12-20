@@ -1,0 +1,22 @@
+{
+ "name": "외부 자료 sha256 이 64자리가 아니다",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "ext.add",
+    "payload": {
+     "id": "EXT-9001",
+     "mode": "reference",
+     "repo": "r",
+     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "path": "a.json",
+     "sha256": "abc",
+     "root_env": "X_ROOT"
+    }
+   }
+  ]
+ }
+}

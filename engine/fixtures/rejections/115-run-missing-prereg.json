@@ -1,0 +1,21 @@
+{
+ "name": "없는 사전등록의 실행",
+ "expect_rule": 35,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "run.add",
+    "payload": {
+     "prereg": "PRE-0999",
+     "engine": "e",
+     "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+     "output": {
+      "cAMP_final": 2297
+     }
+    }
+   }
+  ]
+ }
+}

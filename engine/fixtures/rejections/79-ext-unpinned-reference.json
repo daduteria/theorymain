@@ -1,0 +1,22 @@
+{
+ "name": "판을 고정하지 않은 참조",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "ext.add",
+    "payload": {
+     "id": "EXT-9001",
+     "mode": "reference",
+     "repo": "r",
+     "commit": "main",
+     "path": "a.json",
+     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "root_env": "X_ROOT"
+    }
+   }
+  ]
+ }
+}

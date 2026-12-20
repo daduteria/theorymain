@@ -1,0 +1,15 @@
+name: engine-check
+on: [push, pull_request]
+jobs:
+  k0:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: 원장 검사 (사슬 · 규칙 · 생성물 최신)
+        run: node engine/ledger.mjs check
+      - name: 거부 · 수용 · 기대 고정물
+        run: node engine/test.mjs
+      - name: NMR 계약 — Python rules4 와 대조 (고정물·변조, 실제 기록 없이)
+        run: node engine/verify/nmr_parity.mjs

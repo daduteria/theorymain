@@ -1,0 +1,21 @@
+{
+ "_설명": "기준별 적용 범위와 판정에 필요한 칸 (R-J). 등급 D: criteria.json 의 rule 문장과 judge4.py 가 기준을 인용하는 방식에서 옮겼다. 문헌 대조 없음. 등록부(EXT-0001 스냅샷)는 고치지 않고 이 파일을 곁에 둔다.",
+ "source": {"registry": "EXT-0001 (experiments/nmr_pilot4/criteria.json @f3698a1)", "derived_from": ["criteria.json rule 문장", "judge4.py Config.cites / judge_one 의 거울상 분기"]},
+ "criteria": {
+  "CAP-1D13C-ENANT": {"slot": "capability", "methods": ["1D-13C-shift"], "roles": ["alternative"], "alt_kinds": ["거울상"]},
+  "PRED-P1":         {"slot": "prediction", "methods": ["1D-13C-shift"], "roles": ["true", "alternative"], "alt_kinds_excluded": ["거울상"]},
+  "PRED-P2":         {"slot": "prediction", "methods": ["1D-13C-shift"], "roles": ["true", "alternative"], "alt_kinds_excluded": ["거울상"]},
+  "MATCH-M":         {"slot": "matching",   "methods": ["1D-13C-shift"], "roles": ["true", "alternative"], "alt_kinds_excluded": ["거울상"]},
+  "PEAKCOUNT":       {"slot": "peakcount",  "methods": ["1D-13C-shift"], "roles": ["true", "alternative"], "alt_kinds_excluded": ["거울상"]},
+  "OVERLAP":         {"slot": "overlap",    "methods": ["1D-13C-shift"], "roles": ["true", "alternative"], "alt_kinds_excluded": ["거울상"]}
+ },
+ "required_for_judgment": {
+  "_설명": "purpose=judgment 일 때 인용 기준이 채워야 하는 칸. 능력 표가 '원리상 불가'인 칸은 capability 하나, 그 밖은 예측·짝짓기·피크 수·겹침 넷.",
+  "method_impossible": ["capability"],
+  "computed": ["prediction", "matching", "peakcount", "overlap"]
+ },
+ "result_vocab": {
+  "true": ["일치", "불일치", "보류"],
+  "alternative": ["가름", "가를 수 없음", "가를 수 없음(방법상 불가)", "판정 불가", "보류", "보류(조건 미확인)"]
+ }
+}

@@ -1,0 +1,29 @@
+== nmr_pilot2
+거부 OK   RA_enantiomer_separated_by_1D13C.json ['R-A: 1D-13C-shift는 거울상을(를) 원리상 가를 수 없음']
+거부 OK   RB_method_without_nucleus.json ['R-B: method.nucleus 없음']
+거부 OK   RC_assignment_used_for_alternative.json ['R-C: 정답 구조를 전제한 배정 데이터를 대안 판별에 씀']
+수락 OK   enantiomer_not_separable_by_1D13C.json []
+수락 OK   positional_separated_by_1D13C.json []
+실패 0
+== nmr_pilot3
+거부 OK   RA_enantiomer_separated_by_1D13C.json ['R-A: 1D-13C-shift는 거울상을(를) 원리상 가를 수 없음']
+거부 OK   RB_method_without_nucleus.json ['R-B: method.nucleus 없음']
+거부 OK   RC_assignment_used_for_alternative.json ['R-C: 정답 구조를 전제한 배정 데이터를 대안 판별에 씀']
+거부 OK   RD_method_impossible_condition_unverified.json ["R-D: 조건 {'environment': 'achiral'}이 확인되지 않았는데 방법상 불가로 판정"]
+거부 OK   RE_retired_criterion_for_judgment.json ['R-E: 폐기된 기준 OVERLAP v1을 판정에 씀']
+수락 OK   enantiomer_method_impossible_solvent_recorded.json []
+수락 OK   enantiomer_pending_condition_unverified.json []
+수락 OK   positional_separated.json []
+수락 OK   retired_criterion_for_comparison.json []
+실패 0
+== nmr_pilot4
+거부 OK   RA_enantiomer_separated_by_1D13C.json ['R-A: 1D-13C-shift는 거울상을(를) 원리상 가를 수 없음']
+거부 OK   RB_method_without_nucleus.json ['R-B: method.nucleus 없음']
+거부 OK   RC_assignment_used_for_alternative.json ['R-C: 정답 구조를 전제한 배정 데이터를 대안 판별에 씀']
+거부 OK   RD_method_impossible_condition_unverified.json ["R-D: 조건 {'environment': 'achiral'}이 확인되지 않았는데 방법상 불가로 판정"]
+거부 OK   RE_retired_criterion_for_judgment.json ['R-E: 폐기된 기준 OVERLAP v1을 판정에 씀']
+수락 OK   enantiomer_method_impossible_solvent_recorded.json []
+수락 OK   enantiomer_pending_condition_unverified.json []
+수락 OK   positional_separated.json []
+수락 OK   retired_criterion_for_comparison.json []
+실패 0

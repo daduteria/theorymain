@@ -1,0 +1,29 @@
+{
+ "name": "'차이 없음' 을 동등성 여유 없이 주장한다",
+ "expect_rule": 34,
+ "ported_from": "M0-45",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.add",
+    "payload": {
+     "id": "PRE-9001",
+     "target": "CLM-0002",
+     "kind": "computational",
+     "question": "고정물",
+     "engine": "e",
+     "criteria": {
+      "metric": "m",
+      "op": "equivalent",
+      "threshold": 0,
+      "unit": "u"
+     },
+     "blind": {
+      "achieved": true
+     }
+    }
+   }
+  ]
+ }
+}

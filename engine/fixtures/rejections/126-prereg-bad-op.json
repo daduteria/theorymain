@@ -1,0 +1,29 @@
+{
+ "name": "criteria.op 가 어휘 밖",
+ "expect_rule": 34,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.add",
+    "payload": {
+     "id": "PRE-9003",
+     "target": "CLM-0002",
+     "kind": "computational",
+     "question": "고정물",
+     "engine": "e",
+     "criteria": {
+      "metric": "m",
+      "op": "~",
+      "threshold": 1,
+      "unit": "u"
+     },
+     "blind": {
+      "achieved": true
+     }
+    }
+   }
+  ]
+ }
+}

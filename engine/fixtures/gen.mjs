@@ -1,0 +1,231 @@
+#!/usr/bin/env node
+// 거부·수용·기대 고정물 만들기. 결과 JSON 은 커밋한다(이 스크립트는 만드는 방법의 기록).
+//   node engine/fixtures/gen.mjs
+// 씨앗 원장(data/ledger/log.jsonl)의 번호·해시를 기준으로 만든다.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../..');
+const log = fs.readFileSync(path.join(ROOT, 'data/ledger/log.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+const ext = Object.fromEntries(log.filter((e) => e.kind === 'ext.add').map((e) => [e.payload.id, e.payload]));
+const runSeq = log.find((e) => e.kind === 'run.add').seq;
+const claimLine = log.findIndex((e) => e.payload.id === 'CLM-0001');
+
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const ctx = { 대상: null, 종: null, 시료_매트릭스: null, 기기: null, 방법: null, 시간: null, 조건: null, 관심량: null, 용도: null };
+const claim = (o = {}) => ({ id: 'CLM-9001', type: 'empirical', layer: '관찰', text: '시험용 명제.', context: clone(ctx), ...o });
+const measured = (o = {}) => ({
+  id: 'OBS-9001', kind: 'measured', quantity: '시험량', value: 1, unit: 'nM',
+  uncertainty: { kind: 'sd', sd: 0.1 }, conditions: {},
+  origin: { group: 'lab-A', dataset: 'ds-1', instrument: null, lot: null, sample: 's-1', method_class: 'assay' },
+  version: 'v1', scope: { applies_to: '시험' }, source: { ext: 'EXT-0004', locator: 'x' }, ...o,
+});
+const exec = (o = {}) => ({ mode: 'deterministic', engine: 'e', engine_commit: 'c', input_sha256: ext['EXT-0002'].sha256, inputs_status: 'measured', seed: null, replicates: 1, ...o });
+const simulated = (o = {}) => ({ ...measured({ kind: 'simulated', source: { ext: 'EXT-0002', locator: 'x' }, origin: { group: 'model', dataset: null, instrument: null, lot: null, sample: null, method_class: 'simulation' } }), execution: exec(), ...o });
+const hypothetical = (o = {}) => simulated({ kind: 'hypothetical', execution: exec({ inputs_status: 'assumed' }), ...o });
+const without = (o, k) => { const x = clone(o); delete x[k]; return x; };
+const ev = (kind, payload) => ({ kind, payload });
+const app = (...events) => ({ kind: 'append', events });
+
+const R = [];   // [파일, 이름, 기대 규칙, 변조]
+const P = (file, name, rule, mutate, origin, env) => R.push({ file, name, rule, mutate, origin, env });
+
+// ── M0 에서 이식한 도메인 중립 거부 21개 (origin = M0 고정물 번호) ──────────
+P('01-dup-claim-id', '이미 있는 명제 번호를 다시 쓴다', 1, app(ev('claim.add', claim({ id: 'CLM-0001' }))), 'M0-01');
+P('04-premise-cycle', '전제가 서로를 가리켜 순환한다', 3, app(ev('claim.add', claim({ premises: ['CLM-9002'] })), ev('claim.add', claim({ id: 'CLM-9002', premises: ['CLM-9001'] }))), 'M0-04');
+P('07-stored-status', '검증 상태를 저장한다 — 스스로 올릴 수 있게 된다', 7, app(ev('claim.add', claim({ status: 'verified' }))), 'M0-07');
+P('10-chain-tamper-keep-root', '중간 줄 내용만 바꾼다 (root 그대로)', 13, { kind: 'tamper_line_keep_root', index: claimLine }, 'M0-10');
+P('11-chain-tamper-reroot', '중간 줄 내용과 root 를 함께 바꾼다', 13, { kind: 'tamper_line_reroot', index: claimLine }, 'M0-11');
+P('12-chain-drop-line', '중간 줄을 지운다', 13, { kind: 'drop_line', index: claimLine }, 'M0-12');
+P('13-non-canonical-line', '줄을 정준 직렬화가 아닌 모양으로 바꾼다', 13, { kind: 'non_canonical', index: claimLine }, 'M0-13');
+P('14-last-line-tamper', '마지막 줄만 바꾸고 사슬을 복구한다 — 끝 해시로만 잡힌다', 14, { kind: 'tamper_last_line' }, 'M0-14');
+P('15-head-missing', '끝 해시 파일을 지운다', 14, { kind: 'remove_head' }, 'M0-15');
+P('16-counter-lowered', '번호 카운터를 되돌려 결번을 재사용할 길을 연다', 15, { kind: 'lower_counter', key: 'CLM', to: 2 }, 'M0-16');
+P('17-unknown-id-shape', '번호 사전에 없는 번호 모양을 쓴다', 16, app(ev('claim.add', claim({ id: 'XYZ-0001' }))), 'M0-17');
+P('19-generated-doc-edited', '생성 문서를 손으로 고친다', 18, { kind: 'edit_generated', file: 'data/ledger/STATUS.md' }, 'M0-19');
+P('21-revise-without-why', '이유 없이 명제를 고친다', 20, app(ev('claim.revise', { id: 'CLM-0001', revises: 6, set: { text: '조용히 바꿈' } })), 'M0-21');
+P('38-external-snapshot-tampered', '동결한 외부 스냅샷을 몰래 고친다', 31, { kind: 'edit_external', path: ext['EXT-0001'].path, find: '원리상 불가', replace: '가름' }, 'M0-38');
+P('39-external-snapshot-missing', '동결한 외부 스냅샷 파일을 지운다', 31, { kind: 'remove_external', path: ext['EXT-0001'].path }, 'M0-39');
+P('42-judge-disagrees-with-criteria', '기준이 일치라고 말하는데 판정자가 모순이라고 적는다', 37, app(ev('prereg.judge', { id: 'PRE-0001', run: runSeq, verdict: 'contradict', exploratory: true, why: '고정물 — 관측 2297 ≥ 1000 인데 모순이라 적음' })), 'M0-42');
+P('43-runner-output-carries-verdict', '실행기 출력에 판결 칸이 들어 있다', 35, app(ev('run.add', { prereg: 'PRE-0001', engine: 'e', input_sha256: ext['EXT-0002'].sha256, output: { cAMP_final: 2297, verdict: 'agree' } })), 'M0-43');
+P('44-run-input-not-frozen', '고정하지 않은 입력으로 실행했다고 적는다', 35, app(ev('run.add', { prereg: 'PRE-0001', engine: 'e', input_sha256: '0'.repeat(64), output: { cAMP_final: 1 } })), 'M0-44');
+P('45-equivalence-without-margin', "'차이 없음' 을 동등성 여유 없이 주장한다", 34, app(ev('prereg.add', { id: 'PRE-9001', target: 'CLM-0002', kind: 'computational', question: '고정물', engine: 'e', criteria: { metric: 'm', op: 'equivalent', threshold: 0, unit: 'u' }, blind: { achieved: true } })), 'M0-45');
+P('46-unblinded-judged-as-verification', '가려지지 않은 예측의 판정을 검증인 것처럼 적는다', 36, app(ev('prereg.judge', { id: 'PRE-0001', run: runSeq, verdict: 'agree', why: '고정물 — exploratory 를 뺌' })), 'M0-46');
+P('47-prereg-without-blind-reason', '가려지지 않았다고 적으면서 왜 그런지는 적지 않는다', 34, app(ev('prereg.add', { id: 'PRE-9002', target: 'CLM-0001', kind: 'empirical', question: '고정물', criteria: null, decision_rule: '고정물', blind: { achieved: false } })), 'M0-47');
+
+// ── 새 규칙 40–48 (관측·근거 층) ──────────────────────────────────
+P('50-claim-missing-context-key', '경험적 주장의 맥락 칸 하나를 뺀다', 40, app(ev('claim.add', claim({ context: without(ctx, '종') }))));
+P('51-claim-bad-layer', '경험적 주장에 어휘 밖 층을 쓴다', 40, app(ev('claim.add', claim({ layer: '확실함' }))));
+P('52-claim-bad-type', '어휘 밖 명제 유형', 40, app(ev('claim.add', claim({ type: 'fact' }))));
+P('53-obs-bad-kind', '어휘 밖 관측 종류', 41, app(ev('obs.add', measured({ kind: 'computed' }))));
+P('54-measured-with-execution', '계산 결과를 실측으로 적는다', 41, app(ev('obs.add', measured({ execution: exec() }))));
+P('55-simulated-without-execution', '실행 기록 없는 계산 관측', 41, app(ev('obs.add', without(simulated(), 'execution'))));
+P('56-measured-without-source', '어디서 잰 값인지 없는 실측', 41, app(ev('obs.add', measured({ source: null }))));
+P('57-exec-input-not-pinned', '계산 입력 해시가 어느 외부 자료와도 맞지 않는다', 41, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'assumed', input_sha256: 'f'.repeat(64) }) }))));
+P('58-obs-missing-unit-key', '단위 키가 없다 (null 과 다르다)', 42, app(ev('obs.add', without(measured(), 'unit'))));
+P('59-obs-missing-origin-key', '원천의 lot 키가 없다', 42, app(ev('obs.add', measured({ origin: without(measured().origin, 'lot') }))));
+P('60-obs-missing-scope-key', '적용 범위 키가 없다', 42, app(ev('obs.add', without(measured(), 'scope'))));
+P('61-obs-missing-version-key', '버전 키가 없다', 42, app(ev('obs.add', without(measured(), 'version'))));
+P('62-obs-source-unknown-ext', '출처가 없는 외부 자료를 가리킨다', 42, app(ev('obs.add', measured({ source: { ext: 'EXT-0099', locator: 'x' } }))));
+P('63-obs-bad-uncertainty-kind', '불확실성 종류가 어휘 밖', 42, app(ev('obs.add', measured({ uncertainty: { kind: 'small' } }))));
+P('64-derived-from-missing', '없는 관측에서 파생한다', 43, app(ev('obs.add', measured({ derived_from: ['OBS-0999'] }))));
+P('65-derivation-cycle', '파생이 순환한다', 43, app(ev('obs.add', measured({ derived_from: ['OBS-9002'] })), ev('obs.add', measured({ id: 'OBS-9002', derived_from: ['OBS-9001'] }))));
+P('66-hypothetical-supports-empirical', '가상 시나리오 값을 경험적 주장의 근거로 건다 (I14)', 44, app(ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0002', claim: 'CLM-0001', stance: 'supports', why: '고정물' })));
+P('67-simulated-supports-empirical', '계산 값을 경험적 주장의 근거로 건다 (I14)', 44, app(ev('obs.add', simulated()), ev('evid.add', { id: 'EVD-9001', obs: 'OBS-9001', claim: 'CLM-0001', stance: 'supports', why: '고정물' })));
+P('68-hypothetical-supports-approximation', '가상 값을 근사 명제의 근거로 건다', 44, app(ev('claim.add', claim({ type: 'approximation', layer: null, context: undefined })), ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0004', claim: 'CLM-9001', stance: 'supports', why: '고정물' })));
+P('69-simulated-with-assumed-inputs', '입력이 가정값인데 simulated 로 적는다 (계산이 근거를 승격)', 45, app(ev('obs.add', simulated({ execution: exec({ inputs_status: 'assumed' }) }))));
+P('70-simulated-with-mixed-inputs', '입력 일부만 실측인데 simulated 로 적는다', 45, app(ev('obs.add', simulated({ execution: exec({ inputs_status: 'mixed' }) }))));
+P('71-measured-derived-from-hypothetical', '가상 관측에서 파생한 값을 실측으로 적는다', 45, app(ev('obs.add', measured({ derived_from: ['OBS-0002'] }))));
+P('72-stochastic-without-seed', '확률론 실행에 seed 가 없다', 46, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'assumed', mode: 'stochastic', seed: null, replicates: 5 }) }))));
+P('73-stochastic-without-uncertainty', '확률론 실행인데 퍼짐을 적지 않는다', 46, app(ev('obs.add', hypothetical({ uncertainty: null, execution: exec({ inputs_status: 'assumed', mode: 'stochastic', seed: 1, replicates: 5 }) }))));
+P('74-deterministic-with-seed', '결정론 실행에 seed 를 적는다', 46, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'assumed', seed: 7 }) }))));
+P('75-stochastic-zero-replicates', '확률론 실행의 반복 수가 0', 46, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'assumed', mode: 'stochastic', seed: 1, replicates: 0 }) }))));
+P('76-evid-without-why', '이유 없는 근거 연결', 48, app(ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0001', claim: 'CLM-0001', stance: 'supports', why: '' })));
+P('77-evid-bad-stance', '어휘 밖 stance', 48, app(ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0001', claim: 'CLM-0001', stance: 'maybe', why: '고정물' })));
+P('78-obs-retract-without-why', '이유 없이 관측을 철회한다', 20, app(ev('obs.retract', { id: 'OBS-0001' })));
+P('80-premise-missing', '없는 명제를 전제로 가리킨다', 2, app(ev('claim.add', claim({ premises: ['CLM-0999'] }))));
+P('79-ext-unpinned-reference', '판을 고정하지 않은 참조', 31, app(ev('ext.add', { id: 'EXT-9001', mode: 'reference', repo: 'r', commit: 'main', path: 'a.json', sha256: 'a'.repeat(64), root_env: 'X_ROOT' })));
+
+// ── 개별 검사 자리 보강 (engine/verify/mutate_checker.mjs --sites 가 찾은 빈 자리) ──────────
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const C40 = 'a'.repeat(40);
+const preg = (o = {}) => ({ id: 'PRE-9003', target: 'CLM-0002', kind: 'computational', question: '고정물', engine: 'e', criteria: { metric: 'cAMP_final', op: '>=', threshold: 1000, unit: 'u' }, blind: { achieved: true }, ...o });
+const run = (o = {}) => ({ prereg: 'PRE-9003', engine: 'e', input_sha256: ext['EXT-0002'].sha256, output: { cAMP_final: 2297 }, ...o });
+const S1 = log.length + 1;   // 덧붙이는 첫 사건의 seq
+// 사슬·끝 해시 (13·14)
+P('81-log-no-trailing-newline', '로그 끝 줄바꿈을 지운다', 13, { kind: 'raw_log', op: 'no_trailing_newline' });
+P('82-log-garbage-line', 'JSON 이 아닌 줄을 끼운다', 13, { kind: 'raw_log', op: 'garbage_line' });
+P('83-log-seq-jump', 'seq 를 하나 건너뛴다 (사슬은 맞게)', 13, app({ kind: 'obs.retract', payload: { id: 'OBS-0003', why: '고정물' }, seq_skip: true }));
+P('84-log-unknown-kind', '알 수 없는 사건 종류를 사슬에 맞게 끼운다', 13, app(ev('claim.delete', { id: 'CLM-0001' })));
+P('85-head-count-mismatch', '끝 해시의 count 만 바꾼다', 14, { kind: 'edit_json', path: 'data/ledger/head.json', set: { count: 99 } });
+P('86-head-ledger-name', '끝 해시의 원장 이름을 바꾼다', 14, { kind: 'edit_json', path: 'data/ledger/head.json', set: { ledger: 'other' } });
+// 고치기·철회 대상 (20)
+P('87-revise-missing-target', '없는 명제를 고친다', 20, app(ev('claim.revise', { id: 'CLM-0999', revises: 6, why: '고정물', set: {} })));
+P('88-revise-without-revises', 'revises(대상 seq) 없이 고친다', 20, app(ev('claim.revise', { id: 'CLM-0001', why: '고정물', set: {} })));
+P('89-retract-missing-target', '없는 관측을 철회한다', 20, app(ev('obs.retract', { id: 'OBS-0999', why: '고정물' })));
+P('90-judge-missing-prereg', '없는 사전등록을 판정한다', 20, app(ev('prereg.judge', { id: 'PRE-0999', run: S1, verdict: 'agree', why: '고정물' })));
+// 번호 (1·16)
+P('91-dup-obs-id', '관측 번호 재사용', 1, app(ev('obs.add', measured({ id: 'OBS-0001' }))));
+P('92-dup-evid-id', '근거 번호 재사용', 1, app(ev('evid.add', { id: 'EVD-0001', obs: 'OBS-0001', claim: 'CLM-0001', stance: 'supports', why: '고정물' })));
+P('93-dup-ext-id', '외부 자료 번호 재사용', 1, app(ev('ext.add', { ...ext['EXT-0002'] })));
+P('94-dup-prereg-id', '사전등록 번호 재사용', 1, app(ev('prereg.add', preg({ id: 'PRE-0001' }))));
+P('95-claim-empty-text', '빈 명제', 1, app(ev('claim.add', claim({ text: ' ' }))));
+P('96-namespaces-missing', '번호 사전 파일을 지운다', 16, { kind: 'remove_file', path: 'data/ledger/namespaces.jsonl' });
+P('97-bad-shape-obs', '관측 번호 모양이 사전에 없다', 16, app(ev('obs.add', measured({ id: 'OB-1' }))));
+P('98-bad-shape-evid', '근거 번호 모양이 사전에 없다', 16, app(ev('evid.add', { id: 'EV-1', obs: 'OBS-0001', claim: 'CLM-0001', stance: 'supports', why: '고정물' })));
+P('99-bad-shape-ext', '외부 자료 번호 모양이 사전에 없다', 16, app(ev('ext.add', { ...ext['EXT-0002'], id: 'EX-1' })));
+P('100-bad-shape-prereg', '사전등록 번호 모양이 사전에 없다', 16, app(ev('prereg.add', preg({ id: 'PR-1' }))));
+// 외부 자료 (31)
+const refExt = (o = {}) => ({ id: 'EXT-9001', mode: 'reference', repo: 'r', commit: C40, path: 'a.json', sha256: sha('{"a":1}\n'), root_env: 'X_ROOT', ...o });
+P('101-ext-unknown-mode', '외부 자료 mode 가 어휘 밖', 31, app(ev('ext.add', refExt({ mode: 'mirror' }))));
+P('102-ext-empty-repo', '외부 자료 repo 가 비었다', 31, app(ev('ext.add', refExt({ repo: '' }))));
+P('103-ext-bad-sha', '외부 자료 sha256 이 64자리가 아니다', 31, app(ev('ext.add', refExt({ sha256: 'abc' }))));
+P('104-snapshot-not-json', '해시는 맞지만 JSON 이 아닌 스냅샷', 31, { kind: 'multi', steps: [{ kind: 'write_file', path: 'data/ledger/ext/EXT-9001.json', content: 'not json\n' }, app(ev('ext.add', { id: 'EXT-9001', mode: 'snapshot', repo: 'r', commit: C40, path: 'data/ledger/ext/EXT-9001.json', sha256: sha('not json\n') }))] });
+const snapBody = JSON.stringify({ source: { commit: 'b'.repeat(40) }, files: {} }) + '\n';
+P('105-snapshot-commit-mismatch', '스냅샷 안의 commit 이 사건과 다르다', 31, { kind: 'multi', steps: [{ kind: 'write_file', path: 'data/ledger/ext/EXT-9001.json', content: snapBody }, app(ev('ext.add', { id: 'EXT-9001', mode: 'snapshot', repo: 'r', commit: C40, path: 'data/ledger/ext/EXT-9001.json', sha256: sha(snapBody) }))] });
+P('106-reference-absolute-path', '참조 path 가 절대 경로', 31, app(ev('ext.add', refExt({ path: '/etc/passwd' }))), undefined, { X_ROOT: '${W}/ref' });
+P('107-reference-without-root-env', '참조에 root_env 가 없다', 31, app(ev('ext.add', refExt({ root_env: undefined }))));
+P('108-reference-file-missing', '참조 파일이 사본에 없다', 31, app(ev('ext.add', refExt())), undefined, { X_ROOT: '${W}/ref' });
+P('109-reference-sha-mismatch', '참조 사본이 고정한 판과 다르다', 31, { kind: 'multi', steps: [{ kind: 'write_file', path: 'ref/a.json', content: '{"a":2}\n' }, app(ev('ext.add', refExt()))] }, undefined, { X_ROOT: '${W}/ref' });
+// 상태 저장·명제 (7·40)
+P('110-obs-stored-status', '관측에 검증 상태를 저장한다', 7, app(ev('obs.add', measured({ verified: true }))));
+P('111-empirical-without-context', '경험적 주장에 context 가 없다', 40, app(ev('claim.add', claim({ context: undefined }))));
+P('112-nonempirical-bad-layer', '가설에 어휘 밖 층', 40, app(ev('claim.add', claim({ type: 'hypothesis', layer: '해석', context: undefined }))));
+// 근거 연결 (48)
+P('113-evid-missing-obs', '없는 관측을 근거로 건다', 48, app(ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0999', claim: 'CLM-0001', stance: 'supports', why: '고정물' })));
+P('114-evid-missing-claim', '없는 명제에 근거를 건다', 48, app(ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0001', claim: 'CLM-0999', stance: 'supports', why: '고정물' })));
+// 실행 (35)
+P('115-run-missing-prereg', '없는 사전등록의 실행', 35, app(ev('run.add', run({ prereg: 'PRE-0999' }))));
+P('116-run-before-prereg', '실행이 사전등록보다 앞선다', 35, app(ev('run.add', run()), ev('prereg.add', preg())));
+P('117-run-empty-engine', '실행 engine 이 비었다', 35, app(ev('prereg.add', preg()), ev('run.add', run({ engine: '' }))));
+P('118-run-output-not-object', '실행 output 이 객체가 아니다', 35, app(ev('prereg.add', preg()), ev('run.add', run({ output: 2297 }))));
+// 사전등록 (34)
+P('119-prereg-bad-kind', '사전등록 kind 가 어휘 밖', 34, app(ev('prereg.add', preg({ kind: 'guess' }))));
+P('120-prereg-empty-question', '사전등록 question 이 비었다', 34, app(ev('prereg.add', preg({ question: '' }))));
+P('121-prereg-without-blind', 'blind 키가 없다', 34, app(ev('prereg.add', preg({ blind: undefined }))));
+P('122-prereg-blind-not-bool', 'blind.achieved 가 참거짓이 아니다', 34, app(ev('prereg.add', preg({ blind: { achieved: 'yes' } }))));
+P('123-prereg-target-missing', '없는 대상을 사전등록한다', 34, app(ev('prereg.add', preg({ target: 'CLM-0999' }))));
+P('124-prereg-without-criteria-key', 'criteria 키가 없다', 34, app(ev('prereg.add', preg({ criteria: undefined }))));
+P('125-prereg-empty-metric', 'criteria.metric 이 비었다', 34, app(ev('prereg.add', preg({ criteria: { metric: '', op: '>=', threshold: 1, unit: 'u' } }))));
+P('126-prereg-bad-op', 'criteria.op 가 어휘 밖', 34, app(ev('prereg.add', preg({ criteria: { metric: 'm', op: '~', threshold: 1, unit: 'u' } }))));
+P('127-prereg-empty-unit', 'criteria.unit 이 비었다', 34, app(ev('prereg.add', preg({ criteria: { metric: 'm', op: '>=', threshold: 1, unit: '' } }))));
+P('128-prereg-between-without-bounds', 'between 인데 low/high 가 없다', 34, app(ev('prereg.add', preg({ criteria: { metric: 'm', op: 'between', unit: 'u' } }))));
+P('129-prereg-threshold-not-number', 'threshold 가 숫자가 아니다', 34, app(ev('prereg.add', preg({ criteria: { metric: 'm', op: '>=', threshold: '1000', unit: 'u' } }))));
+P('130-prereg-null-criteria-no-rule', '기준도 결정 규칙도 없다', 34, app(ev('prereg.add', preg({ criteria: null }))));
+P('131-prereg-computational-without-engine', '계산 사전등록에 engine 이 없다', 34, app(ev('prereg.add', preg({ engine: undefined }))));
+// 판정 (36)
+P('132-judge-unknown-verdict', '판정 verdict 가 어휘 밖', 36, app(ev('prereg.judge', { id: 'PRE-0001', run: log.find((e) => e.kind === 'run.add').seq, verdict: 'probably', exploratory: true, why: '고정물' })));
+P('133-judge-empty-why', '판정 why 가 비었다', 36, app(ev('prereg.judge', { id: 'PRE-0001', run: log.find((e) => e.kind === 'run.add').seq, verdict: 'agree', exploratory: true, why: '' })));
+P('134-judge-blinded-marked-exploratory', '가려진 사전등록의 판정을 탐색으로 적는다', 36, app(ev('prereg.add', preg()), ev('run.add', run()), ev('prereg.judge', { id: 'PRE-9003', run: S1 + 1, verdict: 'agree', exploratory: true, why: '고정물' })));
+P('135-judge-run-missing', '없는 실행을 판정한다', 36, app(ev('prereg.judge', { id: 'PRE-0001', run: 999, verdict: 'agree', exploratory: true, why: '고정물' })));
+P('136-judge-other-preregs-run', '다른 사전등록의 실행으로 판정한다', 36, app(ev('prereg.add', preg()), ev('run.add', run()), ev('prereg.judge', { id: 'PRE-0001', run: S1 + 1, verdict: 'agree', exploratory: true, why: '고정물' })));
+P('137-judge-before-run', '판정이 실행보다 앞선다', 36, app(ev('prereg.judge', { id: 'PRE-0001', run: S1 + 1, verdict: 'agree', exploratory: true, why: '고정물' }), ev('run.add', run({ prereg: 'PRE-0001' }))));
+// 카운터 (15)
+P('138-counter-key-missing', '쓰인 번호의 카운터 칸이 없다', 15, { kind: 'edit_json', path: 'data/ledger/meta.json', unset: ['next.OBS'] });
+P('139-meta-missing', '카운터 파일을 지운다', 15, { kind: 'remove_file', path: 'data/ledger/meta.json' });
+// 관측 계약 형식 (41·42·43)
+P('140-obs-origin-not-object', 'origin 이 객체가 아니다', 42, app(ev('obs.add', measured({ origin: 'lab-A' }))));
+P('141-obs-conditions-not-object', 'conditions 가 객체가 아니다', 42, app(ev('obs.add', measured({ conditions: '25C' }))));
+P('142-obs-unit-not-string', 'unit 이 문자열이 아니다', 42, app(ev('obs.add', measured({ unit: 3 }))));
+P('143-obs-version-not-string', 'version 이 문자열이 아니다', 42, app(ev('obs.add', measured({ version: 1 }))));
+P('144-obs-scope-not-object', 'scope 가 객체가 아니다', 42, app(ev('obs.add', measured({ scope: '전부' }))));
+P('145-obs-source-malformed', 'source 에 ext 가 없다', 42, app(ev('obs.add', measured({ source: { locator: 'x' } }))));
+P('146-obs-derived-not-array', 'derived_from 이 배열이 아니다', 43, app(ev('obs.add', measured({ derived_from: 'OBS-0001' }))));
+P('147-exec-bad-mode', 'execution.mode 가 어휘 밖', 41, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'assumed', mode: 'quantum' }) }))));
+P('148-exec-empty-engine', 'execution.engine 이 비었다', 41, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'assumed', engine: '' }) }))));
+P('149-exec-bad-inputs-status', 'execution.inputs_status 가 어휘 밖', 41, app(ev('obs.add', hypothetical({ execution: exec({ inputs_status: 'probably-measured' }) }))));
+
+// ── 수용 고정물: 규칙이 너무 조여 정당한 기록을 막지 않는가 ────────────
+const A = [];
+const OK = (file, name, events) => A.push({ file, name, events });
+OK('a1-measured-all-null-origin', '원천 칸이 모두 null 인 실측 (모른다는 기록)', [ev('obs.add', measured({ origin: { group: null, dataset: null, instrument: null, lot: null, sample: null, method_class: null }, unit: null, uncertainty: null, version: null, scope: null }))]);
+OK('a2-simulated-measured-inputs-for-approximation', '실측 입력 계산 값을 근사 명제의 근거로', [ev('obs.add', simulated()), ev('claim.add', claim({ type: 'approximation', layer: null, context: undefined })), ev('evid.add', { id: 'EVD-9001', obs: 'OBS-9001', claim: 'CLM-9001', stance: 'supports', why: '고정물' })]);
+OK('a3-hypothetical-derived-from-measured', '실측에서 파생한 가상 값 (지위 하강은 허용)', [ev('obs.add', hypothetical({ derived_from: ['OBS-0001'] }))]);
+OK('a4-measured-contradicts-hypothesis', '실측이 가설을 반박하는 연결', [ev('evid.add', { id: 'EVD-9001', obs: 'OBS-0001', claim: 'CLM-0002', stance: 'contradicts', why: '고정물' })]);
+OK('a5-obs-retract-with-why', '이유 있는 철회', [ev('obs.retract', { id: 'OBS-0003', why: '고정물 — 재실행으로 대체' })]);
+
+// ── 기대 고정물: 계산되는 값이 맞는가 (원천 닫힘·독립 원천 구간·근거 상태) ──
+const X = [];
+const EX = (file, name, events, query, expect) => X.push({ file, name, events, query, expect });
+EX('x1-foundation-closure', '파생의 원천을 끝까지 따라간다', [
+  ev('obs.add', measured({ id: 'OBS-9001', derived_from: ['OBS-0001'] })),
+  ev('obs.add', hypothetical({ id: 'OBS-9002', derived_from: ['OBS-9001', 'OBS-0002'] })),
+], { cmd: 'foundation', ids: ['OBS-9002'] }, { roots: ['OBS-0001', 'OBS-0002'], independent: { known: 2, max: 2, min: 2, unknown: 0 } });
+EX('x2-shared-dataset-not-independent', '같은 데이터셋의 두 관측은 독립 원천 1개', [
+  ev('obs.add', measured({ id: 'OBS-9001' })),
+  ev('obs.add', measured({ id: 'OBS-9002', origin: { group: 'lab-B', dataset: 'ds-1', instrument: null, lot: null, sample: 's-2', method_class: 'assay' } })),
+], { cmd: 'foundation', ids: ['OBS-9001', 'OBS-9002'] }, { roots: ['OBS-9001', 'OBS-9002'], independent: { known: 1, max: 1, min: 1, unknown: 0 } });
+EX('x3-unknown-origin-interval', '원천 미상은 구간으로 [min, max]', [
+  ev('obs.add', measured({ id: 'OBS-9001' })),
+  ev('obs.add', measured({ id: 'OBS-9002', origin: { group: null, dataset: null, instrument: null, lot: null, sample: null, method_class: null } })),
+], { cmd: 'foundation', ids: ['OBS-9001', 'OBS-9002'] }, { roots: ['OBS-9001', 'OBS-9002'], independent: { known: 1, max: 2, min: 1, unknown: 1 } });
+EX('x5-one-raw-two-derived', '원자료 하나에서 파생 둘 — 독립 원천은 1개', [
+  ev('obs.add', measured({ id: 'OBS-9001', derived_from: ['OBS-0001'] })),
+  ev('obs.add', measured({ id: 'OBS-9002', derived_from: ['OBS-0001'] })),
+], { cmd: 'foundation', ids: ['OBS-9001', 'OBS-9002'] }, { roots: ['OBS-0001'], independent: { known: 1, max: 1, min: 1, unknown: 0 } });
+EX('x6-same-lot-different-sample', '같은 로트의 다른 시료 — 토대 공유로 독립 원천 1개 (I06)', [
+  ev('obs.add', measured({ id: 'OBS-9001', origin: { group: 'lab-A', dataset: 'ds-1', instrument: null, lot: 'L7', sample: 's-1', method_class: 'assay' } })),
+  ev('obs.add', measured({ id: 'OBS-9002', origin: { group: 'lab-B', dataset: 'ds-2', instrument: null, lot: 'L7', sample: 's-2', method_class: 'assay' } })),
+], { cmd: 'foundation', ids: ['OBS-9001', 'OBS-9002'] }, { roots: ['OBS-9001', 'OBS-9002'], independent: { known: 1, max: 1, min: 1, unknown: 0 } });
+EX('x7-transitive-sharing', '공유는 전이된다: A·B 는 로트, B·C 는 기기를 공유 → 독립 원천 1개', [
+  ev('obs.add', measured({ id: 'OBS-9001', origin: { group: null, dataset: null, instrument: 'I-1', lot: null, sample: 's-1', method_class: null } })),
+  ev('obs.add', measured({ id: 'OBS-9002', origin: { group: null, dataset: null, instrument: null, lot: 'L-1', sample: 's-3', method_class: null } })),
+  ev('obs.add', measured({ id: 'OBS-9003', origin: { group: null, dataset: null, instrument: 'I-1', lot: 'L-1', sample: 's-2', method_class: null } })),
+], { cmd: 'foundation', ids: ['OBS-9001', 'OBS-9002', 'OBS-9003'] }, { roots: ['OBS-9001', 'OBS-9002', 'OBS-9003'], independent: { known: 1, max: 1, min: 1, unknown: 0 } });
+EX('x4-empirical-without-measured', '경험적 주장에 실측 근거가 없으면 상태가 그렇게 계산된다', [
+  ev('claim.add', claim({ id: 'CLM-9001' })),
+  ev('obs.add', measured({ id: 'OBS-9001' })),
+  ev('evid.add', { id: 'EVD-9001', obs: 'OBS-9001', claim: 'CLM-9001', stance: 'supports', why: '고정물' }),
+  ev('obs.retract', { id: 'OBS-9001', why: '고정물 — 시료 오염' }),
+], { cmd: 'read', id: 'CLM-9001', field: 'evidence.verdict' }, 'no-evidence');
+
+const write = (dir, name, obj) => { fs.mkdirSync(path.join(HERE, dir), { recursive: true }); fs.writeFileSync(path.join(HERE, dir, name + '.json'), JSON.stringify(obj, null, 1) + '\n'); };
+for (const d of ['rejections', 'accept', 'expect']) fs.rmSync(path.join(HERE, d), { recursive: true, force: true });
+for (const r of R) write('rejections', r.file, { name: r.name, expect_rule: r.rule, ported_from: r.origin ?? null, mutate: r.mutate, ...(r.env ? { env: r.env } : {}) });
+for (const a of A) write('accept', a.file, { name: a.name, mutate: app(...a.events) });
+for (const x of X) write('expect', x.file, { name: x.name, mutate: app(...x.events), query: x.query, expect: x.expect });
+console.log(`거부 ${R.length} (이식 ${R.filter((r) => r.origin).length}) · 수용 ${A.length} · 기대 ${X.length}`);

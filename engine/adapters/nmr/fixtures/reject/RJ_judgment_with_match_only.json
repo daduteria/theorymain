@@ -1,0 +1,26 @@
+{
+ "method": {
+  "technique": "NMR",
+  "nucleus": "13C",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "candidate_role": "alternative",
+ "purpose": "judgment",
+ "criteria": [
+  {
+   "id": "MATCH-M",
+   "version": 1
+  }
+ ],
+ "condition": {},
+ "assumptions_unverified": [],
+ "alt_kind": "위치 이성질체",
+ "result": "가름",
+ "_expect": "R-J",
+ "_why": "판정에 짝짓기 기준 하나만 인용 — 예측·피크 수·겹침 기준 없이 가름"
+}

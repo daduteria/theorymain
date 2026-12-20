@@ -1,0 +1,21 @@
+{
+ "name": "고정하지 않은 입력으로 실행했다고 적는다",
+ "expect_rule": 35,
+ "ported_from": "M0-44",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "run.add",
+    "payload": {
+     "prereg": "PRE-0001",
+     "engine": "e",
+     "input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "output": {
+      "cAMP_final": 1
+     }
+    }
+   }
+  ]
+ }
+}

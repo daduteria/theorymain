@@ -1,0 +1,5 @@
+{"defined_by":"data/ledger/log.jsonl (claim.add)","examples":["CLM-0001"],"note":"명제. 유형(empirical|hypothesis|approximation|decision|formal)과 경험적 주장의 층·맥락 9칸","ns":"CLM","pattern":"CLM-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (obs.add)","examples":["OBS-0001"],"note":"관측. 종류(measured|simulated|hypothetical)와 출처·조건·단위·버전·불확실성·적용 범위","ns":"OBS","pattern":"OBS-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (evid.add)","examples":["EVD-0001"],"note":"관측→명제 근거 연결 (supports|contradicts, why)","ns":"EVD","pattern":"EVD-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (ext.add)","examples":["EXT-0001"],"note":"외부 자료. snapshot = 복사해 동결, reference = 복사하지 않고 고정 판의 해시만","ns":"EXT","pattern":"EXT-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (prereg.add)","examples":["PRE-0001"],"note":"사전등록. 기준은 실행 전에 박는다","ns":"PRE","pattern":"PRE-\\d{4}","status":"own"}

@@ -1,0 +1,25 @@
+✓ 어댑터 cAMP = 직접 호출 cAMP — 2297.2016655270554
+✓ 어댑터 cAMP = 저쪽 CLI 출력 (소수 둘째 자리) — CLI 2297.2
+✓ 부록 재현값과 같다 (gtp-regeneration cAMP 2297.20)
+✓ 기본 실행 ATP 0.05 s · GTP 0.1 s 고갈 (부록) — {"D000032|cytosol":0.05,"D000035|cytosol":0.1}
+✓ 기본 실행 S000005 정지 0.051 s (부록) — 0.051
+✓ 결정론 실행 두 번 → 같은 바이트 — irHash 8d1ecf5c1a28…
+✓ seed 미지정이면 시나리오 seed(20261009)를 그대로 기록 — 20261009
+✓ 같은 seed 두 번 → 같은 분포 — [48,42,42,37,25]
+✓ 다른 seed → 다른 분포 — seed 7: [25,41,44,37,36]
+✓ 어댑터 분포 = 직접 runEnsemble — [48,42,42,37,25]
+✓ 확률론 관측에 퍼짐(sd)이 붙는다 — sd 8.643
+✓ gtp-regeneration (assumed+unrecorded) → hypothetical — {"assumed":7,"unrecorded":14}
+✓ 'measured-kinetics' 시나리오도 실측 입력이 일부뿐이면 hypothetical (이름·저쪽 표시를 믿지 않음) — {"assumed":7,"measured":4,"unrecorded":14}
+✓ 저쪽 hypothetical 표시는 기본 실행을 false 로 적는다 — 기본값도 실측이 아니므로 어댑터는 이 표시를 쓰지 않는다 (gtp-regeneration=true, 기본 실행=false)
+✓ 입력 기원 분류 규칙
+✓ 어댑터 비교 출력에 verdict 칸이 없다
+✓ 원래 꼬리표는 external_label 로 보존 — CONSISTENT / A
+✓ 통계 원자료는 그대로 — delta -53
+✓ 다른 커밋 사본은 거부 — 고정 커밋이 아니다: HEAD 999edd12992987b82ef013cec71fe230fe3a66eb ≠ 
+✓ 고정 커밋이어도 추적 파일을 고친 사본은 거부 — 저장소 작업 트리가 고정 커밋과 다르다(수정된 추적 파일 있음) — 부르지 않는다
+✓ engine/ 안에 저쪽 소스(40자 이상 줄 18220개)와 연속 3줄 이상 같은 덩어리 없음 — 한 줄 일치 2개(관용구): engine/fixtures/gen.mjs: const clone = (x) => JSON.parse(JSON.stringify(x)); | engine/seed/make_seed.mjs: const die = (m) => { console.error(m); process.exit(1); };
+✓ 어댑터 출력 5개 모두 관측 계약 통과
+
+22/22 통과
+exit=0

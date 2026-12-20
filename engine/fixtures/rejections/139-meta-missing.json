@@ -1,0 +1,9 @@
+{
+ "name": "카운터 파일을 지운다",
+ "expect_rule": 15,
+ "ported_from": null,
+ "mutate": {
+  "kind": "remove_file",
+  "path": "data/ledger/meta.json"
+ }
+}

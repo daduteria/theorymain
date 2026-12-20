@@ -65,5 +65,12 @@
 | `origin` 칸을 너무 많이 두면 기록 부담이 커진다 | 칸은 6개로 고정하고 `null`을 허용한다. 실제 사례(WP8)에서 늘리거나 줄인다 |
 | `context` 칸이 이론처럼 끝없이 늘어난다 | 48 D07의 항목만 둔다. 새 칸은 실제 사례가 요구할 때만 |
 
+## 진행 (2026-12-20, 단계 B)
+- [x] 사건 `obs.add/revise/retract`, `claim.*`(유형·층·맥락 9칸), `evid.add` → `engine/ledger.mjs`, 관측 계약 `engine/contracts/obs.mjs`
+- [x] 위 표의 거부 사례 7개 → 고정물 53·58·59·64·65·50·51·78 (규칙 40–43·20). 단계 B 지시로 더한 것: 근거 지위 네 갈래(규칙 41·44·45·46), 연결 키(단위·버전·적용 범위·출처, 규칙 42), 근거 연결(규칙 48)
+- [x] `foundation` 기대값: 원자료 하나 → 파생 둘(x5), 같은 로트 다른 시료(x6), 원천 미상 구간(x3), 파생 닫힘(x1), 같은 데이터셋(x2)
+- [x] `engine/SCHEMA.md`
+- 바뀐 점: 표의 `raw`는 `value`로 이름을 바꿨고, 모든 관측에 `quantity`·`conditions`·`version`·`scope`·`source` 키를 더했다(사용자 지시 5). 결과: [STAGE_B_REPORT](../reviews/STAGE_B_REPORT.md)
+
 ## 결정
 없음.

@@ -1,0 +1,41 @@
+{
+ "name": "실행 기록 없는 계산 관측",
+ "expect_rule": 41,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "simulated",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "model",
+      "dataset": null,
+      "instrument": null,
+      "lot": null,
+      "sample": null,
+      "method_class": "simulation"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0002",
+      "locator": "x"
+     }
+    }
+   }
+  ]
+ }
+}

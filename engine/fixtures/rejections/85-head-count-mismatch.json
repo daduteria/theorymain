@@ -1,0 +1,12 @@
+{
+ "name": "끝 해시의 count 만 바꾼다",
+ "expect_rule": 14,
+ "ported_from": null,
+ "mutate": {
+  "kind": "edit_json",
+  "path": "data/ledger/head.json",
+  "set": {
+   "count": 99
+  }
+ }
+}

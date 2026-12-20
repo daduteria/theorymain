@@ -1,0 +1,31 @@
+{
+ "name": "해시는 맞지만 JSON 이 아닌 스냅샷",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "multi",
+  "steps": [
+   {
+    "kind": "write_file",
+    "path": "data/ledger/ext/EXT-9001.json",
+    "content": "not json\n"
+   },
+   {
+    "kind": "append",
+    "events": [
+     {
+      "kind": "ext.add",
+      "payload": {
+       "id": "EXT-9001",
+       "mode": "snapshot",
+       "repo": "r",
+       "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "path": "data/ledger/ext/EXT-9001.json",
+       "sha256": "3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

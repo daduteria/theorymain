@@ -1,0 +1,248 @@
+{
+ "source": {
+  "repo": "daduteria/theorymain",
+  "commit": "f3698a1e8e53ca204b11d2854293380177a20812",
+  "paths": [
+   "experiments/nmr_pilot4/method_capability.json",
+   "experiments/nmr_pilot4/criteria.json"
+  ]
+ },
+ "files": {
+  "experiments/nmr_pilot4/method_capability.json": {
+   "_설명": "방법 × 대안 종류 → 가름 / 조건부 / 원리상 불가. 칸 값은 교과서 지식이며 문헌과 대조하지 않았다(등급 D). 이 실험의 계산에 쓰는 칸은 1D-13C-shift × 거울상 하나다. 나머지는 대조군 제안에만 쓴다. 3차: 거울상 칸에 조건 environment=achiral을 붙였다.",
+   "methods": {
+    "1D-13C-shift": {
+     "nucleus": "13C",
+     "dimensionality": 1,
+     "observes": "탄소별 화학적 이동"
+    },
+    "DEPT-13C": {
+     "nucleus": "13C",
+     "dimensionality": 1,
+     "observes": "탄소에 붙은 수소 수(CH3/CH2/CH/C)"
+    },
+    "HSQC": {
+     "nucleus": "1H-13C",
+     "dimensionality": 2,
+     "observes": "한 결합 C–H 연결"
+    },
+    "HMBC": {
+     "nucleus": "1H-13C",
+     "dimensionality": 2,
+     "observes": "2–3 결합 C–H 연결"
+    },
+    "pH-titration-NMR": {
+     "nucleus": "13C or 1H",
+     "dimensionality": 1,
+     "observes": "pH에 따른 이동 변화"
+    },
+    "chiral-analysis": {
+     "nucleus": "-",
+     "dimensionality": "-",
+     "observes": "키랄 환경에서의 차이 (키랄 이동 시약, 키랄 HPLC)"
+    }
+   },
+   "capability": [
+    {
+     "method": "1D-13C-shift",
+     "alt": "거울상",
+     "value": "원리상 불가",
+     "basis": "비키랄 환경에서 거울상은 모든 NMR 매개변수가 같다 (키랄 용매·이동 시약이 있으면 성립하지 않는다)",
+     "grade": "D",
+     "condition": {
+      "environment": "achiral"
+     }
+    },
+    {
+     "method": "1D-13C-shift",
+     "alt": "위치 이성질체",
+     "value": "조건부",
+     "basis": "예측 오차와 피크 수(대칭)에 달려 있다",
+     "grade": "D"
+    },
+    {
+     "method": "1D-13C-shift",
+     "alt": "호변이성체",
+     "value": "조건부",
+     "basis": "교환 속도가 느리면 각 형태, 빠르면 평균이 보인다",
+     "grade": "D"
+    },
+    {
+     "method": "1D-13C-shift",
+     "alt": "양성자화 상태",
+     "value": "조건부",
+     "basis": "pH·용매가 기록돼 있어야 해석할 수 있다",
+     "grade": "D"
+    },
+    {
+     "method": "DEPT-13C",
+     "alt": "위치 이성질체",
+     "value": "조건부",
+     "basis": "치환 위치가 CHn 수를 바꿀 때만",
+     "grade": "D"
+    },
+    {
+     "method": "DEPT-13C",
+     "alt": "거울상",
+     "value": "원리상 불가",
+     "basis": "비키랄 환경에서 거울상은 모든 NMR 매개변수가 같다 (키랄 용매·이동 시약이 있으면 성립하지 않는다)",
+     "grade": "D",
+     "condition": {
+      "environment": "achiral"
+     }
+    },
+    {
+     "method": "HSQC",
+     "alt": "위치 이성질체",
+     "value": "조건부",
+     "basis": "C–H 짝은 보이나 원거리 연결은 안 보인다",
+     "grade": "D"
+    },
+    {
+     "method": "HSQC",
+     "alt": "거울상",
+     "value": "원리상 불가",
+     "basis": "비키랄 환경에서 거울상은 모든 NMR 매개변수가 같다 (키랄 용매·이동 시약이 있으면 성립하지 않는다)",
+     "grade": "D",
+     "condition": {
+      "environment": "achiral"
+     }
+    },
+    {
+     "method": "HMBC",
+     "alt": "위치 이성질체",
+     "value": "가름",
+     "basis": "치환 위치 주변의 2–3 결합 연결이 달라진다 (대개)",
+     "grade": "D"
+    },
+    {
+     "method": "HMBC",
+     "alt": "거울상",
+     "value": "원리상 불가",
+     "basis": "비키랄 환경에서 거울상은 모든 NMR 매개변수가 같다 (키랄 용매·이동 시약이 있으면 성립하지 않는다)",
+     "grade": "D",
+     "condition": {
+      "environment": "achiral"
+     }
+    },
+    {
+     "method": "pH-titration-NMR",
+     "alt": "양성자화 상태",
+     "value": "가름",
+     "basis": "pKa 부근에서 이동이 변한다",
+     "grade": "D"
+    },
+    {
+     "method": "chiral-analysis",
+     "alt": "거울상",
+     "value": "가름",
+     "basis": "키랄 환경에서 거울상이 달라진다",
+     "grade": "D"
+    }
+   ]
+  },
+  "experiments/nmr_pilot4/criteria.json": {
+   "_설명": "기준 등록부 (3차 사전등록 5절). 상태: DRAFT / ACTIVE / RETIRED. 과거 기록은 덮어쓰지 않는다.",
+   "criteria": [
+    {
+     "id": "CAP-1D13C-ENANT",
+     "version": 1,
+     "state": "RETIRED",
+     "supersedes": null,
+     "rule": "1D 13C × 거울상 = 원리상 불가 (조건 없음)",
+     "grade": "D",
+     "why_retired": "비키랄 환경 조건을 확인하지 않음 (AVF 검토 지적, 2026-12-20)"
+    },
+    {
+     "id": "CAP-1D13C-ENANT",
+     "version": 2,
+     "state": "DRAFT",
+     "supersedes": 1,
+     "rule": "1D 13C × 거울상 = 원리상 불가, 조건 environment=achiral. 용매 기록 있으면 확인(기록 기준), 없으면 미확인→보류",
+     "grade": "D"
+    },
+    {
+     "id": "PRED-P1",
+     "version": 1,
+     "state": "DRAFT",
+     "supersedes": null,
+     "rule": "환경 해시 일치 중앙값, 자격 모든 탄소 r_used ≥ 2",
+     "grade": "R"
+    },
+    {
+     "id": "PRED-P2",
+     "version": 1,
+     "state": "DRAFT",
+     "supersedes": null,
+     "rule": "r_used ≥ 2는 P1 값, r_used = 1은 v2(그래디언트 부스팅) 값, 자격 모든 탄소 r_used ≥ 1",
+     "grade": "R"
+    },
+    {
+     "id": "MATCH-M",
+     "version": 1,
+     "state": "DRAFT",
+     "supersedes": null,
+     "rule": "서로 다른 피크 목록, 순서 보존 짝짓기, M ≤ T (T = 보정 묶음 95번째 백분위수)",
+     "grade": "R"
+    },
+    {
+     "id": "PEAKCOUNT",
+     "version": 1,
+     "state": "RETIRED",
+     "supersedes": null,
+     "rule": "n_obs > n_pred(입체 무시 대칭 등급)이면 불일치",
+     "grade": "R",
+     "why_retired": "부분입체 위치 탄소를 한 등급으로 묶어 참 구조 3건 오배제 (2차 사후 진단)"
+    },
+    {
+     "id": "PEAKCOUNT",
+     "version": 2,
+     "state": "DRAFT",
+     "supersedes": 1,
+     "rule": "부분입체 위치 쌍(쌍둥이 위치 + 입체 중심 존재)을 두 피크로 나눈 n_pred로 센다",
+     "grade": "R"
+    },
+    {
+     "id": "OVERLAP",
+     "version": 1,
+     "state": "RETIRED",
+     "supersedes": null,
+     "rule": "겹침 확률 = 독립 정규 오차 가정, 곱 ≥ 0.01",
+     "grade": "R",
+     "combination": "독립",
+     "why_retired": "비슷한 환경 탄소의 오차 상관을 무시해 참 구조 12건 오배제 (2차 사후 진단)"
+    },
+    {
+     "id": "OVERLAP",
+     "version": 2,
+     "state": "DRAFT",
+     "supersedes": 1,
+     "rule": "이웃 피크 겹침 확률을 (|d| 구간 × 환경 공유 수준) 경험 빈도로, 곱 ≥ 0.01",
+     "grade": "R",
+     "combination": "쌍 안 상관은 경험 빈도에 포함, 겹침 사이 독립은 가정"
+    },
+    {
+     "id": "PEAKCOUNT",
+     "version": 3,
+     "state": "DRAFT",
+     "supersedes": 2,
+     "rule": "같은 위상 등급 탄소를 표지 치환 시험(새 잠재 입체 요소가 이중 결합이거나 표지 분자에 잠재 입체 요소 ≥ 2)과 아마이드 N-알킬 규칙으로 갈릴 수 있게 나눈다",
+     "grade": "R",
+     "known_limits": [
+      "C2 축으로 같은 탄소를 갈린다고 볼 수 있음(판별력만 약해지는 쪽)",
+      "회전 장벽은 아마이드만"
+     ]
+    },
+    {
+     "id": "OVERLAP",
+     "version": 3,
+     "state": "DRAFT",
+     "supersedes": 2,
+     "rule": "겹침 경험 확률을 (z = |d|/√(s₁²+s₂²) 구간 × 환경 공유 수준 세 단계 ≤0 / 1–2 / ≥3)으로, 곱 ≥ 0.01",
+     "grade": "R",
+     "combination": "쌍 안 상관은 경험 빈도에 포함, 겹침 사이 독립은 가정"
+    }
+   ]
+  }
+ }
+}

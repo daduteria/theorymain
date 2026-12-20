@@ -1,0 +1,20 @@
+{
+ "name": "가상 시나리오 값을 경험적 주장의 근거로 건다 (I14)",
+ "expect_rule": 44,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "evid.add",
+    "payload": {
+     "id": "EVD-9001",
+     "obs": "OBS-0002",
+     "claim": "CLM-0001",
+     "stance": "supports",
+     "why": "고정물"
+    }
+   }
+  ]
+ }
+}

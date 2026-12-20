@@ -1,0 +1,34 @@
+{
+ "name": "원천 칸이 모두 null 인 실측 (모른다는 기록)",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": null,
+     "uncertainty": null,
+     "conditions": {},
+     "origin": {
+      "group": null,
+      "dataset": null,
+      "instrument": null,
+      "lot": null,
+      "sample": null,
+      "method_class": null
+     },
+     "version": null,
+     "scope": null,
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     }
+    }
+   }
+  ]
+ }
+}

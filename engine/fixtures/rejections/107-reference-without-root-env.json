@@ -1,0 +1,21 @@
+{
+ "name": "참조에 root_env 가 없다",
+ "expect_rule": 31,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "ext.add",
+    "payload": {
+     "id": "EXT-9001",
+     "mode": "reference",
+     "repo": "r",
+     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "path": "a.json",
+     "sha256": "e346432021b04179518d9614f3560ccd71354a4ee101ddcb893d6959a9d6301c"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "판정이 실행보다 앞선다",
+ "expect_rule": 36,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "prereg.judge",
+    "payload": {
+     "id": "PRE-0001",
+     "run": 17,
+     "verdict": "agree",
+     "exploratory": true,
+     "why": "고정물"
+    }
+   },
+   {
+    "kind": "run.add",
+    "payload": {
+     "prereg": "PRE-0001",
+     "engine": "e",
+     "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+     "output": {
+      "cAMP_final": 2297
+     }
+    }
+   }
+  ]
+ }
+}
