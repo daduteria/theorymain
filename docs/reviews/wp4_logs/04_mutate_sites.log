@@ -1,0 +1,5 @@
+✗ engine/ledger.mjs:191 을 꺼도 시험이 통과 — rep?.err('namespaces.jsonl', 16, '번호 사전이 없다'); return out; }
+✗ engine/ledger.mjs:288 을 꺼도 시험이 통과 — rep.err(at, 31, '참조 path 는 저장소 안의 상대 경로여야 한다');
+✗ engine/ledger.mjs:394 을 꺼도 시험이 통과 — rep.err(at, 34, 'criteria 키가 없다 — 기준이 없으면 null 로 명시한다');
+
+호출 자리 159곳 중 156곳이 시험에 지켜진다 (98.1%)

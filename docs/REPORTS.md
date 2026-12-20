@@ -33,6 +33,7 @@
 | 12-20 | [MVP 계획서 05 확인·단계 A 감사](reviews/MVP05_STAGE_A_AUDIT.md) | M0·make-bio-database·NMR 실행 감사, 재사용 분류, NMR 규칙 구멍 5개 확인 | D3 ④안 권장(확정은 사용자). 라이선스 확인 필요 |
 | 12-20 | [단계 B 보고서 — K0 커널과 참조 어댑터](reviews/STAGE_B_REPORT.md) | D3 ④ 실행: M0 포크 원장 `engine/`, 근거 지위 네 갈래, make-bio-database 참조 어댑터(복사 없음), NMR 계약 R-A..R-J. 로그 `reviews/stage_b_logs/` | 시험 134/134, 규칙 23/23·검사 자리 113/116 지켜짐, NMR 결함 5개 해결(실제 기록 53,200건 거부 0, Python 대조 불일치 0). 사용 권한은 U |
 | 12-20 | [WP3 보고서 — 정당화·대안 판별·층별 상한](reviews/WP3_REPORT.md) | K0 본체: 사건 7종, 규칙 50–57, `support`·`ceiling`·`review_queue`·`independent`. 로그 `reviews/wp3_logs/` | 시험 210/210, 규칙 31/31·계산 규칙 23/23 지켜짐, I01–I12·I14·I15·I17–I20·원문 사례 3개 통과(고정물). 실제 사례 판정 0건 |
+| 12-20 | [WP4 보고서 — 판정 보고서·변경 영향·과거 시점](reviews/WP4_REPORT.md) | `report`·`impact`(미리보기)·`asof`, 샘플 보고서 3장(합성) `generated/samples/`. 로그 `reviews/wp4_logs/` | 시험 239/239, 규칙 31/31·계산 규칙 33/33·검사 자리 156/159 지켜짐. 검사기 오류 1건 정정. 실제 사례 보고서 0건 |
 
 ## 3. NMR 검증 실험
 ### 3.1 종합

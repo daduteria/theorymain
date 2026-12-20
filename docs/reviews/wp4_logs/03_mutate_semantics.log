@@ -1,0 +1,39 @@
+✓ 판정 없는 전제 = 보류 — 빨개진 고정물: I03b-pending-not-false.json
+✓ 판정 없는 링크 = 보류 — 빨개진 고정물: I03-unknown-propagates-as-pending.json, I03b-pending-not-false.json, I20a-override-supports-with-flag.json, I20b-override-flag-propagates.json
+✓ 링크 판정값 반영 (I08) — 빨개진 고정물: I08-bad-link-no-support.json, impact-6-ceiling-drops.json, origcase-2b-nadh-kcat-pending.json
+✓ 판정 없는 충분성·공동 조건 = 보류 — 빨개진 고정물: I03b-pending-not-false.json
+✓ 최소 고정점 (I10 순환) — 빨개진 고정물: I10-circular-support.json
+✓ 맥락 이전 차단 (I07) — 빨개진 고정물: I07-context-transfer-blocked.json, origcase-3-simulator-context.json
+✓ 철회한 관측은 전제 탈락 (I05) — 빨개진 고정물: I05b-blocked-path-reason.json, impact-1b-I13-asof-now.json, impact-2a-retract-independent-kept.json, impact-2b-retract-surviving-path.json
+✓ 흉내 대안은 보류 (I17) — 빨개진 고정물: I17a-open-alternative-caps-ceiling.json, I17b-alternative-named-as-reason.json, I17d-cannot-discriminate-stays.json, R1-review-queue-order.json
+✓ 가름 판별이 대안을 푼다 (I17) — 빨개진 고정물: I17c-spike-recovery-resolves.json, I17e-numbers-discriminate.json
+✓ 공통 오류 넘김에 상쇄 조건 필요 (I19) — 빨개진 고정물: I19a-shared-error-without-cancel.json
+✓ 상쇄 조건 성립이면 넘김 (I19) — 빨개진 고정물: I19b-shared-error-with-cancel.json
+✓ undercut 은 링크를 막는다 (I15) — 빨개진 고정물: I15a-undercut-blocks-link-only.json
+✓ rebut 은 심사된 반대 경로만 (I15) — 빨개진 고정물: I15b-rebut-unreviewed-pending.json
+✓ rebut 은 반영된다 (I15) — 빨개진 고정물: I15c-rebut-reviewed-conflict.json
+✓ 넘김 표지 전파 (I20) — 빨개진 고정물: I20b-override-flag-propagates.json, impact-8-override-propagates.json
+✓ 넘김은 보류를 지지로 (I20) — 빨개진 고정물: I20a-override-supports-with-flag.json, I20b-override-flag-propagates.json, impact-8-override-propagates.json
+✓ 조건부 조건 기록 (I04) — 빨개진 고정물: I04-approximation-within-range.json
+✓ 토대 공유는 독립 아님 (I06) — 빨개진 고정물: I06-shared-lot-not-independent.json
+✓ 같은 관측 원천은 독립 아님 (I12) — 빨개진 고정물: I12-derived-copies-not-independent.json, impact-3b-shared-foundation-named.json, 보고서 샘플 불일치
+✗ 샘플이 다시 만든 것과 다르다
+✓ 검토 순서: 흉내 전제 앞으로 — 빨개진 고정물: R1-review-queue-order.json
+✓ 상한은 지지된 층까지 — 빨개진 고정물: I17a-open-alternative-caps-ceiling.json, I17b-alternative-named-as-reason.json, I17d-cannot-discriminate-stays.json, I19a-shared-error-without-cancel.json
+✓ 경로 사이 OR — 빨개진 고정물: I05-independent-path-keeps-claim.json, I10b-circle-with-ground.json, impact-2a-retract-independent-kept.json, impact-2c-no-over-propagation.json
+✓ 전제 명제 상태 물려받음 (I03) — 빨개진 고정물: I03-unknown-propagates-as-pending.json, I10-circular-support.json
+✓ 원천 철회는 파생 전제를 막는다 (I06) — 빨개진 고정물: impact-3a-shared-foundation-no-alternative.json, impact-3b-shared-foundation-named.json, 보고서 샘플 불일치
+✗ 샘플이 다시 만든 것과 다르다, 샘플이 다시 만든 것과 다르다
+✓ 영향: 막힌 경로 — 빨개진 고정물: impact-2a-retract-independent-kept.json, impact-2b-retract-surviving-path.json, impact-3a-shared-foundation-no-alternative.json, impact-3b-shared-foundation-named.json
+✓ 영향: 살아남은 독립 경로 — 빨개진 고정물: impact-2a-retract-independent-kept.json, impact-2b-retract-surviving-path.json
+✓ 영향: 토대 공유 경로 쌍 — 빨개진 고정물: impact-3b-shared-foundation-named.json, 보고서 샘플 불일치
+✗ 샘플이 다시 만든 것과 다르다
+✓ 영향: 경로만 막힌 명제는 하위로 번지지 않음 — 빨개진 고정물: impact-2c-no-over-propagation.json
+✓ 영향: 하위 주장 — 빨개진 고정물: impact-4-downstream.json
+✓ 영향: 상한 변화 — 빨개진 고정물: impact-6-ceiling-drops.json, 보고서 샘플 불일치
+✗ 샘플이 다시 만든 것과 다르다
+✓ 영향: 넘김 표시 — 빨개진 고정물: impact-8-override-propagates.json
+✓ 영향: 보류로 바뀐 이유 — 빨개진 고정물: impact-7-new-alternative.json
+✓ 과거 시점 last-N (I13) — 빨개진 고정물: impact-1a-I13-asof-before-retraction.json
+
+의미 규칙 33개 중 33개가 시험에 지켜진다
