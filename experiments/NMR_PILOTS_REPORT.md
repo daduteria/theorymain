@@ -220,5 +220,6 @@
 | `nmr_pilot4/` | 4차: common4.py(표지 시험, z 모델), build4/judge4, rules4.py, RESULTS, AUDIT(재현 감사), export/(엑셀, 보고서, 변환 스크립트) |
 | `NMR_PRINCIPLES.md` | 분류 원리: 이성질체, 위상 관계, 확률, 동위원소 표지 |
 | `NMR_PILOTS_REPORT.md` | 이 문서 |
+| `NMR_REVIEW04_SEED_REPORT.md` | 검토 04 대조, 결정론·씨앗 점검 보고서 |
 
 재현에 필요한 데이터 파일은 리포에 없다(nmrshiftdb2 공개 배포본, 위 해시로 확인). 각 차수 RESULTS의 재현 절에 명령이 있다.

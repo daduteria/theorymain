@@ -63,7 +63,7 @@
 - NMR 4차 사전 실험(2026-12-20): 부분입체 위치를 표지 치환 시험으로 일반화. 새 시험 묶음 2,000개(1–3차와 연결 구조 키 겹침 0)에서 **사전등록 기준 통과**: 참 구조 일치 91.7%(하한 90.5%), 화합물 단위 위험 상한 4.07%, 수행률 50.9%, 기록 35,040개 검증 통과. z 겹침 모델은 효과 미확인(씨앗 잡음 안). 범위: nmrshiftdb2 안의 피크 목록까지, 외부 자료·원시 스펙트럼은 미확인. [experiments/nmr_pilot4/RESULTS.md](../experiments/nmr_pilot4/RESULTS.md)
 - NMR 1–4차 전 과정 보고서: [experiments/NMR_PILOTS_REPORT.md](../experiments/NMR_PILOTS_REPORT.md), 분류 원리: [experiments/NMR_PRINCIPLES.md](../experiments/NMR_PRINCIPLES.md)
 - NMR 4차 재현 감사(2026-12-20): 판정 커밋 f3698a1의 코드를 따로 꺼내 해시 조건을 바꿔 두 번 재실행했다. 결과 JSON 5개와 준비 산출물 모두 바이트 동일(차이 0). 범위는 같은 기계 자기 재현이고 독립 재현은 미확인. [experiments/nmr_pilot4/AUDIT.md](../experiments/nmr_pilot4/AUDIT.md)
-- 결정론·씨앗 점검(2026-12-20, 외부 검토 04): 무작위가 들어가는 곳은 씨앗 두 개(묶음 순서 20261220, 경사 부스팅 20261221)뿐이다. 스레드 수를 바꿔도 결과는 같았다. 경사 부스팅 씨앗을 바꾸면 B는 여전히 통과(하한 90.2–90.6%)하지만, 화합물 41–49개의 판정이 바뀐다. 검토 04(분자군별 적용 범위 설계)는 5차 후보로 대조 완료. [AUDIT.md 7절](../experiments/nmr_pilot4/AUDIT.md), [보고서 8-2절](../experiments/NMR_PILOTS_REPORT.md)
+- 결정론·씨앗 점검(2026-12-20, 외부 검토 04): 무작위가 들어가는 곳은 씨앗 두 개(묶음 순서 20261220, 경사 부스팅 20261221)뿐이다. 스레드 수를 바꿔도 결과는 같았다. 경사 부스팅 씨앗을 바꾸면 B는 여전히 통과(하한 90.2–90.6%)하지만, 화합물 41–49개의 판정이 바뀐다. 검토 04(분자군별 적용 범위 설계)는 5차 후보로 대조 완료. [AUDIT.md 7절](../experiments/nmr_pilot4/AUDIT.md), [보고서 8-2절](../experiments/NMR_PILOTS_REPORT.md), 종합 보고서: [experiments/NMR_REVIEW04_SEED_REPORT.md](../experiments/NMR_REVIEW04_SEED_REPORT.md)
 - 검증 실험 가이드북(1–4차 절차·피드백 정리): [docs/VALIDATION_GUIDEBOOK.md](VALIDATION_GUIDEBOOK.md)
 
 ### P1 · 커널 ①–③ + 인터뷰 시작 (2–3주)
