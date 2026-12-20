@@ -125,7 +125,7 @@
 - `engine/adapters/nmr/contract.mjs`, `criteria_scope.json`, `fixtures/{reject 6, accept 1}/`
 - `engine/verify/biodb_check.mjs`, `nmr_parity.mjs`, `rules4_batch.py`, `nmr_dump_records.py`, `mutate_checker.mjs`
 - `data/ledger/{log.jsonl, head.json, meta.json, namespaces.jsonl, STATUS.md, ext/EXT-0001.json}`
-- `.github/workflows/engine-check.yml`: GitHub에서 실행되는지는 U
+- `.github/workflows/engine-check.yml`: GitHub Actions에서 커밋 54db21c로 실행, 성공(R)
 - `docs/reviews/STAGE_B_REPORT.md`(이 문서), `docs/reviews/stage_b_logs/`
 
 **고친 파일**

@@ -82,7 +82,7 @@ engine/SCHEMA.md           사건 종류와 규칙 번호표
 - [x] 21개 거부 사례를 새 사건 형식으로 옮긴다. → `engine/fixtures/rejections/` (`ported_from` 칸)
 - [x] 빈 원장 + 시드 사건 몇 개로 `check`가 통과하는지 본다. → 씨앗 15사건, error 0
 - [x] `test.mjs`에 기대 상태 사례(`expect/`) 실행 경로를 추가한다. WP2–WP4가 쓴다. → 기대 4·수용 5
-- [x] CI 설정(M0의 `.github/workflows/check.yml`)을 옮긴다. → `.github/workflows/engine-check.yml` (GitHub에서 실행 여부는 U)
+- [x] CI 설정(M0의 `.github/workflows/check.yml`)을 옮긴다. → `.github/workflows/engine-check.yml` (GitHub Actions 54db21c 성공, R)
 
 ## 완료 조건
 - `node engine/test.mjs` → 거부 21/21, 규칙마다 실제로 그 규칙에 걸리는 사례가 있다.
