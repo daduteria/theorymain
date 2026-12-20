@@ -1,0 +1,29 @@
+{
+ "method": {
+  "technique": "NMR",
+  "nucleus": "13C",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "candidate_role": "alternative",
+ "purpose": "judgment",
+ "criteria": [
+  {
+   "id": "CAP-1D13C-ENANT",
+   "version": 2
+  }
+ ],
+ "condition": {
+  "environment": "achiral",
+  "status": "확인(기록 기준)"
+ },
+ "assumptions_unverified": [
+  "키랄 이동 시약 미사용"
+ ],
+ "alt_kind": "거울상",
+ "result": "가를 수 없음(방법상 불가)"
+}

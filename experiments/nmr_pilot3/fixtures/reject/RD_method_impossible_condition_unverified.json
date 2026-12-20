@@ -1,0 +1,28 @@
+{
+ "method": {
+  "technique": "NMR",
+  "nucleus": "13C",
+  "dimensionality": 1
+ },
+ "observation": {
+  "representation": "distinct_peak_list",
+  "assignment_used": false
+ },
+ "method_id": "1D-13C-shift",
+ "candidate_role": "alternative",
+ "purpose": "judgment",
+ "criteria": [
+  {
+   "id": "CAP-1D13C-ENANT",
+   "version": 2
+  }
+ ],
+ "condition": {
+  "environment": "achiral",
+  "status": "미확인"
+ },
+ "assumptions_unverified": [],
+ "alt_kind": "거울상",
+ "result": "가를 수 없음(방법상 불가)",
+ "_expect": "R-D"
+}

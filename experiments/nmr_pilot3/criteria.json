@@ -1,0 +1,82 @@
+{
+ "_설명": "기준 등록부 (3차 사전등록 5절). 상태: DRAFT / ACTIVE / RETIRED. 과거 기록은 덮어쓰지 않는다.",
+ "criteria": [
+  {
+   "id": "CAP-1D13C-ENANT",
+   "version": 1,
+   "state": "RETIRED",
+   "supersedes": null,
+   "rule": "1D 13C × 거울상 = 원리상 불가 (조건 없음)",
+   "grade": "D",
+   "why_retired": "비키랄 환경 조건을 확인하지 않음 (AVF 검토 지적, 2026-12-20)"
+  },
+  {
+   "id": "CAP-1D13C-ENANT",
+   "version": 2,
+   "state": "DRAFT",
+   "supersedes": 1,
+   "rule": "1D 13C × 거울상 = 원리상 불가, 조건 environment=achiral. 용매 기록 있으면 확인(기록 기준), 없으면 미확인→보류",
+   "grade": "D"
+  },
+  {
+   "id": "PRED-P1",
+   "version": 1,
+   "state": "DRAFT",
+   "supersedes": null,
+   "rule": "환경 해시 일치 중앙값, 자격 모든 탄소 r_used ≥ 2",
+   "grade": "R"
+  },
+  {
+   "id": "PRED-P2",
+   "version": 1,
+   "state": "DRAFT",
+   "supersedes": null,
+   "rule": "r_used ≥ 2는 P1 값, r_used = 1은 v2(그래디언트 부스팅) 값, 자격 모든 탄소 r_used ≥ 1",
+   "grade": "R"
+  },
+  {
+   "id": "MATCH-M",
+   "version": 1,
+   "state": "DRAFT",
+   "supersedes": null,
+   "rule": "서로 다른 피크 목록, 순서 보존 짝짓기, M ≤ T (T = 보정 묶음 95번째 백분위수)",
+   "grade": "R"
+  },
+  {
+   "id": "PEAKCOUNT",
+   "version": 1,
+   "state": "RETIRED",
+   "supersedes": null,
+   "rule": "n_obs > n_pred(입체 무시 대칭 등급)이면 불일치",
+   "grade": "R",
+   "why_retired": "부분입체 위치 탄소를 한 등급으로 묶어 참 구조 3건 오배제 (2차 사후 진단)"
+  },
+  {
+   "id": "PEAKCOUNT",
+   "version": 2,
+   "state": "DRAFT",
+   "supersedes": 1,
+   "rule": "부분입체 위치 쌍(쌍둥이 위치 + 입체 중심 존재)을 두 피크로 나눈 n_pred로 센다",
+   "grade": "R"
+  },
+  {
+   "id": "OVERLAP",
+   "version": 1,
+   "state": "RETIRED",
+   "supersedes": null,
+   "rule": "겹침 확률 = 독립 정규 오차 가정, 곱 ≥ 0.01",
+   "grade": "R",
+   "combination": "독립",
+   "why_retired": "비슷한 환경 탄소의 오차 상관을 무시해 참 구조 12건 오배제 (2차 사후 진단)"
+  },
+  {
+   "id": "OVERLAP",
+   "version": 2,
+   "state": "DRAFT",
+   "supersedes": 1,
+   "rule": "이웃 피크 겹침 확률을 (|d| 구간 × 환경 공유 수준) 경험 빈도로, 곱 ≥ 0.01",
+   "grade": "R",
+   "combination": "쌍 안 상관은 경험 빈도에 포함, 겹침 사이 독립은 가정"
+  }
+ ]
+}
