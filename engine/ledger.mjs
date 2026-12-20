@@ -7,6 +7,10 @@
 //   node engine/ledger.mjs apply <ops.json>   사건 덧붙이기 (유일한 쓰기 길)
 //   node engine/ledger.mjs read <ID>          한 개체와 계산된 상태
 //   node engine/ledger.mjs foundation <OBS-ID>... [--json]   원천 닫힘과 독립 원천 구간
+//   node engine/ledger.mjs status <CLM-ID> [--json]          현재 지지와 판단 축 (WP3)
+//   node engine/ledger.mjs ceiling <CLM-ID> [--json]         층별 상한과 막은 대안
+//   node engine/ledger.mjs review <CLM-ID> [--json]          검토 순서
+//   node engine/ledger.mjs independent <PTH> <PTH> [--json]  두 경로의 독립
 //
 // 포크 원본: theorymain `claude/awesome-galileo-ek70g8` 9d7edbd `tools/ledger.mjs` (M0).
 // 가져온 것: 정준 직렬화, 해시 사슬, 끝 해시, 줄지 않는 카운터, 번호 사전, apply 단일 쓰기 길,
@@ -19,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateObservation, OBS_KINDS, EVIDENCE_ROLE, statusOf } from './contracts/obs.mjs';
+import { JUSTIFY_KINDS, JUSTIFY_NS, emptyJustify, replayJustify, validateJustify, evaluate, support, ceiling, reviewQueue, independent } from './justify.mjs';
 
 // AITIA_LEDGER_ROOT 는 거부 말뭉치가 임시 사본을 검사할 때만 쓴다.
 const ROOT = process.env.AITIA_LEDGER_ROOT
@@ -54,6 +59,7 @@ const EVENT_KINDS = new Set([
   'evid.add',
   'ext.add',
   'prereg.add', 'run.add', 'prereg.judge',
+  ...JUSTIFY_KINDS,   // WP3 정당화·대안 판별 (engine/justify.mjs)
 ]);
 // 명제 유형 (CORE_ENGINE 5.1, theory 48 D02)
 const CLAIM_TYPES = new Set(['empirical', 'hypothesis', 'approximation', 'decision', 'formal']);
@@ -116,6 +122,7 @@ export function readLog(rep) {
 // ── 사건 재생 → 상태 (저장하지 않고 매번 계산) ────────────────────
 export function replay(events, rep) {
   const claims = new Map(), obs = new Map(), evids = new Map(), exts = new Map(), pregs = new Map(), runs = [];
+  const J = emptyJustify();
   const reviseOf = (m, p, at, what) => {
     const x = m.get(p.id);
     if (!x) { rep?.err(at, 20, `없는 ${what}을(를) 고친다: ${p.id}`); return; }
@@ -167,9 +174,11 @@ export function replay(events, rep) {
         pg.judgements.push({ ...e.payload, seq: e.seq, at: e.at });
         break;
       }
+      default:
+        if (JUSTIFY_KINDS.includes(e.kind)) replayJustify(J, e, p, at, rep, retireOf);
     }
   }
-  return { claims, obs, evids, exts, pregs, runs };
+  return { claims, obs, evids, exts, pregs, runs, ...J };
 }
 
 // ── 번호 사전 (규칙 16) ───────────────────────────────────────────
@@ -423,6 +432,7 @@ export function validate(state, rep) {
       CLM: maxOf(claims.keys(), /^CLM-(\d+)$/), OBS: maxOf(obs.keys(), /^OBS-(\d+)$/),
       EVD: maxOf(evids.keys(), /^EVD-(\d+)$/), EXT: maxOf(exts.keys(), /^EXT-(\d+)$/),
       PRE: maxOf(pregs.keys(), /^PRE-(\d+)$/),
+      ...Object.fromEntries(JUSTIFY_NS.map(([ns, key]) => [ns, maxOf(state[key].keys(), new RegExp(`^${ns}-(\\d+)$`))])),
     };
     for (const [k, v] of Object.entries(used)) {
       if (v === 0) continue;
@@ -431,6 +441,9 @@ export function validate(state, rep) {
       else if (next <= v) rep.err('meta.json', 15, `카운터 next.${k}=${next} 가 쓰인 최대 번호 ${v} 보다 크지 않다`);
     }
   } else rep.err('meta.json', 15, '카운터 파일이 없다');
+
+  // ── 정당화·대안 판별 (규칙 50–57, engine/justify.mjs)
+  validateJustify(state, rep, (id) => !!idKind(id, nss));
   return state;
 }
 
@@ -503,7 +516,18 @@ function genStatus(state) {
     const x = exts.get(id);
     L.push(`| ${id} | ${x.mode ?? 'snapshot'} | ${esc(x.repo)} | ${x.commit ? String(x.commit).slice(0, 7) : `받은 날 ${x.retrieved}`} | ${esc(x.path)} |`);
   }
-  L.push('', `근거 연결 ${evids.size}개.`);
+  if (state.paths.size) {
+    const ev = evaluate(state);
+    L.push('', '## 정당화 (WP3)', '', '| 명제 | 현재 지지 | 상한 | 경로 | 넘김 | 미해결 대안 |', '|---|---|---|---|---|---|');
+    for (const id of [...claims.keys()].sort()) {
+      const st = ev.status.get(id), ps = ev.livePaths.filter((p) => p.target === id);
+      if (!ps.length && !st.rebuts.length) continue;
+      const cl = ceiling(state, id, ev);
+      const open = ps.flatMap((p) => ev.detail.get(p.id).link.alts.filter((a) => a.value !== '예').map((a) => a.id));
+      L.push(`| ${id} | ${st.value} | ${cl.ceiling ?? '—'} | ${ps.map((p) => `${p.id} ${ev.pathVal.get(p.id)}`).join(', ')} | ${st.overridden ? st.overridden.join(', ') : ''} | ${open.join(', ') || '—'} |`);
+    }
+  }
+  L.push('', `근거 연결 ${evids.size}개.` + (state.paths.size ? ` 경로 ${state.paths.size} · 판정 ${state.assess.size} · 대안 ${state.alts.size} · 판별 ${state.discs.size} · 반박 ${state.defeats.size} · 넘김 ${state.overrides.size}.` : ''));
   return L.join('\n');
 }
 const GENERATED = [['data/ledger/STATUS.md', genStatus]];
@@ -521,7 +545,8 @@ export function build(state, { write }) {
 }
 
 // ── 쓰기 — 유일한 길 ──────────────────────────────────────────────
-const COUNTERS = [['CLM', /^CLM-(\d+)$/], ['OBS', /^OBS-(\d+)$/], ['EVD', /^EVD-(\d+)$/], ['EXT', /^EXT-(\d+)$/], ['PRE', /^PRE-(\d+)$/]];
+const COUNTERS = [['CLM', /^CLM-(\d+)$/], ['OBS', /^OBS-(\d+)$/], ['EVD', /^EVD-(\d+)$/], ['EXT', /^EXT-(\d+)$/], ['PRE', /^PRE-(\d+)$/],
+  ...JUSTIFY_NS.map(([ns]) => [ns, new RegExp(`^${ns}-(\\d+)$`)])];
 function cmdApply(file) {
   const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
   const ops = spec.ops || [];
@@ -606,6 +631,21 @@ function cmdRead(id) {
   console.error(`없는 번호: ${id}`); return 2;
 }
 
+function cmdJustify(cmd, args, json) {
+  const { state } = loadState();
+  const ids = args.filter((x) => !x.startsWith('--'));
+  let out;
+  if (cmd === 'independent') {
+    if (ids.length !== 2 || !ids.every((x) => state.paths.has(x))) { console.error('경로 번호 두 개가 필요하다'); return 2; }
+    out = independent(state, ids[0], ids[1], { foundation, independentSources });
+  } else {
+    if (!state.claims.has(ids[0])) { console.error(`없는 명제: ${ids[0]}`); return 2; }
+    out = { status: support, ceiling, review: reviewQueue }[cmd](state, ids[0]);
+  }
+  console.log(json ? canon(out) : JSON.stringify(out, null, 2));
+  return 0;
+}
+
 function cmdFoundation(ids, json) {
   const { state } = loadState();
   const roots = foundation(state.obs, ids);
@@ -625,8 +665,9 @@ if (invokedDirectly) {
     case 'apply': process.exit(cmdApply(rest[0]));
     case 'read': process.exit(cmdRead(rest[0]));
     case 'foundation': process.exit(cmdFoundation(rest.filter((x) => !x.startsWith('--')), rest.includes('--json')));
+    case 'status': case 'ceiling': case 'review': case 'independent': process.exit(cmdJustify(cmd, rest, rest.includes('--json')));
     default:
-      console.log('사용법: node engine/ledger.mjs <check|build|apply|read|foundation>');
+      console.log('사용법: node engine/ledger.mjs <check|build|apply|read|foundation|status|ceiling|review|independent>');
       process.exit(cmd ? 2 : 0);
   }
 }

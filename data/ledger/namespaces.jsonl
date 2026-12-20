@@ -3,3 +3,9 @@
 {"defined_by":"data/ledger/log.jsonl (evid.add)","examples":["EVD-0001"],"note":"관측→명제 근거 연결 (supports|contradicts, why)","ns":"EVD","pattern":"EVD-\\d{4}","status":"own"}
 {"defined_by":"data/ledger/log.jsonl (ext.add)","examples":["EXT-0001"],"note":"외부 자료. snapshot = 복사해 동결, reference = 복사하지 않고 고정 판의 해시만","ns":"EXT","pattern":"EXT-\\d{4}","status":"own"}
 {"defined_by":"data/ledger/log.jsonl (prereg.add)","examples":["PRE-0001"],"note":"사전등록. 기준은 실행 전에 박는다","ns":"PRE","pattern":"PRE-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (path.add)","examples":["PTH-0001"],"note":"정당화 경로. 대상 명제, 전제와 역할(9종), 링크 종류와 보증, 공동 조건·충분성","ns":"PTH","pattern":"PTH-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (assess.add)","examples":["ASM-0001"],"note":"사람의 적격성 판정 (전제·링크·공동 조건·충분성·상쇄 조건). 기준·판정자·이유·날짜","ns":"ASM","pattern":"ASM-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (defeat.add)","examples":["DEF-0001"],"note":"반박(rebut, 결론 반대) 또는 무효화(undercut, 링크 공격). via 경로가 심사돼야 효력","ns":"DEF","pattern":"DEF-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (alt.add)","examples":["ALT-0001"],"note":"경쟁 설명. 흉내(mimic)와 공통 오류(shared) 판단과 이유","ns":"ALT","pattern":"ALT-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (disc.add)","examples":["DSC-0001"],"note":"대안 판별. 대조군과 결과(가름|가를 수 없음|보류), 선택 수치 {delta, sigma, z}","ns":"DSC","pattern":"DSC-\\d{4}","status":"own"}
+{"defined_by":"data/ledger/log.jsonl (override.add)","examples":["OVR-0001"],"note":"보류 넘기기. 누가·언제·왜. 넘김 표지는 하류로 전파","ns":"OVR","pattern":"OVR-\\d{4}","status":"own"}

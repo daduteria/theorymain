@@ -223,6 +223,186 @@ EX('x4-empirical-without-measured', '경험적 주장에 실측 근거가 없으
   ev('obs.retract', { id: 'OBS-9001', why: '고정물 — 시료 오염' }),
 ], { cmd: 'read', id: 'CLM-9001', field: 'evidence.verdict' }, 'no-evidence');
 
+// ── WP3 정당화·대안 판별 (규칙 50–57, 불변식 I01–I20, 원문 사례 3개) ─────────
+const ASOF = '2026-12-20';
+const pre = (ref, role = '관측·추정', o = {}) => ({ ref, role, ...o });
+const pth = (id, target, premises, o = {}) => ({ id, target, premises: premises.map((p) => (typeof p === 'string' ? pre(p) : p)), link: { kind: 'causal', warrant: '고정물 보증' }, joint: null, sufficiency: null, context: null, ...o });
+const asm = (id, subject, value, o = {}) => ({ id, subject, value, criterion: '고정물 기준', by: '검토자-A', why: '고정물', asof: ASOF, ...o });
+const sP = (path, ref) => ({ kind: 'premise', path, ref });
+const sL = (path) => ({ kind: 'link', path });
+const sS = (path) => ({ kind: 'sufficiency', path });
+const sJ = (path) => ({ kind: 'joint', path });
+const alt = (id, path, mimic, o = {}) => ({ id, target: { path }, text: '고정물 대안', mimic: { value: mimic, why: '고정물' }, shared: { value: '아니오', why: '고정물' }, source: '사람', ...o });
+const dsc = (id, a, result, o = {}) => ({ id, alt: a, controls: ['OBS-9002'], result, criterion: '고정물 기준', by: '검토자-A', why: '고정물', ...o });
+const ovr = (id, target, o = {}) => ({ id, target, by: '검토자-A', why: '고정물 — 임시로 진행', asof: ASOF, ...o });
+const org = (k) => ({ group: `lab-${k}`, dataset: `ds-${k}`, instrument: `inst-${k}`, lot: `lot-${k}`, sample: `s-${k}`, method_class: 'assay' });
+// 한 경로를 모두 심사해 '예'로 만드는 묶음: 전제(각각 허용)·링크(적용 가능)·충분성(성립)·공동 조건(전제 둘 이상일 때)
+let asmN = 0;
+const nextAsm = () => `ASM-${String(9001 + asmN++).padStart(4, '0')}`;
+const vetted = (path, target, premises, o = {}, premValue = {}) => {
+  const p = pth(path, target, premises, o);
+  const out = [ev('path.add', p)];
+  for (const x of p.premises) out.push(ev('assess.add', asm(nextAsm(), sP(path, x.ref), premValue[x.ref] ?? '허용', premValue[x.ref + ':o'] || {})));
+  out.push(ev('assess.add', asm(nextAsm(), sL(path), '적용 가능')));
+  out.push(ev('assess.add', asm(nextAsm(), sS(path), '성립')));
+  if (p.premises.length > 1) out.push(ev('assess.add', asm(nextAsm(), sJ(path), '성립')));
+  return out;
+};
+const WX = (file, name, build, query, expect) => { asmN = 0; X.push({ file, name, events: build(), query, expect }); };
+const WP = (file, name, rule, build) => { asmN = 0; P(file, name, rule, app(...build())); };
+const obsA = () => ev('obs.add', measured({ id: 'OBS-9001', origin: org('A') }));
+const obsB = () => ev('obs.add', measured({ id: 'OBS-9002', origin: org('B') }));
+const c1 = (o = {}) => ev('claim.add', claim({ id: 'CLM-9001', ...o }));
+const c2 = (o = {}) => ev('claim.add', claim({ id: 'CLM-9002', ...o }));
+const ctxQ = (o) => ({ ...clone(ctx), ...o });
+
+// I01: 결과 방향(근거 연결의 지지·반박)은 전제 적격성을 바꾸지 않는다 — 47 §4.1 A–D 네 칸
+for (const [tag, elig, stance, want] of [['a', '허용', 'supports', '예'], ['b', '허용', 'contradicts', '예'], ['c', '부적격', 'supports', '아니오'], ['d', '부적격', 'contradicts', '아니오']])
+  WX(`I01${tag}-result-direction-vs-eligibility`, `I01 ${elig} 전제 × 결과 ${stance} → 전제 값 ${want}`, () => [c1(), obsA(), obsB(),
+    ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001'], {}, { 'OBS-9001': elig }),
+    ev('evid.add', { id: 'EVD-9001', obs: 'OBS-9002', claim: 'CLM-9001', stance, why: '고정물 — 결과' })],
+  { cmd: 'status', id: 'CLM-9001', field: 'paths.0.premises.0.value' }, want);
+WX('I02-ineligible-premise-no-support', 'I02 부적격 전제 경로는 결과가 맞아도 지지 못한다', () => [c1(), obsA(), obsB(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001'], {}, { 'OBS-9001': '부적격' }),
+  ev('evid.add', { id: 'EVD-9001', obs: 'OBS-9002', claim: 'CLM-9001', stance: 'supports', why: '고정물 — 결과는 맞음' })],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '지지 없음');
+WX('I02b-result-record-kept', 'I02 결과 기록은 그대로 남는다 (근거 연결 상태)', () => [c1(), obsA(), obsB(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001'], {}, { 'OBS-9001': '부적격' }),
+  ev('evid.add', { id: 'EVD-9001', obs: 'OBS-9002', claim: 'CLM-9001', stance: 'supports', why: '고정물 — 결과는 맞음' })],
+{ cmd: 'read', id: 'CLM-9001', field: 'evidence.verdict' }, 'evidence-linked');
+WX('I03-unknown-propagates-as-pending', 'I03 링크 판정이 없는 상류 보류가 하류로 보류 전파', () => [c1(), c2({ layer: '효과' }), obsA(),
+  ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-8001', sP('PTH-9001', 'OBS-9001'), '허용')), ev('assess.add', asm('ASM-8002', sS('PTH-9001'), '성립')),
+  ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')])],
+{ cmd: 'status', id: 'CLM-9002', field: 'status' }, '보류');
+WX('I03b-pending-not-false', 'I03 보류는 지지 없음(아니오)으로 바뀌지 않는다 — 이유에 판정 없음', () => [c1(), obsA(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001']))],
+{ cmd: 'status', id: 'CLM-9001', field: 'reasons.0.why' }, ['전제 OBS-9001(관측·추정): 적격성 판정 없음', '링크(causal): 링크 판정 없음', '충분성: 충분성 판정 없음']);
+const approxChain = (condWhy) => [ev('obs.add', simulated({ id: 'OBS-9003' })), ev('claim.add', claim({ id: 'CLM-9003', type: 'approximation', layer: null, context: undefined })),
+  ...vetted('PTH-9003', 'CLM-9003', [pre('OBS-9003', '모형·근사')]), c1(), obsA(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001', pre('CLM-9003', '모형·근사')], {}, { 'CLM-9003': '조건부', 'CLM-9003:o': { why: condWhy } })];
+WX('I04-approximation-within-range', 'I04 근사는 모형·근사 역할로 범위 조건을 달고만 쓰인다', () => approxChain('범위 0–10 nM 안에서만'),
+  { cmd: 'status', id: 'CLM-9001', field: 'reasons.0.conditions' }, ['조건부: 범위 0–10 nM 안에서만']);
+WX('I05-independent-path-keeps-claim', 'I05 P1 철회로 경로 A 가 막혀도 독립·충분한 경로 B 가 Q 를 유지', () => [c1(), obsA(), obsB(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002']),
+  ev('obs.retract', { id: 'OBS-9001', why: '고정물 — 시료 오염' })],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '범위 있는 지지');
+WX('I05b-blocked-path-reason', 'I05 막힌 경로 A 는 이유와 함께 아니오', () => [c1(), obsA(), obsB(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002']),
+  ev('obs.retract', { id: 'OBS-9001', why: '고정물 — 시료 오염' })],
+{ cmd: 'status', id: 'CLM-9001', field: 'paths.0.value' }, '아니오');
+WX('I06-shared-lot-not-independent', 'I06 같은 로트 L1 을 쓴 두 경로는 독립 대안이 아니다', () => [c1(),
+  ev('obs.add', measured({ id: 'OBS-9001', origin: { ...org('A'), lot: 'L1' } })), ev('obs.add', measured({ id: 'OBS-9002', origin: { ...org('B'), lot: 'L1' } })),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002'])],
+{ cmd: 'independent', ids: ['PTH-9001', 'PTH-9002'], field: 'value' }, '아니오');
+WX('I06b-distinct-origins-independent', 'I06 대조: 원천이 모두 다르면 독립', () => [c1(), obsA(), obsB(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002'])],
+{ cmd: 'independent', ids: ['PTH-9001', 'PTH-9002'], field: 'value' }, '예');
+const transfer = (tw) => [obsA(), c2({ context: ctxQ({ 관심량: '혈장 농도' }) }), ...vetted('PTH-9002', 'CLM-9002', ['OBS-9001']),
+  c1({ layer: '효과', context: ctxQ({ 관심량: '분비량' }) }), ...vetted('PTH-9001', 'CLM-9001', [pre('CLM-9002', '관측·추정')], {}, tw ? { 'CLM-9002:o': { transfer_why: tw } } : {})];
+WX('I07-context-transfer-blocked', 'I07 농도 근거 → 분비량 주장: 이전 판정 없으면 보류', () => transfer(null), { cmd: 'status', id: 'CLM-9001', field: 'status' }, '보류');
+WX('I07b-context-transfer-justified', 'I07 이전 판정(transfer_why)이 있으면 지지', () => transfer('청소율 측정으로 농도→분비량 환산 근거 확인'), { cmd: 'status', id: 'CLM-9001', field: 'status' }, '범위 있는 지지');
+WX('I08-bad-link-no-support', 'I08 전제가 적격이어도 링크가 잘못된 연결이면 지지 못한다 (검량 적합 → 인과)', () => [c1({ layer: '효과' }), obsA(),
+  ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-8001', sP('PTH-9001', 'OBS-9001'), '허용')),
+  ev('assess.add', asm('ASM-8002', sL('PTH-9001'), '잘못된 연결', { why: '검량선 적합은 인과를 말하지 않는다' })), ev('assess.add', asm('ASM-8003', sS('PTH-9001'), '성립'))],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '지지 없음');
+WX('I10-circular-support', 'I10 P→Q, Q→P 만 있으면 둘 다 지지 없음 (최소 고정점)', () => [c1(), c2(),
+  ...vetted('PTH-9001', 'CLM-9001', [pre('CLM-9002', '관측·추정')]), ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')])],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '지지 없음');
+WX('I10b-circle-with-ground', 'I10 대조: 순환에 독립 근거 하나가 들어오면 둘 다 지지', () => [c1(), c2(), obsA(),
+  ...vetted('PTH-9001', 'CLM-9001', [pre('CLM-9002', '관측·추정')]), ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')]), ...vetted('PTH-9003', 'CLM-9002', ['OBS-9001'])],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '범위 있는 지지');
+WX('I11-eligibility-not-transitive', 'I11 P→Q 적격이어도 P 를 R 에 직접 쓰는 경로는 따로 심사해야 한다', () => [c1(), c2({ layer: '효과' }), obsA(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ev('path.add', pth('PTH-9002', 'CLM-9002', ['OBS-9001']))],
+{ cmd: 'status', id: 'CLM-9002', field: 'status' }, '보류');
+WX('I12-derived-copies-not-independent', 'I12 같은 원자료의 두 처리본은 두 번 세지 않는다', () => [c1(),
+  ev('obs.add', measured({ id: 'OBS-9001', derived_from: ['OBS-0001'] })), ev('obs.add', measured({ id: 'OBS-9002', derived_from: ['OBS-0001'] })),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9001', ['OBS-9002'])],
+{ cmd: 'independent', ids: ['PTH-9001', 'PTH-9002'], field: 'value' }, '아니오');
+const base15 = () => [c1({ layer: '효과' }), c2({ layer: '효과' }), obsA(), obsB(), ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001'])];
+WX('I15a-undercut-blocks-link-only', 'I15 undercut 은 링크만 막는다 → 보류 (부정 아님)', () => [...base15(), ...vetted('PTH-9002', 'CLM-9002', ['OBS-9002']),
+  ev('defeat.add', { id: 'DEF-9001', kind: 'undercut', target: { path: 'PTH-9001' }, via: 'PTH-9002' })],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '보류');
+WX('I15b-rebut-unreviewed-pending', 'I15 심사 안 된 반대 경로의 rebut 은 반영하지 않는다', () => [...base15(), ev('path.add', pth('PTH-9002', 'CLM-9002', ['OBS-9002'])),
+  ev('defeat.add', { id: 'DEF-9001', kind: 'rebut', target: 'CLM-9001', via: 'PTH-9002' })],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '범위 있는 지지');
+WX('I15c-rebut-reviewed-conflict', 'I15 심사된 반대 경로의 rebut 은 상충', () => [...base15(), ...vetted('PTH-9002', 'CLM-9002', ['OBS-9002']),
+  ev('defeat.add', { id: 'DEF-9001', kind: 'rebut', target: 'CLM-9001', via: 'PTH-9002' })],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '상충');
+const layered = (extra = () => [], altO = {}) => [c1({ layer: '관찰' }), c2({ layer: '기전' }), obsA(), obsB(), ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']),
+  ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')]), ev('alt.add', alt('ALT-9001', 'PTH-9002', '예', { text: '매트릭스 간섭', ...altO })), ...extra()];
+WX('I17a-open-alternative-caps-ceiling', 'I17 흉내 가능·대조군 없는 대안이 남으면 상한은 관찰', () => layered(), { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '관찰');
+WX('I17b-alternative-named-as-reason', 'I17 상한 보고서에 막은 대안이 이유로 나온다', () => layered(), { cmd: 'ceiling', id: 'CLM-9002', field: 'above.0.blocking_alternatives.0.alt' }, 'ALT-9001');
+WX('I17c-spike-recovery-resolves', 'I17 스파이크 회수 대조군이 가르면 상한이 기전으로', () => layered(() => [ev('disc.add', dsc('DSC-9001', 'ALT-9001', '가름', { controls: ['OBS-9002'] }))]), { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '기전');
+WX('I17d-cannot-discriminate-stays', 'I17 판별 결과가 가를 수 없음이면 그대로 관찰', () => layered(() => [ev('disc.add', dsc('DSC-9001', 'ALT-9001', '가를 수 없음', { numbers: { delta: 0.1, sigma: 0.2 } }))]), { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '관찰');
+WX('I17e-numbers-discriminate', 'I17 수치 판별 |Δ| > z·σ 와 일치하는 가름', () => layered(() => [ev('disc.add', dsc('DSC-9001', 'ALT-9001', '가름', { numbers: { delta: 1.0, sigma: 0.2 } }))]), { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '기전');
+WX('I19a-shared-error-without-cancel', 'I19 공통 오류 넘김에 상쇄 조건 판정이 없으면 보류 → 상한 관찰', () => layered(() => [], { mimic: { value: '예', why: '고정물' }, shared: { value: '예', why: '두 군 모두 같은 완충액' } }), { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '관찰');
+WX('I19b-shared-error-with-cancel', 'I19 상쇄 조건 판정이 성립이면 넘김 → 상한 기전', () => layered(() => [ev('assess.add', asm('ASM-8001', { kind: 'cancel', alt: 'ALT-9001' }, '성립', { why: '완충액 효과가 가법적이고 두 군 동일 농도' }))], { shared: { value: '예', why: '두 군 모두 같은 완충액' } }), { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '기전');
+const pend20 = () => [c1(), c2({ layer: '효과' }), obsA(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-8001', sP('PTH-9001', 'OBS-9001'), '허용')), ev('assess.add', asm('ASM-8002', sS('PTH-9001'), '성립')),
+  ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')]), ev('override.add', ovr('OVR-9001', 'CLM-9001'))];
+WX('I20a-override-supports-with-flag', 'I20 넘긴 결론은 지지로 계산되고 넘김이 표시된다', pend20, { cmd: 'status', id: 'CLM-9001', field: 'overridden' }, ['OVR-9001']);
+WX('I20b-override-flag-propagates', 'I20 넘긴 결론에 기댄 하위 결론에도 넘김 표시가 따라간다', pend20, { cmd: 'status', id: 'CLM-9002', field: 'overridden' }, ['OVR-9001']);
+WX('R1-review-queue-order', '검토 순서: 흉내 예 대안 → 흉내 전제 → 흉내 보류 대안 → 나머지 → 망가짐 전제 → 해결된 대안', () => [c1(), obsA(), obsB(), ev('obs.add', measured({ id: 'OBS-9003', origin: org('C') })),
+  ...vetted('PTH-9001', 'CLM-9001', [pre('OBS-9001', '관측·추정', { if_wrong: '흉내' }), pre('OBS-9002', '관측·추정', { if_wrong: '망가짐' }), 'OBS-9003']),
+  ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('alt.add', alt('ALT-9002', 'PTH-9001', '보류')), ev('alt.add', alt('ALT-9003', 'PTH-9001', '아니오'))],
+{ cmd: 'review', id: 'CLM-9001', field: 'order' }, ['ALT-9001@PTH-9001', 'OBS-9001@PTH-9001', 'ALT-9002@PTH-9001', 'OBS-9003@PTH-9001', 'OBS-9002@PTH-9001', 'ALT-9003@PTH-9001']);
+// 원문 사례 (CORE_ENGINE 9.2)
+const enzyme = () => [c1({ layer: '관찰', text: '효소 활성이 50% 감소했다.' }), c2({ layer: '기전', text: 'X 가 효소에 결합해 억제했다.' }), obsA(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001']), ...vetted('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')], { link: { kind: 'abductive', warrant: '활성 감소는 결합 억제로 설명된다' } }),
+  ev('alt.add', alt('ALT-9001', 'PTH-9002', '예', { text: 'X 가 반응물과 반응' })), ev('alt.add', alt('ALT-9002', 'PTH-9002', '예', { text: 'X 가 응집을 일으킴' })), ev('alt.add', alt('ALT-9003', 'PTH-9002', '예', { text: 'X 가 효소를 산화' }))];
+WX('origcase-1a-enzyme-ceiling', '원문 5-1 효소 50% 감소: 관찰은 지지, 대안 3개를 가를 대조군이 없어 상한 관찰', enzyme, { cmd: 'ceiling', id: 'CLM-9002', field: 'ceiling' }, '관찰');
+WX('origcase-1b-enzyme-three-alternatives', '원문 5-1: 막은 대안 3개가 모두 이유로 나온다', enzyme, { cmd: 'ceiling', id: 'CLM-9002', field: 'above.0.blocking_alternatives.2.text' }, 'X 가 효소를 산화');
+const nadh = () => [c1({ layer: '판독값', text: 'NADH 흡광 감소의 겉보기 속도는 1.068 min⁻¹ 이다.' }), c2({ layer: '효과', text: '이 효소의 kcat 은 1.068 min⁻¹ 이다.' }), obsA(),
+  ...vetted('PTH-9001', 'CLM-9001', ['OBS-9001'], { link: { kind: 'measurement', warrant: '흡광 기울기 = 겉보기 속도' } }),
+  ev('path.add', pth('PTH-9002', 'CLM-9002', [pre('CLM-9001', '관측·추정')], { link: { kind: 'deductive', warrant: '포화 조건에서 겉보기 속도 = kcat·[E]' } })),
+  ev('assess.add', asm('ASM-8001', sP('PTH-9002', 'CLM-9001'), '허용')), ev('assess.add', asm('ASM-8002', sL('PTH-9002'), '미해결', { why: '기질 포화 확인이 없다' })), ev('assess.add', asm('ASM-8003', sS('PTH-9002'), '성립'))];
+WX('origcase-2a-nadh-apparent-supported', '원문 02 NADH: 겉보기 속도 주장은 지지', nadh, { cmd: 'status', id: 'CLM-9001', field: 'status' }, '범위 있는 지지');
+WX('origcase-2b-nadh-kcat-pending', '원문 02 NADH: kcat 주장은 링크 조건(기질 포화) 미충족으로 보류', nadh, { cmd: 'status', id: 'CLM-9002', field: 'paths.0.link.value' }, '미해결');
+WX('origcase-3-simulator-context', '원문 부록 1 시뮬레이터: 모형 장면의 계산값이 세포 농도 맥락으로 이전되지 않는다', () => [ev('obs.add', simulated({ id: 'OBS-9003' })),
+  ev('claim.add', claim({ id: 'CLM-9003', type: 'approximation', layer: null, context: ctxQ({ 시료_매트릭스: '시뮬레이터 장면', 관심량: 'GTP 고갈 시각' }) })), ...vetted('PTH-9003', 'CLM-9003', [pre('OBS-9003', '모형·근사')]),
+  c1({ layer: '효과', context: ctxQ({ 시료_매트릭스: '세포질', 관심량: 'GTP 고갈 시각' }) }), ...vetted('PTH-9001', 'CLM-9001', [pre('CLM-9003', '모형·근사')])],
+{ cmd: 'status', id: 'CLM-9001', field: 'status' }, '보류');
+
+OK('a6-formal-empty-premises', 'I09 형식 명제는 빈 전제 묶음으로 설 수 있다', [ev('claim.add', claim({ id: 'CLM-9001', type: 'formal', layer: null, context: undefined })), ev('path.add', pth('PTH-9001', 'CLM-9001', [], { link: { kind: 'deductive', warrant: '정의' } }))]);
+OK('a7-path-retire-with-why', '이유 있는 경로 철회', [c1(), obsA(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('path.retire', { id: 'PTH-9001', why: '고정물 — 잘못 그린 경로' })]);
+OK('a8-disc-design-control', '설계 단계 대조군(design: 참조)으로 판별 보류를 적는다', [c1(), c2({ layer: '기전' }), obsA(), ev('path.add', pth('PTH-9001', 'CLM-9002', [pre('CLM-9001', '관측·추정')])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '보류', { controls: ['design:spike-recovery'] }))]);
+
+// 거부 (규칙 50–57)
+const base = () => [c1(), obsA()];
+WP('150-path-target-missing', '없는 명제를 대상으로 경로를 그린다', 50, () => [obsA(), ev('path.add', pth('PTH-9001', 'CLM-9999', ['OBS-9001']))]);
+WP('151-path-link-kind-unknown', '링크 종류가 어휘 밖이다', 50, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'], { link: { kind: 'magic', warrant: 'x' } }))]);
+WP('152-path-role-unknown', '전제 역할이 9종 밖이다', 50, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('OBS-9001', '직관')]))]);
+WP('153-path-duplicate-premise', 'I12 같은 전제를 한 경로에 두 번 적는다', 50, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001', 'OBS-9001']))]);
+WP('154-path-empty-premises-empirical', 'I09 경험적 주장에 빈 전제 묶음', 51, () => [c1(), ev('path.add', pth('PTH-9001', 'CLM-9001', []))]);
+WP('155-premise-counterfactual-role', 'I14 가상·반사실 역할을 정당화 전제 자리에', 52, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('OBS-9001', '가상·반사실')]))]);
+WP('156-hypothetical-obs-for-empirical', 'I14 원문 부록 1: 가정 입력 계산값(OBS-0002)을 경험적 주장의 전제로', 52, () => [c1(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('OBS-0002', '모형·근사')]))]);
+WP('157-approximation-as-fact', 'I04 근사 명제를 관측·추정 역할(사실)로 쓴다', 52, () => [c1(), ev('claim.add', claim({ id: 'CLM-9003', type: 'approximation', layer: null, context: undefined })), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('CLM-9003', '관측·추정')]))]);
+WP('158-hypothesis-premise-for-empirical', 'I14 가설 명제를 경험적 주장의 전제로', 52, () => [c1(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('CLM-0002', '기전')]))]);
+WP('159-simulated-obs-for-empirical', 'I14 실측 입력 계산값도 경험적 주장의 전제는 아니다', 52, () => [c1(), ev('obs.add', simulated({ id: 'OBS-9003' })), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('OBS-9003', '모형·근사')]))]);
+WP('160-assess-without-criterion', '판정에 기준이 없다', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', sL('PTH-9001'), '적용 가능', { criterion: '' }))]);
+WP('161-assess-without-why', '판정에 이유가 없다', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', sP('PTH-9001', 'OBS-9001'), '허용', { why: ' ' }))]);
+WP('162-assess-value-out-of-vocab', '전제 판정값이 어휘 밖이다 (링크 어휘를 전제에)', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', sP('PTH-9001', 'OBS-9001'), '적용 가능'))]);
+WP('163-assess-premise-not-in-path', '경로에 없는 전제를 판정한다', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', sP('PTH-9001', 'OBS-0001'), '허용'))]);
+WP('164-assess-without-by', '판정자가 없다', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', sS('PTH-9001'), '성립', { by: null }))]);
+WP('165-defeat-kind-unknown', '반박 종류가 어휘 밖이다', 54, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('defeat.add', { id: 'DEF-9001', kind: 'attack', target: 'CLM-9001', via: 'PTH-9001' })]);
+WP('166-undercut-via-missing', 'via 경로 없이 링크를 공격한다', 54, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('defeat.add', { id: 'DEF-9001', kind: 'undercut', target: { path: 'PTH-9001' }, via: 'PTH-9999' })]);
+WP('167-alt-shared-without-why', 'I19 공통 오류라는 판단에 이유가 없다', 55, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예', { shared: { value: '예', why: '' } }))]);
+WP('168-alt-mimic-out-of-vocab', '흉내 판단값이 3값 밖이다', 55, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '아마'))]);
+WP('169-alt-path-missing', '없는 경로에 대안을 붙인다', 55, () => [...base(), ev('alt.add', alt('ALT-9001', 'PTH-9999', '예'))]);
+WP('170-disc-discriminates-without-controls', 'I18 대조군 없이 가름이라 적는다', 56, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '가름', { controls: [] }))]);
+WP('171-disc-numbers-contradict', '수치(|Δ|≤z·σ)는 가를 수 없음인데 가름이라 적는다', 56, () => [...base(), obsB(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '가름', { numbers: { delta: 0.1, sigma: 0.2 } }))]);
+WP('172-disc-control-dangling', '대조군 참조가 없는 관측을 가리킨다', 56, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('alt.add', alt('ALT-9001', 'PTH-9001', '예')), ev('disc.add', dsc('DSC-9001', 'ALT-9001', '가름', { controls: ['OBS-9999'] }))]);
+WP('173-override-without-by', 'I20 누가 넘겼는지 없다', 57, () => [c1(), ev('override.add', ovr('OVR-9001', 'CLM-9001', { by: '' }))]);
+WP('174-override-without-why', 'I20 왜 넘겼는지 없다', 57, () => [c1(), ev('override.add', ovr('OVR-9001', 'CLM-9001', { why: undefined }))]);
+WP('175-path-retire-without-why', '이유 없이 경로를 철회한다', 20, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('path.retire', { id: 'PTH-9001' })]);
+WP('176-path-id-reused', '경로 번호를 다시 쓴다', 1, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001']))]);
+WP('177-path-id-shape', '번호 사전에 없는 경로 번호 모양', 16, () => [...base(), ev('path.add', pth('PATH-1', 'CLM-9001', ['OBS-9001']))]);
+P('178-path-counter-lowered', '경로 카운터를 되돌린다', 15, { kind: 'multi', steps: [app(...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001']))), { kind: 'lower_counter', key: 'PTH', to: 2 }] });
+WP('179-path-link-without-warrant', '링크 보증(warrant)이 비었다', 50, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'], { link: { kind: 'causal', warrant: '' } }))]);
+WP('180-assess-asof-not-date', '판정 날짜가 날짜가 아니다', 53, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('assess.add', asm('ASM-9001', sL('PTH-9001'), '적용 가능', { asof: '어제' }))]);
+WP('181-cancel-for-missing-alt', '없는 대안의 상쇄 조건을 판정한다', 53, () => [...base(), ev('assess.add', asm('ASM-9001', { kind: 'cancel', alt: 'ALT-9999' }, '성립'))]);
+WP('182-rebut-target-missing', 'rebut 대상 명제가 없다', 54, () => [...base(), ev('path.add', pth('PTH-9001', 'CLM-9001', ['OBS-9001'])), ev('defeat.add', { id: 'DEF-9001', kind: 'rebut', target: 'CLM-9999', via: 'PTH-9001' })]);
+WP('183-path-premise-self', '결론을 자기 전제로 쓴다', 50, () => [c1(), ev('path.add', pth('PTH-9001', 'CLM-9001', [pre('CLM-9001', '관측·추정')]))]);
+WP('184-override-target-missing', '없는 명제를 넘긴다', 57, () => [ev('override.add', ovr('OVR-9001', 'CLM-9999'))]);
+
 const write = (dir, name, obj) => { fs.mkdirSync(path.join(HERE, dir), { recursive: true }); fs.writeFileSync(path.join(HERE, dir, name + '.json'), JSON.stringify(obj, null, 1) + '\n'); };
 for (const d of ['rejections', 'accept', 'expect']) fs.rmSync(path.join(HERE, d), { recursive: true, force: true });
 for (const r of R) write('rejections', r.file, { name: r.name, expect_rule: r.rule, ported_from: r.origin ?? null, mutate: r.mutate, ...(r.env ? { env: r.env } : {}) });

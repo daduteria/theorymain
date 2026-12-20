@@ -1,0 +1,90 @@
+{
+ "name": "I14 실측 입력 계산값도 경험적 주장의 전제는 아니다",
+ "expect_rule": 52,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "empirical",
+     "layer": "관찰",
+     "text": "시험용 명제.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     }
+    }
+   },
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9003",
+     "kind": "simulated",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "model",
+      "dataset": null,
+      "instrument": null,
+      "lot": null,
+      "sample": null,
+      "method_class": "simulation"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0002",
+      "locator": "x"
+     },
+     "execution": {
+      "mode": "deterministic",
+      "engine": "e",
+      "engine_commit": "c",
+      "input_sha256": "4497e798757bc990edadcccb1798a1b7853cac6a638af51fa0006ce4505a4f1a",
+      "inputs_status": "measured",
+      "seed": null,
+      "replicates": 1
+     }
+    }
+   },
+   {
+    "kind": "path.add",
+    "payload": {
+     "id": "PTH-9001",
+     "target": "CLM-9001",
+     "premises": [
+      {
+       "ref": "OBS-9003",
+       "role": "모형·근사"
+      }
+     ],
+     "link": {
+      "kind": "causal",
+      "warrant": "고정물 보증"
+     },
+     "joint": null,
+     "sufficiency": null,
+     "context": null
+    }
+   }
+  ]
+ }
+}

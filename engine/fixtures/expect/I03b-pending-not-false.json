@@ -1,0 +1,89 @@
+{
+ "name": "I03 보류는 지지 없음(아니오)으로 바뀌지 않는다 — 이유에 판정 없음",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "empirical",
+     "layer": "관찰",
+     "text": "시험용 명제.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     }
+    }
+   },
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "lab-A",
+      "dataset": "ds-A",
+      "instrument": "inst-A",
+      "lot": "lot-A",
+      "sample": "s-A",
+      "method_class": "assay"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     }
+    }
+   },
+   {
+    "kind": "path.add",
+    "payload": {
+     "id": "PTH-9001",
+     "target": "CLM-9001",
+     "premises": [
+      {
+       "ref": "OBS-9001",
+       "role": "관측·추정"
+      }
+     ],
+     "link": {
+      "kind": "causal",
+      "warrant": "고정물 보증"
+     },
+     "joint": null,
+     "sufficiency": null,
+     "context": null
+    }
+   }
+  ]
+ },
+ "query": {
+  "cmd": "status",
+  "id": "CLM-9001",
+  "field": "reasons.0.why"
+ },
+ "expect": [
+  "전제 OBS-9001(관측·추정): 적격성 판정 없음",
+  "링크(causal): 링크 판정 없음",
+  "충분성: 충분성 판정 없음"
+ ]
+}

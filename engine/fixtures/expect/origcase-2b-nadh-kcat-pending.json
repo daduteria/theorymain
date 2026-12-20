@@ -1,0 +1,217 @@
+{
+ "name": "원문 02 NADH: kcat 주장은 링크 조건(기질 포화) 미충족으로 보류",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "empirical",
+     "layer": "판독값",
+     "text": "NADH 흡광 감소의 겉보기 속도는 1.068 min⁻¹ 이다.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     }
+    }
+   },
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9002",
+     "type": "empirical",
+     "layer": "효과",
+     "text": "이 효소의 kcat 은 1.068 min⁻¹ 이다.",
+     "context": {
+      "대상": null,
+      "종": null,
+      "시료_매트릭스": null,
+      "기기": null,
+      "방법": null,
+      "시간": null,
+      "조건": null,
+      "관심량": null,
+      "용도": null
+     }
+    }
+   },
+   {
+    "kind": "obs.add",
+    "payload": {
+     "id": "OBS-9001",
+     "kind": "measured",
+     "quantity": "시험량",
+     "value": 1,
+     "unit": "nM",
+     "uncertainty": {
+      "kind": "sd",
+      "sd": 0.1
+     },
+     "conditions": {},
+     "origin": {
+      "group": "lab-A",
+      "dataset": "ds-A",
+      "instrument": "inst-A",
+      "lot": "lot-A",
+      "sample": "s-A",
+      "method_class": "assay"
+     },
+     "version": "v1",
+     "scope": {
+      "applies_to": "시험"
+     },
+     "source": {
+      "ext": "EXT-0004",
+      "locator": "x"
+     }
+    }
+   },
+   {
+    "kind": "path.add",
+    "payload": {
+     "id": "PTH-9001",
+     "target": "CLM-9001",
+     "premises": [
+      {
+       "ref": "OBS-9001",
+       "role": "관측·추정"
+      }
+     ],
+     "link": {
+      "kind": "measurement",
+      "warrant": "흡광 기울기 = 겉보기 속도"
+     },
+     "joint": null,
+     "sufficiency": null,
+     "context": null
+    }
+   },
+   {
+    "kind": "assess.add",
+    "payload": {
+     "id": "ASM-9001",
+     "subject": {
+      "kind": "premise",
+      "path": "PTH-9001",
+      "ref": "OBS-9001"
+     },
+     "value": "허용",
+     "criterion": "고정물 기준",
+     "by": "검토자-A",
+     "why": "고정물",
+     "asof": "2026-12-20"
+    }
+   },
+   {
+    "kind": "assess.add",
+    "payload": {
+     "id": "ASM-9002",
+     "subject": {
+      "kind": "link",
+      "path": "PTH-9001"
+     },
+     "value": "적용 가능",
+     "criterion": "고정물 기준",
+     "by": "검토자-A",
+     "why": "고정물",
+     "asof": "2026-12-20"
+    }
+   },
+   {
+    "kind": "assess.add",
+    "payload": {
+     "id": "ASM-9003",
+     "subject": {
+      "kind": "sufficiency",
+      "path": "PTH-9001"
+     },
+     "value": "성립",
+     "criterion": "고정물 기준",
+     "by": "검토자-A",
+     "why": "고정물",
+     "asof": "2026-12-20"
+    }
+   },
+   {
+    "kind": "path.add",
+    "payload": {
+     "id": "PTH-9002",
+     "target": "CLM-9002",
+     "premises": [
+      {
+       "ref": "CLM-9001",
+       "role": "관측·추정"
+      }
+     ],
+     "link": {
+      "kind": "deductive",
+      "warrant": "포화 조건에서 겉보기 속도 = kcat·[E]"
+     },
+     "joint": null,
+     "sufficiency": null,
+     "context": null
+    }
+   },
+   {
+    "kind": "assess.add",
+    "payload": {
+     "id": "ASM-8001",
+     "subject": {
+      "kind": "premise",
+      "path": "PTH-9002",
+      "ref": "CLM-9001"
+     },
+     "value": "허용",
+     "criterion": "고정물 기준",
+     "by": "검토자-A",
+     "why": "고정물",
+     "asof": "2026-12-20"
+    }
+   },
+   {
+    "kind": "assess.add",
+    "payload": {
+     "id": "ASM-8002",
+     "subject": {
+      "kind": "link",
+      "path": "PTH-9002"
+     },
+     "value": "미해결",
+     "criterion": "고정물 기준",
+     "by": "검토자-A",
+     "why": "기질 포화 확인이 없다",
+     "asof": "2026-12-20"
+    }
+   },
+   {
+    "kind": "assess.add",
+    "payload": {
+     "id": "ASM-8003",
+     "subject": {
+      "kind": "sufficiency",
+      "path": "PTH-9002"
+     },
+     "value": "성립",
+     "criterion": "고정물 기준",
+     "by": "검토자-A",
+     "why": "고정물",
+     "asof": "2026-12-20"
+    }
+   }
+  ]
+ },
+ "query": {
+  "cmd": "status",
+  "id": "CLM-9002",
+  "field": "paths.0.link.value"
+ },
+ "expect": "미해결"
+}

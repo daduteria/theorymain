@@ -109,3 +109,13 @@ I13(과거 보기)는 WP4, I16(이식한 M0 규칙 유지)은 WP1에서 다룬�
 ## 결정
 - D3(커널 출발점)에 따라 `obs_compare`를 이식할지 부품으로 부를지 정해진다.
 - 적격성 판정자 권한 모델은 X10에서 정한다.
+
+## 진행 (2026-12-20)
+- [x] 사건 `path.add`·`path.retire`·`assess.add`·`defeat.add`·`alt.add`·`disc.add`·`override.add` → `engine/justify.mjs`, `engine/ledger.mjs`
+- [x] 계산 `support`(판단 축: 전제 증거·역할 적격성·링크 타당성·현재 지지), `ceiling`, `review_queue`, `independent`. CLI `status`·`ceiling`·`review`·`independent`
+- [x] I01–I12, I14, I15, I17–I20 사례와 원문 사례 3개 → `engine/fixtures/expect/`, `rejections/150–184`
+- [x] 규칙을 끄면 사례가 실패하는지: 규칙 50–57 전부, 계산 규칙 23개 전부 (`mutate_checker`, `--semantics`)
+- [x] `engine/SCHEMA.md`
+- [ ] 관문 G1 기술 쪽 조건: 고정물 위에서는 충족했다. 실제 사례에 사람이 판정한 기록은 없다. 사업 쪽 조건(인터뷰)은 별도
+- 만들지 않은 것: `ladder`·`rank`(사례 없음), `asof`(WP4). 판별 수치는 `obs_compare`를 부르지 않고 같은 식을 다시 썼다. 결과: [WP3_REPORT](../reviews/WP3_REPORT.md)
+

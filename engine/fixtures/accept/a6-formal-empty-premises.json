@@ -1,0 +1,32 @@
+{
+ "name": "I09 형식 명제는 빈 전제 묶음으로 설 수 있다",
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "claim.add",
+    "payload": {
+     "id": "CLM-9001",
+     "type": "formal",
+     "layer": null,
+     "text": "시험용 명제."
+    }
+   },
+   {
+    "kind": "path.add",
+    "payload": {
+     "id": "PTH-9001",
+     "target": "CLM-9001",
+     "premises": [],
+     "link": {
+      "kind": "deductive",
+      "warrant": "정의"
+     },
+     "joint": null,
+     "sufficiency": null,
+     "context": null
+    }
+   }
+  ]
+ }
+}

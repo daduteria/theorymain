@@ -48,7 +48,7 @@ function appendValid(w, events) {
   const mp = path.join(w, 'data/ledger/meta.json');
   const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
   for (const ev of events) {
-    const m = String(ev.payload?.id ?? '').match(/^(CLM|OBS|EVD|EXT|PRE)-(\d+)$/);
+    const m = String(ev.payload?.id ?? '').match(/^(CLM|OBS|EVD|EXT|PRE|PTH|ASM|DEF|ALT|DSC|OVR)-(\d+)$/);
     if (m) meta.next[m[1]] = Math.max(meta.next[m[1]] || 1, Number(m[2]) + 1);
   }
   fs.writeFileSync(mp, JSON.stringify(meta, null, 2) + '\n');
@@ -178,7 +178,14 @@ const exp = list('expect');
 for (const [f, fx] of exp) withCopy((w) => {
   MUTATIONS[fx.mutate.kind](w, fx.mutate);
   const q = fx.query;
-  const r = q.cmd === 'foundation' ? run(w, ['foundation', ...q.ids, '--json']) : run(w, ['read', q.id]);
+  // 정당화 질의(WP3)는 원장이 규칙을 지킬 때만 의미가 있다 — build 뒤 check 가 통과해야 한다
+  if (['status', 'ceiling', 'review', 'independent'].includes(q.cmd)) {
+    const b = run(w, ['build']);
+    if (b.code !== 0) { fails.push(`${f}: 기대 고정물의 원장이 규칙을 어긴다 — ${fx.name}\n${b.out}`); return; }
+  }
+  const r = q.cmd === 'foundation' ? run(w, ['foundation', ...q.ids, '--json'])
+    : q.cmd === 'read' ? run(w, ['read', q.id])
+    : run(w, [q.cmd, ...(q.ids || [q.id]), '--json']);
   let got;
   try { got = JSON.parse(r.out); } catch { fails.push(`${f}: 출력이 JSON 이 아니다\n${r.out}`); return; }
   const val = q.field ? get(got, q.field) : { roots: got.roots, independent: got.independent };

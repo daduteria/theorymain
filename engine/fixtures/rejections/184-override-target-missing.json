@@ -1,0 +1,20 @@
+{
+ "name": "없는 명제를 넘긴다",
+ "expect_rule": 57,
+ "ported_from": null,
+ "mutate": {
+  "kind": "append",
+  "events": [
+   {
+    "kind": "override.add",
+    "payload": {
+     "id": "OVR-9001",
+     "target": "CLM-9999",
+     "by": "검토자-A",
+     "why": "고정물 — 임시로 진행",
+     "asof": "2026-12-20"
+    }
+   }
+  ]
+ }
+}
