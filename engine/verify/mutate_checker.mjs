@@ -58,7 +58,7 @@ if (process.argv.includes('--semantics')) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'k0-sem-'));
     try {
       fs.cpSync(path.join(ROOT, 'engine'), path.join(tmp, 'engine'), { recursive: true });
-      fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true });
+      fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true }); fs.cpSync(path.join(ROOT, 'docs/generated/samples'), path.join(tmp, 'docs/generated/samples'), { recursive: true });
       const p = path.join(tmp, file), s = fs.readFileSync(p, 'utf8');
       if (s.split(from).length !== 2) { res.push({ name, caught: null }); continue; }
       fs.writeFileSync(p, s.replace(from, to));
@@ -88,7 +88,7 @@ if (SITES) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'k0-site-'));
     try {
       fs.cpSync(path.join(ROOT, 'engine'), path.join(tmp, 'engine'), { recursive: true });
-      fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true });
+      fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true }); fs.cpSync(path.join(ROOT, 'docs/generated/samples'), path.join(tmp, 'docs/generated/samples'), { recursive: true });
       const p = path.join(tmp, t.f), s = fs.readFileSync(p, 'utf8');
       const rest = s.slice(t.at);
       const repl = t.f.endsWith('obs.mjs') ? rest.replace(/^E\(/, '((..._) => {})(') : rest.replace(/^rep\??\.err\(/, 'rep?.warn(');
@@ -107,7 +107,7 @@ for (const r of RULES) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'k0-mut-'));
   try {
     fs.cpSync(path.join(ROOT, 'engine'), path.join(tmp, 'engine'), { recursive: true });
-    fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true });
+    fs.cpSync(path.join(ROOT, 'data'), path.join(tmp, 'data'), { recursive: true }); fs.cpSync(path.join(ROOT, 'docs/generated/samples'), path.join(tmp, 'docs/generated/samples'), { recursive: true });
     let changed = 0;
     for (const f of FILES) {
       const p = path.join(tmp, f);
