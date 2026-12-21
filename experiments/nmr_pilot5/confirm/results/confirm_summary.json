@@ -1,0 +1,128 @@
+{
+ "set": "confirm",
+ "config": "A67",
+ "gates": {
+  "build_sha_matches_freeze": true,
+  "code_sha_matches_freeze": true,
+  "confirm_ids_sha_matches_X0": true,
+  "G1_leak_zero": true,
+  "G2_record_errors_zero": true,
+  "G3_enantiomer_all_conditional": true
+ },
+ "leak": {
+  "confirm_x_train_skeleton": 0,
+  "confirm_x_held_skeleton(1-4차)": 0,
+  "confirm_x_train_inchikey": 0
+ },
+ "CQ": {
+  "CQ1": {
+   "consistent": 2353,
+   "eligible": 2504,
+   "rate": 0.9396964856230032,
+   "lower95": 0.9312823541884969,
+   "pass": true
+  },
+  "CQ2": {
+   "danger": 47,
+   "denominator": 2096,
+   "upper95": 0.02850663788807438,
+   "pass": true
+  },
+  "CQ3": {
+   "coverage": 0.48255397523790033,
+   "separated": 2492,
+   "not_separable": 2224,
+   "pairs": 9773,
+   "pass": true
+  },
+  "CQ4": {
+   "butina_0.4": {
+    "clusters": 2322,
+    "max_size": 6,
+    "lo95_2.5pct": 0.9303343949044586,
+    "hi95_97.5pct": 0.9487079091620987,
+    "cluster_weighted_mean": 0.9383433821418318,
+    "icc": 0.2407870443164061,
+    "deff": 1.0188730585984436
+   },
+   "murcko_sensitivity": {
+    "clusters": 913,
+    "max_size": 477,
+    "lo95_2.5pct": 0.9275964391691395,
+    "hi95_97.5pct": 0.9491176470588235,
+    "cluster_weighted_mean": 0.9272433391630848,
+    "icc": 0.13936654163507456,
+    "deff": 1.2428610818635308
+   },
+   "pass_report_only": true
+  }
+ },
+ "pass_CQ1_3_and_gates": true,
+ "similarity_leak_descriptive": {
+  "confirm": {
+   "median": 0.5510204081632653,
+   "p90": 0.72,
+   "share_ge_0.8": 0.042333333333333334
+  },
+  "test4": {
+   "median": 0.5588235294117647,
+   "p90": 0.7115384615384616,
+   "share_ge_0.8": 0.0285
+  }
+ },
+ "peakcount_strata": {
+  "0": [
+   2129,
+   2245
+  ],
+  "<0": [
+   224,
+   254
+  ],
+  ">0": [
+   0,
+   5
+  ]
+ },
+ "reasons": {
+  "이동값 차이가 문턱보다 큼": 122,
+  "우연 겹침 3개가 필요하나 경험 확률이 낮음": 4,
+  "실측 피크가 후보의 갈릴 수 있는 탄소보다 많음": 5,
+  "우연 겹침 2개가 필요하나 경험 확률이 낮음": 10,
+  "우연 겹침 4개가 필요하나 경험 확률이 낮음": 1,
+  "우연 겹침 1개가 필요하나 경험 확률이 낮음": 7,
+  "우연 겹침 8개가 필요하나 경험 확률이 낮음": 1,
+  "우연 겹침 5개가 필요하나 경험 확률이 낮음": 1
+ },
+ "by_kind": {
+  "위치 이성질체": {
+   "가름": 2125,
+   "가를 수 없음": 1899,
+   "보류": 1885,
+   "판정 불가": 229
+  },
+  "양성자화 상태": {
+   "가를 수 없음": 191,
+   "판정 불가": 12,
+   "보류": 266,
+   "가름": 18
+  },
+  "호변이성체": {
+   "보류": 2632,
+   "가름": 349,
+   "가를 수 없음": 134,
+   "판정 불가": 33
+  },
+  "거울상": {
+   "가를 수 없음(방법상 불가)": 71,
+   "보류(조건 미확인)": 274
+  }
+ },
+ "true_abstain": 496,
+ "n": 3000,
+ "danger_pairs": [
+  71,
+  4990,
+  0.017308085050636097
+ ]
+}

@@ -47,7 +47,8 @@
 | 12-21 | [5차 탐색 실험 X0–X2 결과](../experiments/nmr_pilot5/RESULTS_X.md) | 확증 예약, 시드·조기 종료 분리(5시드×3군), 배정 기반 원인 진단 | 시드 민감도 = 조기 종료 검증 표본(끄면 결정적). 겹침 불일치 63–67%는 판정 쌍 오지정(LIM-07), 피크 초과는 갈림 부족(LIM-08), H3 비지지 |
 | 12-21 | [5차 Track E 외부 자료 확보·검증 체계](../experiments/nmr_pilot5/external/EXTERNAL_RESEARCH_REPORT.md) | 권리 감사(AITIA 7개 부분), NMRexp·BMRB 수량·호환성, 해상도 전환 계약(RTC)·LIM 대응, BMRB→ChEBI→Rhea 연결 | 4차 조건 외부 확증 후보 BMRB 237(목표 3,000), NMRexp 적격 675,090은 배정 없어 별도 집단. 원시 FID 재처리 0.015 ppm 재현. 판정 안 봄. 핵심 권리 쟁점 nmrshiftdb2 확장 ODbL |
 | 12-21 | [DCS-17·18 결정 반영: 외부 트랙·편향·검정력·기술 성과](../experiments/nmr_pilot5/external/EXTERNAL_TRACKS.md) | BMRB·NMRexp 독립 트랙 등록(미실행), 470,364 선택 편향, 91.7% 기준 검정력, TRQ·TAC 등록, 이용권 감사 분리([RIGHTS_AUDIT](../experiments/nmr_pilot5/external/RIGHTS_AUDIT.md)) | 내부 확증 검정력 0.89(Butina), BMRB 0.14. 선택은 작은 분자·입체 단순 쪽으로 기움. 반응 검증(TAC-4) 미달성 |
-| 12-21 | [Track A 사전등록 A-6·A-7](../experiments/nmr_pilot5/PREREG_A.md) | 순서에 매이지 않는 겹침 평가, 아마이드 β 갈림, 선택 규칙 고정 | (개발 결과는 RESULTS_A) |
+| 12-21 | [Track A 사전등록 A-6·A-7](../experiments/nmr_pilot5/PREREG_A.md) | 순서에 매이지 않는 겹침 평가, 아마이드 β 갈림, 선택 규칙 고정 | 개발 결과 [RESULTS_A](../experiments/nmr_pilot5/RESULTS_A.md): A-67 선택, 개발 747→763/820 |
+| 12-21 | [5차 정식 내부 확증](../experiments/nmr_pilot5/confirm/RESULTS_CONFIRM.md) | X0 예약 3,000개를 동결 구성 A-67로 1회 판정. 사전등록 [PREREG_CONFIRM](../experiments/nmr_pilot5/confirm/PREREG_CONFIRM.md) | **확증 통과**: 일치 하한 93.13%, 위험 상한 2.85%, 수행률 48.3%, Butina 군집 하한 93.03%, 시드 5개 동일. nmrshiftdb2 내부 범위 한정 |
 
 ### 3.2 차수별
 | 차수 | 사전등록 | 결과 | 판정 | 그 밖 |

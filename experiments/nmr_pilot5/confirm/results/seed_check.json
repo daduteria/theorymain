@@ -1,0 +1,25 @@
+{
+ "seeds": {
+  "20261221": {
+   "pred_peaks_T_errmap_sha256": "457b6489cb27f9856af96757c2080fcbcdc41035b0c392dce4f38c890c74d839",
+   "T": 1.9906926584571645
+  },
+  "1": {
+   "pred_peaks_T_errmap_sha256": "457b6489cb27f9856af96757c2080fcbcdc41035b0c392dce4f38c890c74d839",
+   "T": 1.9906926584571645
+  },
+  "2": {
+   "pred_peaks_T_errmap_sha256": "457b6489cb27f9856af96757c2080fcbcdc41035b0c392dce4f38c890c74d839",
+   "T": 1.9906926584571645
+  },
+  "3": {
+   "pred_peaks_T_errmap_sha256": "457b6489cb27f9856af96757c2080fcbcdc41035b0c392dce4f38c890c74d839",
+   "T": 1.9906926584571645
+  },
+  "4": {
+   "pred_peaks_T_errmap_sha256": "457b6489cb27f9856af96757c2080fcbcdc41035b0c392dce4f38c890c74d839",
+   "T": 1.9906926584571645
+  }
+ },
+ "all_identical": true
+}
