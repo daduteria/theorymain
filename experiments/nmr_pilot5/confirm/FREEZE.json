@@ -1,0 +1,42 @@
+{
+ "frozen": "2026-12-21",
+ "config": "A67",
+ "config_detail": {
+  "predictor": "G1 (early_stopping=False, 예약 제외 학습, random_state 20261221)",
+  "peaks": "dia5 (PEAKCOUNT v4)",
+  "overlap": "OVERLAP v4 (A-6, 모형은 v2 |d| 구간)",
+  "alpha": 0.01,
+  "T": "보정 묶음 M 95백분위 (dia5)"
+ },
+ "criteria": {
+  "CQ1": "일치 단측 95% 하한 ≥ 0.90",
+  "CQ2": "위험 단측 95% 상한 ≤ 0.05",
+  "CQ3": "수행률 ≥ 0.10",
+  "CQ4": "Butina 0.4 군집 재표집 2.5백분위 (보고만, < 0.90이면 '골격 상관 아래 미확립')",
+  "CQ5": "시드 5개 (보고만, 하나라도 CQ1·CQ2 미달이면 '시드 민감 통과')"
+ },
+ "build5_pkl_sha256": "ba50d9d5f77f80d57846bfd5b0eea0d88917bf7b757b1398a8500ce0c3be2ce1",
+ "confirm_ids_sha256": "389dc0264615edb1a6e610bc4f5f8eeddf299360e19f021a3a71c44253d26ece",
+ "code_sha256": {
+  "arules5.py": "3e4ebf5987f9a12d71ecfb8928fc6a22d1dfd9d98fd04a6fcb968877db72655d",
+  "build5.py": "53c3fffa4f11ccafc65c7e40fc6f615ae77043ee13b3abae455890e79802154b",
+  "judge5.py": "70083eb028e06c293f6e2f4d754afcd02569919107d55aef52feaa8bdb7a8cc8",
+  "criteria5.json": "59c84e289ec81e6b08b84125c88fb44faeedc071942874abec391bb8967e2a87",
+  "xcommon5.py": "6a0a6728465a0578ac6c64fee75c9f1bdf1182e2115c8349835eda19a0ea6f62",
+  "test_a5.py": "793fb469173f9c0e910ab2eea35fd83dee76ab41e546e85482944308399ba224",
+  "confirm/run_confirm.py": "29b244fd99d0d3397e337fabc3321b79749d1010446cbae45e729e1f77cfea0d",
+  "confirm/seed_check.py": "65a2264bfe4e43810a77ac494ea1b07db3743d305f831d68855e652978fa4a9f",
+  "../nmr_pilot4/common4.py": "bff8e85f731ec0a86b652da568b9d0c38f62f09fbcfb7a87d811aac1b94d7cc4",
+  "../nmr_pilot4/judge4.py": "9ee9fdc1d3ca5bddbe5165526be4fe19797164f8e0f2e2f9ccbe5b937d39c007",
+  "../nmr_pilot4/build4.py": "0004afebd28537a6fa79306d32392f7c9a84edfe1e759c0b2c61f40855586785",
+  "../nmr_pilot4/rules4.py": "380777ae43d9b03ff99985573ae6fb951f60c462625deeaff89050bbe576312f",
+  "../nmr_pilot4/criteria.json": "7e4814d2a30ae90bec575950df359f2432c84fa44e4acde663e26598f2c8bad3",
+  "../nmr_pilot4/method_capability.json": "9573fe34bd18f602e4f9bd01927a040fd2e7bbb7f894b7208ed9792b3f06f635",
+  "../nmr_pilot3/judge3.py": "465f4a495af8c8b76d43f8a807d0466eb0351d939bf16118ae0a470ac74d5c3c",
+  "../nmr_pilot3/build3.py": "2a553c0155597ce3c68949a784ec6ca33c76964f110c765f31544d19388c42b6",
+  "../nmr_pilot3/common3.py": "7cb426f378d6e3e45f3bfd98fb0f79e33760360e834cbb6295119c0a356529dc",
+  "../nmr_pilot3/predictor2.py": "2a086cce9355a34bfe07a8f54ac99b814fef5c7efe506b997847069687193bf7",
+  "../nmr_pilot2/common2.py": "79b4bb7508015adf8a365edf1b2573274596c92d8626adc3fe2a7cb05a815ca1",
+  "../nmr_pilot/common.py": "1f0008ce7b46175c9a5d2b56cd01b69c0e18f48048ebf90537513b98eeb29fa0"
+ }
+}
