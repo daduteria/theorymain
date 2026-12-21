@@ -21,7 +21,7 @@
 | `WPK` | 작업 파트 | 1 | WPK-1–9 | WP1–WP9 | plan/ |
 | `XTN` | 확장 | 2 | XTN-01–12 | X01–X12 | ROADMAP 확장표 |
 | `FNC` | 고객 기능 | 1 | FNC-1–9 | F1–F9 | ROADMAP, biz:BR01-04 |
-| `DCS` | 결정 (열림·내림) | 2 | DCS-01–09 | D1–D8 | DECISIONS |
+| `DCS` | 결정 (열림·내림) | 2 | DCS-01–18 | D1–D8 | DECISIONS |
 | `DMD` | 수요 증거 단계 | 1 | DMD-0–5 | D0–D5 | BUSINESS_MODEL |
 | `INV` | 커널 불변식 | 2 | INV-01–20 | I01–I20 | CORE_ENGINE |
 | `BSL` | 비교 기준선 | 1 | BSL-0–4 | B0–B4 | CORE_ENGINE, WP5 |
@@ -34,6 +34,7 @@
 | `NXR` | 수치·해상도 시험 | 2 | NXR-01–14 | (그대로) | 같은 문서 |
 | `NMP` | NMR 파일럿 차수 | 1 | NMP-1–5 | 1차–5차 | experiments/NMR_PILOTS_REPORT |
 | `NRL` | NMR 판정 계약 규칙 | 문자 | NRL-A–J | R-A–R-J | engine/adapters/nmr, SCHEMA §6 |
+| `LIM` | 한계 레지스트리 항목 | 2 | LIM-01–06 | (외부 문서 "LIM") | experiments/nmr_pilot5/limits.jsonl, RESEARCH_PLAN §7 (정당화 층 칸에 대응, 새 스키마 아님) |
 
 ## 3. 엔진 ID (`engine/`)
 
