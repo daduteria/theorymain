@@ -1,0 +1,89 @@
+{
+ "assumptions": {
+  "p_agree": 0.917,
+  "p_risk": 0.032,
+  "eligible_rate": 0.835,
+  "risk_denominator_rate": 0.7155,
+  "alpha_one_sided": 0.05,
+  "method": "정확 이항(Clopper–Pearson)"
+ },
+ "need_n_independent": {
+  "agree_lb90_power80": 1803,
+  "risk_ub5_power80": 832
+ },
+ "internal_confirm_3000": [
+  {
+   "set": "내부 확증 3,000",
+   "deff": "독립(1.0)",
+   "n_eff_agree": 2505,
+   "power_agree_lb90": 0.898,
+   "n_eff_risk": 2146,
+   "power_risk_ub5": 0.995
+  },
+  {
+   "set": "내부 확증 3,000",
+   "deff": "Butina 0.4 (1.05)",
+   "n_eff_agree": 2385,
+   "power_agree_lb90": 0.889,
+   "n_eff_risk": 2044,
+   "power_risk_ub5": 0.993
+  },
+  {
+   "set": "내부 확증 3,000",
+   "deff": "Murcko 분해형 (1.09)",
+   "n_eff_agree": 2298,
+   "power_agree_lb90": 0.867,
+   "n_eff_risk": 1969,
+   "power_risk_ub5": 0.992
+  },
+  {
+   "set": "내부 확증 3,000",
+   "deff": "Murcko (17)",
+   "n_eff_agree": 147,
+   "power_agree_lb90": 0.131,
+   "n_eff_risk": 126,
+   "power_risk_ub5": 0.229
+  }
+ ],
+ "bmrb_237": [
+  {
+   "set": "BMRB 237(자격 비율 가정 동일)",
+   "deff": "독립(1.0)",
+   "n_eff_agree": 197,
+   "power_agree_lb90": 0.16,
+   "n_eff_risk": 169,
+   "power_risk_ub5": 0.208
+  },
+  {
+   "set": "BMRB 237(자격 비율 가정 동일)",
+   "deff": "Butina 0.4 (1.05)",
+   "n_eff_agree": 188,
+   "power_agree_lb90": 0.137,
+   "n_eff_risk": 161,
+   "power_risk_ub5": 0.24
+  },
+  {
+   "set": "BMRB 237(자격 비율 가정 동일)",
+   "deff": "Murcko 분해형 (1.09)",
+   "n_eff_agree": 181,
+   "power_agree_lb90": 0.172,
+   "n_eff_risk": 155,
+   "power_risk_ub5": 0.266
+  },
+  {
+   "set": "BMRB 237(자격 비율 가정 동일)",
+   "deff": "Murcko (17)",
+   "n_eff_agree": 11,
+   "power_agree_lb90": 0.0,
+   "n_eff_risk": 9,
+   "power_risk_ub5": 0.0
+  }
+ ],
+ "sensitivity_p": {
+  "0.905": 0.2,
+  "0.91": 0.5,
+  "0.917": 0.889,
+  "0.92": 0.961,
+  "0.93": 1.0
+ }
+}

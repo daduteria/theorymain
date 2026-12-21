@@ -1,0 +1,40 @@
+{
+ "population": "eligible, nmrshiftdb2 골격 겹침 없음, 고유 InChIKey (첫 행)",
+ "selected_eq": {
+  "n_unique": 470364,
+  "nC_median": 15.0,
+  "nCcls_median": 13.0,
+  "symmetry_ratio_mean(nCcls/nC)": 0.8676,
+  "coupling_share": 0.1568,
+  "CDCl3_share": 0.8949,
+  "chiral_ge1_share": 0.4092,
+  "nC_ge20_share": 0.1135
+ },
+ "excluded_lt": {
+  "n_unique": 111740,
+  "nC_median": 17.0,
+  "nCcls_median": 15.0,
+  "symmetry_ratio_mean(nCcls/nC)": 0.8763,
+  "coupling_share": 0.1576,
+  "CDCl3_share": 0.9018,
+  "chiral_ge1_share": 0.4029,
+  "nC_ge20_share": 0.2648
+ },
+ "excluded_gt": {
+  "n_unique": 85807,
+  "nC_median": 16.0,
+  "nCcls_median": 13.0,
+  "symmetry_ratio_mean(nCcls/nC)": 0.804,
+  "coupling_share": 0.1391,
+  "CDCl3_share": 0.9196,
+  "chiral_ge1_share": 0.644,
+  "nC_ge20_share": 0.1633
+ },
+ "selected_share_by_nC_bin": {
+  "1-5": 0.9074,
+  "6-10": 0.8371,
+  "11-15": 0.7565,
+  "16-20": 0.6591,
+  "21-25": 0.522
+ }
+}

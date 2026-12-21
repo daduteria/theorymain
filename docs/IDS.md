@@ -37,6 +37,8 @@
 | `LIM` | 한계 레지스트리 항목 | 2 | LIM-01–09 | (외부 문서 "LIM") | experiments/nmr_pilot5/limits.jsonl, RESEARCH_PLAN §7 (정당화 층 칸에 대응, 새 스키마 아님) |
 | `RTC` | 해상도 전환 계약(FID→…→반응 모델 전환 번호) | 1 | RTC-1–6 | (외부 문서 "RTC") | experiments/nmr_pilot5/external/RTC_LIM_MAPPING.md (기존 관측 칸에 대응, 새 스키마 아님) |
 | `EXI` | 외부 자료 목록 항목 | 2 | EXI-01–20 | — | experiments/nmr_pilot5/external/EXTERNAL_DATA_INVENTORY.csv |
+| `TRQ` | 공통 기술 요구사항(등록만, 미구현) | 2 | TRQ-01–02 | — | docs/CORE_ENGINE.md 11절 |
+| `TAC` | 기술 성과 항목(서로 근거가 되지 않게 분리) | 1 | TAC-1–4 | — | experiments/nmr_pilot5/external/EXTERNAL_TRACKS.md 6절 |
 
 ## 3. 엔진 ID (`engine/`)
 

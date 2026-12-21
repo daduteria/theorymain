@@ -1,0 +1,8 @@
+{"criteria": [
+ {"id": "OVERLAP", "version": 4, "state": "DRAFT", "supersedes": 2,
+  "rule": "OVERLAP v2 확률 모형을 쓰되, 4차 경로의 곱이 0.01 미만이면 M_σ ≤ T인 겹침 구조(값 순서 이웃 아닌 묶음 허용, 후보 쌍 z ≤ 3) 가운데 곱 ≥ 0.01인 것이 있는지 찾는다",
+  "grade": "T", "known_limits": ["이웃 아닌 쌍에 이웃 쌍으로 맞춘 확률을 씀(미검증)", "구조 50,000개 넘으면 4차 결과 유지"]},
+ {"id": "PEAKCOUNT", "version": 4, "state": "DRAFT", "supersedes": 3,
+  "rule": "PEAKCOUNT v3 + 아마이드 N 치환기의 β 탄소(서로 다른 α 탄소가 아마이드 N 쌍)도 갈릴 수 있게 나눈다",
+  "grade": "T", "known_limits": ["γ 이상 미포함", "회전 장벽은 아마이드만"]}
+]}
