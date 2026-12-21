@@ -32,7 +32,7 @@
 | `NXP` | 수치·해상도 문제 | 2 | NXP-01–10 | P01–P10 | AITIA 수치 안정성 계획 v0.1(외부, §5) |
 | `NXS` | 수치·해상도 착수 단계 | 1 | NXS-0–5 | N0–N5 | 같은 문서 |
 | `NXR` | 수치·해상도 시험 | 2 | NXR-01–14 | (그대로) | 같은 문서 |
-| `NMP` | NMR 파일럿 차수 | 1 | NMP-1–5 | 1차–5차 | experiments/NMR_PILOTS_REPORT |
+| `NMP` | NMR 파일럿 차수 | 1 | NMP-1–6 | 1차–5차 | experiments/NMR_PILOTS_REPORT |
 | `NRL` | NMR 판정 계약 규칙 | 문자 | NRL-A–J | R-A–R-J | engine/adapters/nmr, SCHEMA §6 |
 | `LIM` | 한계 레지스트리 항목 | 2 | LIM-01–09 | (외부 문서 "LIM") | experiments/nmr_pilot5/limits.jsonl, RESEARCH_PLAN §7 (정당화 층 칸에 대응, 새 스키마 아님) |
 | `RTC` | 해상도 전환 계약(FID→…→반응 모델 전환 번호) | 1 | RTC-1–6 | (외부 문서 "RTC") | experiments/nmr_pilot5/external/RTC_LIM_MAPPING.md (기존 관측 칸에 대응, 새 스키마 아님) |
@@ -45,6 +45,8 @@
 | `NCR` | NMR→핵심 요구사항 후보(미구현, 결정 대기) | 2 | NCR-01–03 | — | experiments/NMR_AUDIT_v1.0/NMR_TO_AITIA_CORE_REQUIREMENTS_v1.0.md |
 | `AUF` | 감사 소견(수정 제안·우선순위) | 2 | AUF-01–26 | — | experiments/NMR_AUDIT_v1.0/AUDIT_FINDINGS_v1.0.md |
 | `BIB` | 감사 문서 참고문헌 | 2 | BIB-01–23 | B-01–23(초안) | experiments/NMR_AUDIT_v1.0/NMR_SCIENTIFIC_REPORT_v1.0.md 14절 |
+| `PSB` | 6차 Track 6B 사전등록 분석 항목 | 2 | PSB-01– | — | experiments/nmr_pilot6/PREREG_6B.md |
+| `PSC` | 6차 Track 6C 사전등록 시험·통과 조건 | 2 | PSC-01– | — | experiments/nmr_pilot6/PREREG_6C.md |
 
 ## 3. 엔진 ID (`engine/`)
 
