@@ -127,9 +127,26 @@ def ppm_axis(N, p, procs=None):
     f = axis_hz(N, sw)
     if procs and procs.get("SF"):
         sf = float(procs["SF"])
-        return (sfo1 * 1e6 + f - sf * 1e6) / sf, "procs.SF"
+        return (sfo1 * 1e6 + f - sf * 1e6) / sf, "장비 SF(procs, 독립 검증 안 됨)"
     bf1 = float(p.get("BF1", sfo1))
     return (sfo1 * 1e6 + f - bf1 * 1e6) / bf1, "BF1(기준 미보정)"
+
+
+def hz_to_ppm(f, sfo1, sf):
+    return (sfo1 * 1e6 + f - sf * 1e6) / sf
+
+
+def reference_internal(peaks_hz, sfo1, sf_rec, ref_ppm=0.0, window=1.0):
+    """내부 기준 물질(DSS/TMS, 정의상 ref_ppm)이 시료에 있다고 메타데이터에 적힌 경우에만 쓴다.
+    장비 SF 축에서 ref_ppm ± window 안의 가장 높은 피크를 기준 물질로 보고 SF를 다시 정한다:
+    SF' = (SFO1·10⁶ + f_ref)/(10⁶·(1 + ref_ppm·10⁻⁶)). 반환 (SF' 또는 None, 편향 ppm 또는 None).
+    피크 목록(기록값)은 쓰지 않는다. 기준 물질 피크가 창 안에 없으면 None(장비 SF 유지)."""
+    cand = [(h, f) for f, h in peaks_hz if abs(hz_to_ppm(f, sfo1, sf_rec) - ref_ppm) <= window]
+    if not cand:
+        return None, None
+    h, f = max(cand)
+    sf_new = (sfo1 * 1e6 + f) / (1e6 * (1 + ref_ppm * 1e-6))
+    return sf_new, float(hz_to_ppm(f, sfo1, sf_rec) - ref_ppm)
 
 
 # ---------- SPS-7 기준선 ----------
@@ -197,8 +214,9 @@ def fit_peaks(f_hz, r, idx, prop, sigma):
 
 
 # ---------- 전체 처리 ----------
-def process(z, p, procs=None, lb=1.0, zf=2, k=6.0, phase=None, gd=None):
-    """복소 FID → 피크 목록. 반환 dict(peaks, ppm 축, 위상, 기준 출처, 잡음, 정보 손실 기록)"""
+def process(z, p, procs=None, lb=1.0, zf=2, k=6.0, phase=None, gd=None, internal_ref=None):
+    """복소 FID → 피크 목록. 반환 dict(peaks, ppm 축, 위상, 기준 출처, 잡음, 정보 손실 기록)
+    internal_ref: None 또는 (이름, 정의 ppm). 시료에 기준 물질이 있다는 메타데이터가 있을 때만 준다."""
     sw = float(p["SW_h"])
     if gd is None:
         gd, gd_src = group_delay(p)
@@ -218,13 +236,18 @@ def process(z, p, procs=None, lb=1.0, zf=2, k=6.0, phase=None, gd=None):
     f = axis_hz(len(r), sw)
     ppm, ref_src = ppm_axis(len(r), p, procs)
     pk = fit_peaks(f, r, idx, prop, sig)
-    hz_per_ppm = (float(procs["SF"]) if procs and procs.get("SF") else float(p.get("BF1", p["SFO1"])))
+    sfo1 = float(p["SFO1"])
+    sf = float(procs["SF"]) if procs and procs.get("SF") else float(p.get("BF1", sfo1))
+    ref_bias = None
+    if internal_ref is not None:
+        sf_new, ref_bias = reference_internal([(x[0], x[1]) for x in pk], sfo1, sf, internal_ref[1])
+        if sf_new is not None:
+            sf, ref_src = sf_new, f"내부 기준({internal_ref[0]})"
     peaks = []
     for (x0, h, w, area, snr, ok) in pk:
-        i = int(np.argmin(np.abs(f - x0)))
-        ppm0 = ppm[i] + (x0 - f[i]) / hz_per_ppm
+        ppm0 = hz_to_ppm(x0, sfo1, sf)
         peaks.append({"ppm": float(ppm0), "hz": x0, "height": h, "fwhm_hz": w, "area": area, "snr": snr, "fit_ok": ok})
-    return {"peaks": peaks, "phase": [float(p0), float(p1)], "group_delay": [gd, gd_src], "reference": ref_src,
+    return {"peaks": peaks, "phase": [float(p0), float(p1)], "group_delay": [gd, gd_src], "reference": ref_src, "reference_bias_ppm": ref_bias, "sf_used": sf,
             "sigma": sig, "point_spacing_hz": sw / len(r), "lb_hz": lb, "zf": zf,
             "info_lost": ["분산 성분(위상 보정 뒤 실수부만 사용)", "기준선 다항식에 흡수된 넓은 신호", f"검출 문턱 {k}σ 아래 신호",
                           "맞춤 창 밖 꼬리", "다중선 미세 구조(로렌츠 단일선 가정)"]}
