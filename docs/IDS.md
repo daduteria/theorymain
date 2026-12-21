@@ -34,7 +34,9 @@
 | `NXR` | 수치·해상도 시험 | 2 | NXR-01–14 | (그대로) | 같은 문서 |
 | `NMP` | NMR 파일럿 차수 | 1 | NMP-1–5 | 1차–5차 | experiments/NMR_PILOTS_REPORT |
 | `NRL` | NMR 판정 계약 규칙 | 문자 | NRL-A–J | R-A–R-J | engine/adapters/nmr, SCHEMA §6 |
-| `LIM` | 한계 레지스트리 항목 | 2 | LIM-01–08 | (외부 문서 "LIM") | experiments/nmr_pilot5/limits.jsonl, RESEARCH_PLAN §7 (정당화 층 칸에 대응, 새 스키마 아님) |
+| `LIM` | 한계 레지스트리 항목 | 2 | LIM-01–09 | (외부 문서 "LIM") | experiments/nmr_pilot5/limits.jsonl, RESEARCH_PLAN §7 (정당화 층 칸에 대응, 새 스키마 아님) |
+| `RTC` | 해상도 전환 계약(FID→…→반응 모델 전환 번호) | 1 | RTC-1–6 | (외부 문서 "RTC") | experiments/nmr_pilot5/external/RTC_LIM_MAPPING.md (기존 관측 칸에 대응, 새 스키마 아님) |
+| `EXI` | 외부 자료 목록 항목 | 2 | EXI-01–20 | — | experiments/nmr_pilot5/external/EXTERNAL_DATA_INVENTORY.csv |
 
 ## 3. 엔진 ID (`engine/`)
 

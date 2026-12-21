@@ -1,0 +1,38 @@
+# Track E 입력·중간 산출물 해시 (원시 자료는 저장소 밖, DCS-12). 2026-12-21
+md5 2f9ed8bc533364dfb9dce96c83703dd4  NMRexp_10to24_1_1004.parquet (Zenodo 17296666, 게시 md5와 일치)
+md5 57acad1d418599194ecacd3d4dd7bcf8  test_300_checked.csv
+md5 37e7212e578ee8039dfbea9e071ef486  NMRexp_10to24_1_0811.py
+md5 2264b5ea090ecd5fb4753d28b835a091  ChEBI flat_files/structures.tsv.gz (2026-12-21)
+md5 55bd3a05d1d6f1fe99ba6f696d7acc14  Rhea REST query=* columns rhea-id,chebi-id (2026-12-21, 19,005 반응)
+md5 ebcab5c6cced723caf40ae9a332d5b85  BMRB API v2 all_Atom_chem_shift.Ambiguity_code.json (2026-12-21)
+md5 93220e5e51f3aa3d4a0eaf7e3fa3d4f6  BMRB API v2 all_Atom_chem_shift.Atom_ID.json (2026-12-21)
+md5 c3e87c233f186ee26f85a4a7c5425d2f  BMRB API v2 all_Atom_chem_shift.Atom_type.json (2026-12-21)
+md5 36f1d2262d20037a901f0a67622529f8  BMRB API v2 all_Atom_chem_shift.Val.json (2026-12-21)
+md5 5ae68ba03c66fd58227877d93515dc86  BMRB API v2 all_Chem_comp.InChI_code.json (2026-12-21)
+md5 6fd47f3f9441b42bfd79db22a9bb3f54  BMRB API v2 all_Chem_comp.Name.json (2026-12-21)
+md5 1eb1f024baf868971b42790f67e78b8b  BMRB API v2 all_Chem_comp.SMILES.json (2026-12-21)
+md5 4b1dbdb5f8a3982de8fc88b59710c838  BMRB API v2 all_Chem_comp_db_link.Accession_code.json (2026-12-21)
+md5 c7dc6f5fc615f4b4e8e65493122f260b  BMRB API v2 all_Chem_comp_db_link.Database_code.json (2026-12-21)
+md5 1e66f221422d9d3fbcb812a8b88d8007  BMRB API v2 all_Entry.Type.json (2026-12-21)
+md5 af3643eb69364da656aade4948cdba84  BMRB API v2 all_Experiment.Name.json (2026-12-21)
+md5 55ebac4f702e3983d471f5bdeae4b489  BMRB API v2 all_Experiment.Raw_data_flag.json (2026-12-21)
+md5 2ef4aa6b4a7f555701ee18984f99b3a6  BMRB API v2 all_NMR_spectrometer.Field_strength.json (2026-12-21)
+md5 9f0b7abf32fb9d7e1b7c960310e9b6bc  BMRB API v2 all_Sample_component.Mol_common_name.json (2026-12-21)
+md5 3999427f6faa07d1caea15a8e10ff814  BMRB API v2 all_Sample_condition_variable.Type.json (2026-12-21)
+md5 7e97bbb932cae4fa6c420392f19c46b2  BMRB API v2 all_Sample_condition_variable.Val.json (2026-12-21)
+md5 b2d0b31769ab10e460cd6c582fc92354  bmse000016/set01/1/fid
+md5 0bca30b2d238f340ddf2afce5c6ad44e  bmse000016/set01/3/fid
+md5 78409fa0df49ea32b1460d5a964c199f  bmse000016/set01/4/fid
+md5 7e0a1dd282c46d950ce9afa05423997b  bmse000016/set01/5/fid
+md5 4f95dca2d9e20571e7a7f64f0bd3d1c6  bmse000028/set01/13C/fid
+md5 35e5424e21139ff7f5d310f65ff94476  bmse000028/set01/1H/fid
+md5 ab1041dd68850997377417fb1b595236  bmse000028/set01/DEPT_135/fid
+md5 8b335ff8dd3cfc8c629210fde6b5fdab  bmse000028/set01/DEPT_90/fid
+md5 bc7a69c771a73897ec08a5ca99d04019  bmse000076/set01/1/fid
+md5 4729114b3440ef92d3715d4939d3ed68  bmse000076/set01/3/fid
+md5 a6fadd8bc191eb81e3b0fb01c7673164  bmse000076/set01/4/fid
+md5 a5cdebf6ece01e95c4becc7a39972a69  bmse000076/set01/5/fid
+md5 cd494754ddd0d6233c3f172c423e7dce  bmse000236/set01/13C/fid
+sha256 ba3792252526fd3f5e1b61a8de605005ddab6fb745e8d763b0f905d4f186f091  keysets.json (keysets.py 출력)
+sha256 6f78918635cfacf68c5ca2f66d7789e9b84864eb75be90982d9dd06749958ad6  confirm/bmrb_rows.csv (확증 후보 분리 폴더)
+sha256 6cc4d43ca5d272e47d8d4a90631cd6bc6bc366df1be83bb14843b7f73ef7a711  confirm/nmrexp_rows13C.parquet (확증 후보 분리 폴더)

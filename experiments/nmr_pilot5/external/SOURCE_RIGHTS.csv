@@ -1,0 +1,18 @@
+source,kind,version_or_date,license,evidence,grade,commercial_use,training_use,processing_derivatives,redistribution,derived_data_and_models,attribution,source_disclosure_obligation,aitia_parts_affected,notes
+nmrshiftdb2 데이터 (nmrshiftdb2withsignals.sd),외부 DB,"파일 sha256 0e866883…0afe, 2026-12-19 수령",ODC ODbL 확장판(관리자 2015-09-07 블로그). 확장 조문 원문 미확보,"https://sourceforge.net/p/nmrshiftdb2/blog/2015/09/licensing/ ; 공식 사이트는 'open content license', 'nmrshiftdb2 Data License'라고만 씀",D(블로그)/U(원문),ODbL은 상업 이용 허용. 확장 조건 원문 미확인(U),허용으로 보임(ODbL 이용). 단 확장: '이 데이터로 만든 소프트웨어는 오픈소스 라이선스여야 함',"허용, 파생 DB는 ODbL 동일조건",파생 DB 공개 배포 시 ODbL 동일조건,학습 예측기(PRED-P1/P2)·판정 엔진이 '데이터로 만든 소프트웨어'에 해당할 가능성 높음 → 오픈소스 의무(범위는 법률 검토 필요),필수(ODbL),확장 조건: 데이터 사용 소프트웨어 오픈소스. AGPL과는 별개,"핵심 엔진·알고리즘(예측기 포함), 학습 모델, 자체 파생 데이터(오차 지도·겹침 모델)",가장 중요한 권리 쟁점. 확장 조문 원문과 '소프트웨어' 범위 확인 필요
+nmrshiftdb2 소프트웨어,외부 SW,1.4.8 이후,GNU AGPL (이전 GPL·Artistic),같은 블로그,D,AGPL 조건 하 허용,해당 없음,해당 없음,AGPL,해당 없음,AGPL 고지,네트워크 서비스 제공 시에도 소스 공개,현재 미사용(데이터만 사용),AITIA는 nmrshiftdb2 코드를 쓰지 않음(C: 저장소 확인)
+NMRexp (Zenodo 17296666),외부 DB,"2025-10-09 공개, parquet md5 2f9ed8bc…, 2026-12-21 내려받음",CC BY 4.0 (Zenodo 메타데이터),https://zenodo.org/records/17296666 (API license.id=cc-by-4.0),R,허용,허용,허용,허용(출처 표시),조건 없음(출처 표시),필수,없음,"외부 DB, 학습 모델, 자체 파생 데이터","원자료는 출판사 보충자료(SI)에서 추출. SI 자체 권리는 기록에 없음(U, 법률 검토). 같은 레코드의 .py 코드 파일 라이선스도 레코드 라이선스로 보이나 별도 표기 없음(U)"
+BMRB 대사체 (bmse),외부 DB,"API v2, 2026-12-21 조회","명시 라이선스 없음. '무료 공개', 이용 시 BMRB 인용 요청","https://bmrb.io/metabolomics/data_policy.shtml , https://bmrb.io/bmrb/aims_and_policies.shtml",D/U,"명시 금지 없음, 명시 허가도 없음(U)",U,U,U,U,인용 요청,없음,"외부 DB, 검증용 정답(배정값)",상업 제품 데이터 포함 전 BMRB 문의 필요. bmst(이론 계산) 220건은 실측 아님
+ChEBI,외부 DB,2026-12-21 조회,CC BY 4.0 + EMBL-EBI 이용약관,https://www.ebi.ac.uk/chebi/aboutChebiForward.do,R,허용,허용,허용,허용,출처 표시,필수,없음,외부 DB(물질 식별),
+Rhea,외부 DB,2026-12-21 조회,CC BY 4.0 (상업 이용 명시 허용),https://www.rhea-db.org/help/license-disclaimer,R,허용,허용,허용,허용,출처 표시,필수,없음,외부 DB(반응),
+UniProt,외부 DB,release 2026_04 (2026-11-04),CC BY 4.0,https://rest.uniprot.org/help/license,R,허용,허용,허용,허용,출처 표시,필수,없음,외부 DB(효소),
+SABIO-RK,외부 DB,조회 실패(REST가 새 웹앱으로 전환),"비상업 전용, 상업 이용은 HITS와 별도 라이선스",https://sabio-old.h-its.org/layouts/content/termscondition.gsp (옛 도메인),D(현행 여부 U),불가(별도 계약),비상업만,비상업만,비상업만,상업 제품 불가,필수,없음,외부 DB(동역학),권리 확보 전 제품 개발 데이터에서 제외
+NP-MRD,외부 DB,2026-12-21 조회,CC BY-NC 4.0,https://np-mrd.org/about,R,불가,비상업만,비상업만,비상업만,상업 제품 불가,필수,없음,외부 DB(천연물),권리 확보 전 제품 개발 데이터에서 제외
+HMDB,외부 DB,사이트 403(이 환경),상업 이용·재배포는 저자 명시 허가 필요,"https://www.hmdb.ca/about (검색 결과 경유, 직접 열람 실패)",D,허가 필요,비상업으로 보임,U,허가 필요,허가 필요,필수,없음,외부 DB(대사체),권리 확보 전 제품 개발 데이터에서 제외
+RDKit,외부 SW,2026.09.3,BSD-3-Clause,pip 메타데이터,R,허용,해당 없음,허용,허용,없음,고지 유지,없음,핵심 엔진(NMR 실험 코드),
+scikit-learn,외부 SW,1.10.0,BSD-3-Clause,pip 메타데이터,R,허용,해당 없음,허용,허용,없음,고지 유지,없음,학습 모델,
+numpy / scipy / pandas,외부 SW,2.5.5 / 1.18.1 / 3.1.2,BSD-3 계열(numpy는 일부 MIT·Zlib·CC0 포함),pip 메타데이터,R,허용,해당 없음,허용,허용,없음,고지 유지,없음,핵심 엔진,
+pyarrow,외부 SW,26.0.1,Apache-2.0,pip 메타데이터,R,허용,해당 없음,허용,허용(고지·NOTICE),없음,고지 유지,없음,데이터 처리,
+openpyxl / matplotlib,외부 SW,3.1.5 / 3.11.2,MIT / matplotlib 라이선스(PSF 계열),pip 메타데이터,R,허용,해당 없음,허용,허용,없음,고지 유지,없음,보고서 출력,
+make-bio-database,외부 SW·데이터,커밋 fb53c5f,LICENSE 없음(기본적으로 모든 권리 유보),"DCS-13, 단계 A 감사",C,U(권리 없음),U,복사 금지(현행 방침),불가,U,U,U,참조 어댑터,DCS-13 열린 결정
+"AITIA 자체 코드(engine/, experiments/)",자체 SW,이 브랜치,미정(공개 여부 미결정),—,—,자체,자체,자체,미정,nmrshiftdb2로 만든 부분은 위 확장 ODbL 영향 가능,—,nmrshiftdb2 확장 조건에 따라 일부 공개 의무 가능,"공통 스키마, 핵심 엔진",공개 결정은 이후

@@ -1,0 +1,47 @@
+{
+ "eligible_rows": 828055,
+ "NMR_solvent_known": 818402,
+ "NMR_solvent_top": {
+  "CDCl3": 746661,
+  "DMSO-d6": 46254,
+  "not_known": 9653,
+  "CD3OD": 8013,
+  "CD3COCD3": 5957,
+  "CD2Cl2": 3999,
+  "C6D6": 3524,
+  "CD3CN": 1862
+ },
+ "NMR_frequency_known": 813810,
+ "NMR_frequency_top": {
+  "100 MHz": 275628,
+  "101 MHz": 200801,
+  "126 MHz": 85749,
+  "125 MHz": 77803,
+  "75 MHz": 64624,
+  "151 MHz": 45302,
+  "150 MHz": 35561,
+  "not_known": 14245
+ },
+ "NMR_note_known": 11646,
+ "NMR_note_top": {
+  "NaN": 816409,
+  "none": 9383,
+  "major isomer": 218,
+  "mixture of rotamers": 81,
+  "E-isomer": 49,
+  "Z-isomer": 48,
+  "syn": 45,
+  "mixture of diastereomers": 38
+ },
+ "note_mentions_temperature": 93,
+ "replicate_sample": {
+  "keys_sampled": 5000,
+  "pairs_same_peakcount": 3903,
+  "pairs_diff_peakcount": 1097,
+  "pairs_diff_solvent_among_same_count": 331,
+  "max_abs_diff_ppm_median": 0.20000000000000284,
+  "p90": 1.7999999999999972,
+  "share_le_0.5ppm": 0.8045093517806815,
+  "share_gt_2ppm": 0.09018703561363053
+ }
+}

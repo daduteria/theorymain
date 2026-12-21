@@ -1,0 +1,14 @@
+{
+ "bmse_rows": 3409,
+ "with_inchikey": 3408,
+ "bmrb_chebi_link": 679,
+ "a_direct_id_in_rhea": 102,
+ "b_key25_in_rhea": 886,
+ "c_key14_in_rhea": 981,
+ "any": 981,
+ "b_or_c_but_not_a": 879,
+ "rhea_reactions_reached_via_b": 11111,
+ "eligible_unique_keys": 2601,
+ "eligible_unique_keys_b": 514,
+ "note": "Rhea는 pH 7.3 주 미세종(이온형) ChEBI 번호를 쓰고 BMRB는 중성형 번호를 적는 일이 많아 (a)는 작게 나온다"
+}

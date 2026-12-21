@@ -1,0 +1,41 @@
+{
+ "entries_total": 3629,
+ "bmse_experimental": 3409,
+ "bmst_theoretical": 220,
+ "bmse_with_inchi": 3408,
+ "bmse_multi_component": 0,
+ "bmse_with_raw_data_flag": 3061,
+ "bmse_with_1D13C_exp": 1564,
+ "bmse_with_DEPT": 1162,
+ "bmse_with_HSQC": 1232,
+ "bmse_with_temperature": 3331,
+ "bmse_with_pH": 3102,
+ "bmse_with_13C_assigned_shifts": 1563,
+ "13C_assigned_cover_all_carbon_classes": 1466,
+ "...and_eligible_mol": 986,
+ "...unique_inchikey": 881,
+ "...unique_in_nmrshiftdb2_inchikey": 427,
+ "...unique_in_nmrshiftdb2_skeleton14": 644,
+ "...unique_disjoint_skeleton14": 237,
+ "...unique_with_1D13C_raw": 679,
+ "inchikeys_with_>=2_bmse": 212,
+ "C_ambiguity_codes_all": {
+  "1": 29722,
+  "4": 9662,
+  "6": 64,
+  "2": 153,
+  "9": 25,
+  "3": 182,
+  "11": 1,
+  "5": 1,
+  "8": 1
+ },
+ "field_MHz_top": {
+  "600": 1765,
+  "500": 785,
+  "250": 305,
+  "400": 230,
+  "360": 181,
+  "700": 73
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "nmr_type_counts": {
+  "1H NMR": 1667135,
+  "13C NMR": 1455670,
+  "19F NMR": 197186,
+  "31P NMR": 33230,
+  "11B NMR": 16891,
+  "29Si NMR": 2386,
+  "B NMR": 251,
+  "P NMR": 222,
+  "Si NMR": 11,
+  "{1H}31P NMR": 4
+ },
+ "rows_13C": 1455670,
+ "rows_13C_errors": 0,
+ "13C_smiles_parsed": 1455654,
+ "13C_unique_inchikey": 1265481,
+ "13C_unique_skeleton14": 1234873,
+ "eligible_rows": 828055,
+ "eligible_unique_inchikey": 675090,
+ "eligible_unique_skeleton14": 654739,
+ "eligible_keys_with_>=2_papers": 62550,
+ "eligible_rows_solvent_reported": 828055,
+ "eligible_rows_freq_reported": 828055,
+ "eligible_rows_note_nonempty": 828055,
+ "eligible_rows_with_coupling": 119252,
+ "eligible_solvent_top": {
+  "CDCl3": 746661,
+  "DMSO-d6": 46254,
+  "not_known": 9653,
+  "CD3OD": 8013,
+  "CD3COCD3": 5957,
+  "CD2Cl2": 3999
+ },
+ "overlap_unique": {
+  "in_nmrshiftdb2_inchikey": 5530,
+  "in_nmrshiftdb2_skeleton14": 7179,
+  "in_train4": 4378,
+  "in_cal": 211,
+  "in_dev": 205,
+  "in_test": 401,
+  "in_held_skeleton(1-4차)": 1148,
+  "in_X0_reserve_skeleton": 1484
+ },
+ "disjoint_from_nmrshiftdb2_skeleton14_unique": 667911,
+ "disjoint_peakcount_eq_carbon_classes_unique": 470364,
+ "disjoint_peakcount_lt_classes_unique": 111740,
+ "disjoint_peakcount_gt_classes_unique": 85807,
+ "disjoint_unique_skeleton14": 648696
+}
