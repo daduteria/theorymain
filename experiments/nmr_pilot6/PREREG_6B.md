@@ -115,3 +115,4 @@ V5·V5w는 정확도 개선이 아니라 정합성 수정이다. 그래서 1–3
 ## 변경
 
 - 2026-12-21, 본 실행 전(보정 60·개발 40 빠른 시험만 돌림, 판정 규칙 변경 없음): 구현만 고쳤다. (1) `splits()` 결과 색인을 저장소 밖에 캐시(`splits_cached`). (2) `multiprocessing` fork 뒤 OpenMP 교착(작업자 4개가 CPU 0%로 멈춤)을 막으려고 스레드 수를 1로 고정. (3) numpy bool의 JSON 저장 오류 수정. (4) em 재계산 대조는 공통 칸만 비교. 빠른 시험 결과는 판정에 쓰지 않는다.
+- 2026-12-21, 첫 본 실행 중단 뒤: (1)의 캐시를 철회했다. 첫 본 실행이 개발 판정 단계에서 RDKit 예외(`FindPotentialStereo`: only can support 2 stereo neighbors)로 멈췄다. 원인은 `splits()`의 선정 경로가 분자 객체의 입체 상태를 바꾸고, A-67 판정이 그 상태에 의존한다는 것이다(AUF-27, MATHEMATICAL_CONSISTENCY_REPORT). 캐시를 쓰면 이 부수 효과가 빠진다. 5차와 같은 상태를 얻으려고 `splits()`를 직접 부르고 처음부터 다시 돌린다. 첫 본 실행에서 출력된 PSB-01·04·T·PSB-03 cal 값은 쓰지 않는다.

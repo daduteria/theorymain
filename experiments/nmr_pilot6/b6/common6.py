@@ -26,7 +26,8 @@ MIN_R = 1
 
 
 def splits_cached(recs, cache):
-    """splits()는 느리다(전 레코드 선택). 결과의 색인만 저장소 밖에 캐시한다. 캐시는 recs.pkl 해시와 함께 둔다."""
+    """색인만 캐시한다. 주의(AUF-27): splits()는 선정 경로에서 분자 객체의 입체 상태를 바꾸고 A-67 판정이 그 상태에 의존한다.
+    판정을 돌리는 실행에서는 이 함수를 쓰지 말고 splits()를 직접 부른다. 이 함수는 색인만 필요한 보조 분석용이다."""
     import pickle
     if cache and os.path.exists(cache):
         return pickle.load(open(cache, "rb"))

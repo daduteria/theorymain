@@ -14,7 +14,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from common6 import (load_recs, splits_cached, make_smap, residuals, scale_maps, calibrate_T, a6_min, Cfg6, run_cfg, metrics,
+from common6 import (load_recs, splits, make_smap, residuals, scale_maps, calibrate_T, a6_min, Cfg6, run_cfg, metrics,
                      apply_conditions, make_peaks5, distinct_peaks, dp_match, as_c2, env_ids, ALPHA, MIN_R, SQ, Z_CAND,
                      ci)
 from scipy.stats import skew, kurtosis, pearsonr, spearmanr
@@ -24,7 +24,7 @@ os.makedirs(work, exist_ok=True)
 os.makedirs(outdir, exist_ok=True)
 D = pickle.load(open(pkl, "rb"))
 RECS = load_recs(None, cache)
-S = splits_cached(RECS, os.path.join(work, "..", "splits_idx.pkl"))
+S = splits(RECS)   # 캐시를 쓰지 않는다: splits()의 선정 경로가 분자 객체 상태를 바꾸고 판정이 그 상태에 의존한다(AUF-27)
 CAL = [i for _, i in S["cal"]]
 DEV = [i for _, i in S["dev"]]
 if os.environ.get("QUICK"):
