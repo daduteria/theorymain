@@ -44,6 +44,7 @@
 | 12-20 | [검토 04 대조, 결정론·씨앗](../experiments/NMR_REVIEW04_SEED_REPORT.md) | 무작위 위치 전수, 스레드 불변, 씨앗 민감도, 5차 설계 검토 |
 | 12-21 | [5차 단계 B 탐색 프로필](../experiments/nmr_pilot5/RESULTS_B.md) | 4차 시험 묶음 2,000개 층별 일치·위험·수행률, 시드 3개 안정성, 군집 재표집, 대표성 공백. 계획 [PLAN](../experiments/nmr_pilot5/PLAN.md), [층별 표](../experiments/nmr_pilot5/results/PROFILE_TABLES.md) |
 | 12-21 | [5차 후속 연구 계획 (Track A·B)](../experiments/nmr_pilot5/RESEARCH_PLAN.md) | 감사, 판별 개선·한계 원인 경쟁 가설 H1–H8, 통계 설계(표본 수·군집·다중 비교), 시드·조기 종료 분리, 확증 예약, LIM 연계. 사전등록 [PREREG_X](../experiments/nmr_pilot5/PREREG_X.md), 한계 목록 [limits.jsonl](../experiments/nmr_pilot5/limits.jsonl) |
+| 12-21 | [5차 탐색 실험 X0–X2 결과](../experiments/nmr_pilot5/RESULTS_X.md) | 확증 예약, 시드·조기 종료 분리(5시드×3군), 배정 기반 원인 진단 | 시드 민감도 = 조기 종료 검증 표본(끄면 결정적). 겹침 불일치 63–67%는 판정 쌍 오지정(LIM-07), 피크 초과는 갈림 부족(LIM-08), H3 비지지 |
 
 ### 3.2 차수별
 | 차수 | 사전등록 | 결과 | 판정 | 그 밖 |

@@ -65,6 +65,7 @@
 - NMR 4차 재현 감사(2026-12-20): 판정 커밋 f3698a1의 코드를 따로 꺼내 해시 조건을 바꿔 두 번 재실행했다. 결과 JSON 5개와 준비 산출물 모두 바이트 동일(차이 0). 범위는 같은 기계 자기 재현이고 독립 재현은 미확인. [experiments/nmr_pilot4/AUDIT.md](../experiments/nmr_pilot4/AUDIT.md)
 - 결정론·씨앗 점검(2026-12-20, 외부 검토 04): 무작위가 들어가는 곳은 씨앗 두 개(묶음 순서 20261220, 경사 부스팅 20261221)뿐이다. 스레드 수를 바꿔도 결과는 같았다. 경사 부스팅 씨앗을 바꾸면 B는 여전히 통과(하한 90.2–90.6%)하지만, 화합물 41–49개의 판정이 바뀐다. 검토 04(분자군별 적용 범위 설계)는 5차 후보로 대조 완료. [AUDIT.md 7절](../experiments/nmr_pilot4/AUDIT.md), [보고서 8-2절](../experiments/NMR_PILOTS_REPORT.md), 종합 보고서: [experiments/NMR_REVIEW04_SEED_REPORT.md](../experiments/NMR_REVIEW04_SEED_REPORT.md)
 - NMR 5차(NMP-5 = NAP-01) 단계 B 탐색 프로필(2026-12-21, 판정 없음): 4차 묶음 2,000개를 층으로 나눠 보았다. 피크 수 차이가 0인 화합물(76%)은 일치 95.8%다. 피크가 예측보다 적은 화합물(10%)은 65.5%이고, 겹침 확률 규칙이 원인이다. E/Z와 입체 중심 ≥ 2의 약점도 대부분 여기서 온다. 시드 3개 하한은 90.2–90.6%(경계선)이고, Murcko 골격 군집으로 재표집하면(사후) 89.4–93.3%다. 묶음에 MW ≥ 500·천연물·고분자가 없다. 다음은 단계 D 사전등록이다. [experiments/nmr_pilot5/RESULTS_B.md](../experiments/nmr_pilot5/RESULTS_B.md)
+- NMR 5차 후속(2026-12-21): Track A(판별 개선)·B(한계 원인) 계획과 탐색 실험 X0–X2. 시드 민감도는 전부 조기 종료 검증 표본에서 온다(끄면 5시드 바이트 동일). '우연 겹침' 불일치의 63–67%는 물리 현상이 아니라 순서 보존 짝짓기의 쌍 오지정이다. 피크 초과는 아마이드 β 탄소 등 갈림 부족이다. 확증 예약은 학습을 줄여 통과를 시드 경계로 만든다. 결정 대기 DCS-17·18, 다음은 Track A A-6·A-7 사전등록. [RESEARCH_PLAN](../experiments/nmr_pilot5/RESEARCH_PLAN.md), [RESULTS_X](../experiments/nmr_pilot5/RESULTS_X.md)
 - 검증 실험 가이드북(1–4차 절차·피드백 정리): [docs/VALIDATION_GUIDEBOOK.md](VALIDATION_GUIDEBOOK.md)
 
 ### P1 · 커널 ①–③ + 인터뷰 시작 (2–3주)

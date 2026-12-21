@@ -1,0 +1,15 @@
+{
+ "records": 57281,
+ "skeletons_total": 55362,
+ "skeletons_unused_by_pilot1_4": 51027,
+ "reserve_skeletons": 12800,
+ "confirm_candidates": 3000,
+ "reserve_records": 13245,
+ "sha256_reserve_skeletons_txt": "518a4a60ed4c9bd6c8ecf7653324b084d0f537183136178814108ea85c844d68",
+ "sha256_confirm_ids_txt": "389dc0264615edb1a6e610bc4f5f8eeddf299360e19f021a3a71c44253d26ece",
+ "check_dev_test_sizes": [
+  1000,
+  2000
+ ],
+ "check_overlap_reserve_held": 0
+}
