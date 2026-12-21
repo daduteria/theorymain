@@ -1,0 +1,31 @@
+{
+ "what": "AUF-27 범위: 개발 1,000에서 A67 판정을 splits() 선정 경로를 거치지 않은 분자 객체(untouched)와 거친 객체(touched)로 비교",
+ "n_dev": 1000,
+ "untouched_exceptions": 3,
+ "exception_message": [
+  "only can support 2 stereo neighbors"
+ ],
+ "touched_exceptions": 0,
+ "verdict_differences_where_both_ran": 1,
+ "difference_kind": "쌍 판정 1개: 가를 수 없음(untouched) → 가름(touched)",
+ "excepted_compounds_touched_result": "3건 모두 eligible False, 쌍 판정 전부 보류",
+ "touched_Q1": [
+  763,
+  820
+ ],
+ "touched_risk": [
+  15,
+  688
+ ],
+ "trackA_dev_A67": {
+  "Q1": [
+   763,
+   820
+  ],
+  "risk": [
+   15,
+   688
+  ]
+ },
+ "compound_ids": "저장소 밖(DCS-12)"
+}

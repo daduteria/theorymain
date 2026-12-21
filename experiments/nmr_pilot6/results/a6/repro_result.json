@@ -1,0 +1,50 @@
+{
+ "what": "6A 재현 실행(새 가상환경, 원자료 새로 내려받음). 새 확증이 아니다.",
+ "date": "2026-12-21",
+ "input": {
+  "file": "nmrshiftdb2withsignals.sd",
+  "source": "sourceforge nmrshiftdb2/data",
+  "sha256": "0e86688360e23c88ccf0eb82a1251315fa57ec6f5b376dc8886f3311793a0afe",
+  "sha_matches_5th": true
+ },
+ "environment": {
+  "python": "3.13.18",
+  "venv": "새로 만듦(requirements_lock.txt로 설치)",
+  "key_packages": {
+   "rdkit": "2026.9.3",
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "numpy": "2.5.5"
+  }
+ },
+ "outputs": {
+  "recs.pkl": {
+   "sha256": "d62e8594d71843466faa19a4045ac74b5f4b7a5e252cd9dd570df202acad9fba",
+   "frozen": "d62e8594d71843466faa19a4045ac74b5f4b7a5e252cd9dd570df202acad9fba",
+   "match": true,
+   "records": 57281
+  },
+  "build5.pkl": {
+   "sha256": "ba50d9d5f77f80d57846bfd5b0eea0d88917bf7b757b1398a8500ce0c3be2ce1",
+   "frozen": "ba50d9d5f77f80d57846bfd5b0eea0d88917bf7b757b1398a8500ce0c3be2ce1",
+   "match": true,
+   "T_dia5": 1.9906926584571645,
+   "train_carbons": 226370
+  },
+  "confirm_compounds.json": {
+   "sha256": "12785b799069d7548a7840ab2d2f18fa9082a3c841dad02fbb2a49c18ce52014",
+   "frozen": "12785b799069d7548a7840ab2d2f18fa9082a3c841dad02fbb2a49c18ce52014",
+   "match": true
+  },
+  "confirm_summary": {
+   "fields": 80,
+   "fields_different_from_repo_confirm_summary.json": 0
+  }
+ },
+ "seconds": {
+  "recs": 19,
+  "build": 95,
+  "confirm": 1053
+ },
+ "machine": "같은 클라우드 컨테이너, 새 가상환경(다른 운영체제·CPU에서는 아직 미확인, U)"
+}

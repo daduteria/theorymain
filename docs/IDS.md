@@ -43,10 +43,11 @@
 | `NCM` | NMR 기술 구성 요소 | 2 | NCM-01–11 | — | experiments/NMR_AUDIT_v1.0/NMR_TECHNICAL_SPECIFICATION_v1.0.md |
 | `NCL` | NMR 주장–근거 연결 항목 | 2 | NCL-01–25 | — | experiments/NMR_AUDIT_v1.0/NMR_VERIFICATION_AND_VALIDATION_v1.0.md |
 | `NCR` | NMR→핵심 요구사항 후보(미구현, 결정 대기) | 2 | NCR-01–03 | — | experiments/NMR_AUDIT_v1.0/NMR_TO_AITIA_CORE_REQUIREMENTS_v1.0.md |
-| `AUF` | 감사 소견(수정 제안·우선순위) | 2 | AUF-01–26 | — | experiments/NMR_AUDIT_v1.0/AUDIT_FINDINGS_v1.0.md |
+| `AUF` | 감사 소견(수정 제안·우선순위) | 2 | AUF-01–35 | — | AUF-01–26: experiments/NMR_AUDIT_v1.0/AUDIT_FINDINGS_v1.0.md. AUF-27–35(6차, 감사 문서는 고치지 않음): experiments/nmr_pilot6/RESULTS_AND_LIMITATIONS.md 2절 |
 | `BIB` | 감사 문서 참고문헌 | 2 | BIB-01–23 | B-01–23(초안) | experiments/NMR_AUDIT_v1.0/NMR_SCIENTIFIC_REPORT_v1.0.md 14절 |
-| `PSB` | 6차 Track 6B 사전등록 분석 항목 | 2 | PSB-01– | — | experiments/nmr_pilot6/PREREG_6B.md |
-| `PSC` | 6차 Track 6C 사전등록 시험·통과 조건 | 2 | PSC-01– | — | experiments/nmr_pilot6/PREREG_6C.md |
+| `PSB` | 6차 Track 6B 사전등록 분석 항목 | 2 | PSB-01–07 | — | experiments/nmr_pilot6/PREREG_6B.md |
+| `PSC` | 6차 Track 6C 사전등록 시험·통과 조건 | 2 | PSC-01–08, PSC-11–13 | — | experiments/nmr_pilot6/PREREG_6C.md |
+| `SPS` | 신호 처리 단계(FID→피크 매개변수) | 1 | SPS-1–10 | — | experiments/nmr_pilot6/SIGNAL_PROCESSING_VALIDATION.md 2절, sigproc/sigproc6.py |
 
 ## 3. 엔진 ID (`engine/`)
 

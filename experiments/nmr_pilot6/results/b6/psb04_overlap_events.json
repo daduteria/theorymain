@@ -1,0 +1,220 @@
+{
+ "round_vs_window": {
+  "round&win": 197,
+  "round&~win": 0,
+  "~round&win": 62,
+  "~round&~win": 33199
+ },
+ "bins_by_gap": {
+  "0": {
+   "adj": {
+    "n": 239,
+    "round": 69,
+    "win": 73,
+    "le05": 70,
+    "same": 66
+   },
+   "adj_round_ci95": [
+    0.23210459545650192,
+    0.35062818964126485
+   ],
+   "nonadj": {
+    "n": 92,
+    "round": 49,
+    "win": 50,
+    "le05": 49,
+    "same": 49
+   },
+   "nonadj_round_rate": 0.532608695652174,
+   "nonadj_outside_adj_ci": true
+  },
+  "1": {
+   "adj": {
+    "n": 126,
+    "round": 6,
+    "win": 9,
+    "le05": 6,
+    "same": 6
+   },
+   "adj_round_ci95": [
+    0.017673307076270614,
+    0.1007656089138282
+   ],
+   "nonadj": {
+    "n": 26,
+    "round": 2,
+    "win": 5,
+    "le05": 2,
+    "same": 2
+   },
+   "nonadj_round_rate": 0.07692307692307693,
+   "nonadj_outside_adj_ci": false
+  },
+  "2": {
+   "adj": {
+    "n": 207,
+    "round": 10,
+    "win": 15,
+    "le05": 9,
+    "same": 9
+   },
+   "adj_round_ci95": [
+    0.023406080392631666,
+    0.08704586361812043
+   ],
+   "nonadj": {
+    "n": 94,
+    "round": 17,
+    "win": 18,
+    "le05": 17,
+    "same": 17
+   },
+   "nonadj_round_rate": 0.18085106382978725,
+   "nonadj_outside_adj_ci": true
+  },
+  "3": {
+   "adj": {
+    "n": 370,
+    "round": 7,
+    "win": 18,
+    "le05": 7,
+    "same": 5
+   },
+   "adj_round_ci95": [
+    0.007639388511650136,
+    0.03859013093730948
+   ],
+   "nonadj": {
+    "n": 99,
+    "round": 2,
+    "win": 4,
+    "le05": 2,
+    "same": 2
+   },
+   "nonadj_round_rate": 0.020202020202020204,
+   "nonadj_outside_adj_ci": false
+  },
+  "4": {
+   "adj": {
+    "n": 591,
+    "round": 9,
+    "win": 17,
+    "le05": 9,
+    "same": 9
+   },
+   "adj_round_ci95": [
+    0.006986433407195965,
+    0.028710774586989708
+   ],
+   "nonadj": {
+    "n": 273,
+    "round": 2,
+    "win": 7,
+    "le05": 2,
+    "same": 2
+   },
+   "nonadj_round_rate": 0.007326007326007326,
+   "nonadj_outside_adj_ci": false
+  },
+  "5": {
+   "adj": {
+    "n": 848,
+    "round": 5,
+    "win": 10,
+    "le05": 5,
+    "same": 5
+   },
+   "adj_round_ci95": [
+    0.0019171779144210557,
+    0.013705794588093009
+   ],
+   "nonadj": {
+    "n": 802,
+    "round": 3,
+    "win": 6,
+    "le05": 3,
+    "same": 3
+   },
+   "nonadj_round_rate": 0.003740648379052369,
+   "nonadj_outside_adj_ci": false
+  },
+  "6": {
+   "adj": {
+    "n": 3861,
+    "round": 10,
+    "win": 14,
+    "le05": 10,
+    "same": 10
+   },
+   "adj_round_ci95": [
+    0.0012426838872465105,
+    0.004757932275974334
+   ],
+   "nonadj": {
+    "n": 25830,
+    "round": 6,
+    "win": 13,
+    "le05": 6,
+    "same": 6
+   },
+   "nonadj_round_rate": 0.00023228803716608595,
+   "nonadj_outside_adj_ci": true
+  }
+ },
+ "bin_edges_ppm": [
+  0.1,
+  0.25,
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "split_pairs_round_equal": [
+  73,
+  12
+ ],
+ "independence_ratio": 9.47936320754717,
+ "independence_ratio_ci95": [
+  3.5523695738749494,
+  15.504309146510982
+ ],
+ "n_triples": 5359,
+ "nonadjacent_unsupported": true,
+ "independence_rejected": true,
+ "frozen_model_pooled_counts_for_check": {
+  "0|*": [
+   239,
+   69
+  ],
+  "1|*": [
+   126,
+   6
+  ],
+  "2|*": [
+   207,
+   10
+  ],
+  "3|*": [
+   370,
+   7
+  ],
+  "4|*": [
+   591,
+   9
+  ],
+  "5|*": [
+   848,
+   5
+  ],
+  "6|*": [
+   3861,
+   10
+  ]
+ },
+ "unidentifiable_from_lists": [
+  "화학적 등가 대 우연 일치",
+  "유한 선폭 분리 불가",
+  "디지털 샘플링 제한",
+  "검출 실패"
+ ]
+}
