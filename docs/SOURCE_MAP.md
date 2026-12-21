@@ -6,6 +6,7 @@
   - v0.18과 비교해 48–51이 새로 생기고 장부가 바뀌었다. v0.18은 git 이력에 남아 있다.
 - `sources/business_plan_original/`: **원문 사업계획서**(hwpx와 추출 텍스트). AITIA의 출발점. 이론과 사업 연구는 이것을 정교화하거나 바꾼 것이다. 대조 결과는 `docs/reviews/ORIGINAL_PLAN_ALIGNMENT.md`. 부록 1(에피네프린–글리코겐 분해 시뮬레이션, 26쪽 PDF와 추출 텍스트)도 여기 있다. 재현 결과는 같은 검토 문서 3-1절
 - `sources/business_v0.8/`: 사업 연구 v0.8. 지난 판본은 `ARCHIVE/`에 있다.
+- `sources/plans_2026-12-21/`: 외부 계획 문서 2개(수치 안정성·다중해상도 v0.1, NMR 응용·후속 실험 v0.1). 받은 그대로(DCS-09). ID 매핑은 `docs/IDS.md` §5
 
 표의 **쓰임** 칸:
 
