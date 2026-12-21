@@ -1,0 +1,8 @@
+# 입력·중간 파일 sha256 (화합물별 파일은 저장소 밖)
+a417938968c197de676f6759d5e22cbb008c3c909344d49af1cb493abe507832  nmr_pilot4/results/test_B.json
+e3cf475fdbad1711f10f39323f6b4991bd3056091d88c6ca1deb838520ee127f  $S/audit/out_gbm1/results/test_B.json
+e45851abceee2ae36119540382d584ddaf50c5addcdd6e2659f5896f54b27c82  $S/audit/out_gbm2/results/test_B.json
+ed31215956c671449b08dddf63d9c8f527efc5e3a291efc4757943c40c4d2d83  $S/p5/strata.json
+0e86688360e23c88ccf0eb82a1251315fa57ec6f5b376dc8886f3311793a0afe  nmrshiftdb2withsignals.sd
+e937d2204d9c1d865c3bc0c234269d61105ea39f49f1207bc7e342b892c6ec18  results/profile_B.json (두 번 실행 바이트 동일)
+환경: Python 3.13.18, RDKit 2026.09.3, scipy 1.18.1 (render5.py는 시스템 python3 + openpyxl 3.1.5)

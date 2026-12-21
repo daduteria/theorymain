@@ -42,6 +42,7 @@
 | 12-20 | [1–4차 전 과정 보고서](../experiments/NMR_PILOTS_REPORT.md) | 왜, 어떻게, 차수별 경과, 누적 표, 정정, 외부 검토 03·04 대조, 재현 감사 요약 |
 | 12-20 | [분류 원리](../experiments/NMR_PRINCIPLES.md) | 이성질체, 위상 관계, 확률, 동위원소 표지 시험 |
 | 12-20 | [검토 04 대조, 결정론·씨앗](../experiments/NMR_REVIEW04_SEED_REPORT.md) | 무작위 위치 전수, 스레드 불변, 씨앗 민감도, 5차 설계 검토 |
+| 12-21 | [5차 단계 B 탐색 프로필](../experiments/nmr_pilot5/RESULTS_B.md) | 4차 시험 묶음 2,000개 층별 일치·위험·수행률, 시드 3개 안정성, 군집 재표집, 대표성 공백. 계획 [PLAN](../experiments/nmr_pilot5/PLAN.md), [층별 표](../experiments/nmr_pilot5/results/PROFILE_TABLES.md) |
 
 ### 3.2 차수별
 | 차수 | 사전등록 | 결과 | 판정 | 그 밖 |
