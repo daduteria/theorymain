@@ -1,0 +1,103 @@
+{
+ "params": {
+  "SW_h": 22123.89,
+  "TD": 65536,
+  "SFO1": 100.612729,
+  "O1": 10061.27,
+  "LB_Hz": 2.0,
+  "noise_sd_rel": 0.002
+ },
+ "cases": {
+  "isolated": {
+   "n_true": 3,
+   "n_detected": 10,
+   "detected": [
+    16.982,
+    18.8511,
+    20.4282,
+    20.9181,
+    51.5247,
+    53.1991,
+    54.5716,
+    54.981,
+    177.9206,
+    178.5616
+   ],
+   "errors": [
+    {
+     "true_ppm": 18.85,
+     "nearest_detected": 18.8511,
+     "abs_err_ppm": 0.0011
+    },
+    {
+     "true_ppm": 53.2,
+     "nearest_detected": 53.1991,
+     "abs_err_ppm": 0.0009
+    },
+    {
+     "true_ppm": 178.56,
+     "nearest_detected": 178.5616,
+     "abs_err_ppm": 0.0016
+    }
+   ],
+   "digital_resolution_ppm_after_zf2": 0.00336
+  },
+  "close_pair_0.05ppm": {
+   "n_true": 2,
+   "n_detected": 9,
+   "detected": [
+    54.679,
+    55.3367,
+    55.8669,
+    56.4407,
+    56.8131,
+    63.8029,
+    65.4773,
+    67.4706,
+    75.9938
+   ],
+   "errors": [
+    {
+     "true_ppm": 65.48,
+     "nearest_detected": 65.4773,
+     "abs_err_ppm": 0.0027
+    },
+    {
+     "true_ppm": 65.53,
+     "nearest_detected": 65.4773,
+     "abs_err_ppm": 0.0527
+    }
+   ],
+   "digital_resolution_ppm_after_zf2": 0.00336
+  },
+  "close_pair_0.40ppm": {
+   "n_true": 2,
+   "n_detected": 10,
+   "detected": [
+    67.2156,
+    68.8028,
+    70.6047,
+    71.0577,
+    76.2858,
+    77.9502,
+    78.3495,
+    79.9971,
+    85.9567,
+    88.1445
+   ],
+   "errors": [
+    {
+     "true_ppm": 77.95,
+     "nearest_detected": 77.9502,
+     "abs_err_ppm": 0.0002
+    },
+    {
+     "true_ppm": 78.35,
+     "nearest_detected": 78.3495,
+     "abs_err_ppm": 0.0005
+    }
+   ],
+   "digital_resolution_ppm_after_zf2": 0.00336
+  }
+ }
+}

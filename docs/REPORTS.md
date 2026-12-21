@@ -49,6 +49,7 @@
 | 12-21 | [DCS-17·18 결정 반영: 외부 트랙·편향·검정력·기술 성과](../experiments/nmr_pilot5/external/EXTERNAL_TRACKS.md) | BMRB·NMRexp 독립 트랙 등록(미실행), 470,364 선택 편향, 91.7% 기준 검정력, TRQ·TAC 등록, 이용권 감사 분리([RIGHTS_AUDIT](../experiments/nmr_pilot5/external/RIGHTS_AUDIT.md)) | 내부 확증 검정력 0.89(Butina), BMRB 0.14. 선택은 작은 분자·입체 단순 쪽으로 기움. 반응 검증(TAC-4) 미달성 |
 | 12-21 | [Track A 사전등록 A-6·A-7](../experiments/nmr_pilot5/PREREG_A.md) | 순서에 매이지 않는 겹침 평가, 아마이드 β 갈림, 선택 규칙 고정 | 개발 결과 [RESULTS_A](../experiments/nmr_pilot5/RESULTS_A.md): A-67 선택, 개발 747→763/820 |
 | 12-21 | [5차 정식 내부 확증](../experiments/nmr_pilot5/confirm/RESULTS_CONFIRM.md) | X0 예약 3,000개를 동결 구성 A-67로 1회 판정. 사전등록 [PREREG_CONFIRM](../experiments/nmr_pilot5/confirm/PREREG_CONFIRM.md) | **확증 통과**: 일치 하한 93.13%, 위험 상한 2.85%, 수행률 48.3%, Butina 군집 하한 93.03%, 시드 5개 동일. nmrshiftdb2 내부 범위 한정 |
+| 12-21 | [NMR 종합 기술 감사 v1.0](../experiments/NMR_AUDIT_v1.0/README.md) | 과학 보고서, 기술 명세(NCM), 수식 등록부(NEQ), 측정·불확도(VIM·GUM), V&V(NCL), 핵심 요구사항(NCR), 감사 소견(AUF). 기존 결과는 고치지 않음 | 확증 결론 유지(범위 한정). P0 3건(맹검 아님·분기 경로·측정량 정의), P1 4건. 합성 FID 시험에서 거짓 피크 결함 발견. 수치 교차 점검 52/52 |
 
 ### 3.2 차수별
 | 차수 | 사전등록 | 결과 | 판정 | 그 밖 |

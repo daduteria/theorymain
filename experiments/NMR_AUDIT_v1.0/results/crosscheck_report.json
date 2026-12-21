@@ -1,0 +1,389 @@
+{
+ "n_checks": 52,
+ "n_ok": 52,
+ "failures": [],
+ "checks": [
+  {
+   "name": "CQ1 일치/자격",
+   "computed": "2,353/2,504",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ1 비율",
+   "computed": "93.97%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ1 하한",
+   "computed": "93.13%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ2 위험/분모",
+   "computed": "47/2,096",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ2 상한",
+   "computed": "2.85%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ3 수행률",
+   "computed": "48.26%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ3 가름",
+   "computed": "2,492",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ3 가를 수 없음",
+   "computed": "2,224",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ3 쌍",
+   "computed": "9,773",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Butina 군집",
+   "computed": "2,322",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Butina 2.5백분위",
+   "computed": "93.03%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Butina deff",
+   "computed": "1.02",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Butina ICC",
+   "computed": "0.24",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Murcko 군집",
+   "computed": "913",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Murcko 최대",
+   "computed": "477",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Murcko 2.5백분위",
+   "computed": "92.76%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "CQ4 Murcko deff",
+   "computed": "1.24",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "보류",
+   "computed": "496",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "이유: 문턱 초과",
+   "computed": "122",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "이유: 겹침 합",
+   "computed": "24",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "이유: 피크 초과",
+   "computed": "5",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "층 0",
+   "computed": "2,129/2,245",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "층 <0",
+   "computed": "224/254",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "유사도 ≥0.8 확증",
+   "computed": "4.2%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "유사도 ≥0.8 4차",
+   "computed": "2.9%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "양성자화 가름",
+   "computed": "18",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "호변 가름",
+   "computed": "349",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "거울상 방법상 불가",
+   "computed": "71",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "거울상 조건 미확인",
+   "computed": "274",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "위험 쌍",
+   "computed": "71/4,990",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "전체 기준 일치",
+   "computed": "78.4%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "필요 n 일치",
+   "computed": "1,803",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "필요 n 위험",
+   "computed": "832",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "내부 Butina 검정력",
+   "computed": "0.889",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "BMRB Butina 검정력",
+   "computed": "0.14",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "dev A67 Q1",
+   "computed": "763/820",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "dev A67 하한",
+   "computed": "91.41%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "test A67 Q1",
+   "computed": "1,567/1,670",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "test A67 하한",
+   "computed": "92.78%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "dev B0 Q1",
+   "computed": "747/820",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "dev B0 하한",
+   "computed": "89.29%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "test A67 위험",
+   "computed": "31/1,431",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "test A67 위험 상한",
+   "computed": "2.91%",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "dev A6 구제",
+   "computed": "51",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "test A6 구제",
+   "computed": "105",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "T dia5",
+   "computed": "1.9906927",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "학습 탄소",
+   "computed": "226,370",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "시드 해시",
+   "computed": "457b6489",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "합성 고립 최대 오차",
+   "computed": "0.0016",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "합성 거짓 피크 범위",
+   "computed": "7–8개",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "합성 고립 거짓 피크",
+   "computed": "거짓 피크 7개",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  },
+  {
+   "name": "FID 오프셋 범위",
+   "computed": "2.37–2.84 ppm",
+   "audit_docs_missing": [],
+   "old_docs_missing": [],
+   "ok": true
+  }
+ ],
+ "clopper_pearson": {
+  "CQ1_lower": {
+   "json": 0.9312823541884969,
+   "recomputed": 0.9312823541884969
+  },
+  "CQ2_upper": {
+   "json": 0.02850663788807438,
+   "recomputed": 0.02850663788807438
+  }
+ },
+ "clopper_pearson_ok": true,
+ "freeze_code_mismatch": [],
+ "known_old_doc_inconsistencies": {
+  "RESEARCH_PLAN Butina deff 1.15 vs 1.05": true,
+  "RESEARCH_PLAN Murcko deff 17 (코드 없음)": true,
+  "EXTERNAL_RESEARCH_REPORT 0.015 요약에 G6P 없음": true
+ },
+ "n_manifest": 47
+}

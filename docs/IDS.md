@@ -39,6 +39,12 @@
 | `EXI` | 외부 자료 목록 항목 | 2 | EXI-01–20 | — | experiments/nmr_pilot5/external/EXTERNAL_DATA_INVENTORY.csv |
 | `TRQ` | 공통 기술 요구사항(등록만, 미구현) | 2 | TRQ-01–02 | — | docs/CORE_ENGINE.md 11절 |
 | `TAC` | 기술 성과 항목(서로 근거가 되지 않게 분리) | 1 | TAC-1–4 | — | experiments/nmr_pilot5/external/EXTERNAL_TRACKS.md 6절 |
+| `NEQ` | NMR 수식 등록 항목 | 2 | NEQ-01–40 | — | experiments/NMR_AUDIT_v1.0/NMR_EQUATION_REGISTRY_v1.0.md |
+| `NCM` | NMR 기술 구성 요소 | 2 | NCM-01–11 | — | experiments/NMR_AUDIT_v1.0/NMR_TECHNICAL_SPECIFICATION_v1.0.md |
+| `NCL` | NMR 주장–근거 연결 항목 | 2 | NCL-01–25 | — | experiments/NMR_AUDIT_v1.0/NMR_VERIFICATION_AND_VALIDATION_v1.0.md |
+| `NCR` | NMR→핵심 요구사항 후보(미구현, 결정 대기) | 2 | NCR-01–03 | — | experiments/NMR_AUDIT_v1.0/NMR_TO_AITIA_CORE_REQUIREMENTS_v1.0.md |
+| `AUF` | 감사 소견(수정 제안·우선순위) | 2 | AUF-01–26 | — | experiments/NMR_AUDIT_v1.0/AUDIT_FINDINGS_v1.0.md |
+| `BIB` | 감사 문서 참고문헌 | 2 | BIB-01–23 | B-01–23(초안) | experiments/NMR_AUDIT_v1.0/NMR_SCIENTIFIC_REPORT_v1.0.md 14절 |
 
 ## 3. 엔진 ID (`engine/`)
 
